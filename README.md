@@ -156,7 +156,7 @@ Run from a project root that has a `WORKSPACE_BRAIN.md`; every subcommand accept
 
 ### HTML viewer
 
-`python3 brain.py serve` from your project, or by hand:
+`python3 /path/to/claude-workspace-brain/brain.py serve` from your project (serves on `localhost:8765` and opens the viewer), or by hand:
 
 ```bash
 cp /path/to/claude-workspace-brain/template/brain-viewer.html .
@@ -201,7 +201,7 @@ cd claude-workspace-brain
 python3 -m unittest discover -s tests -v
 ```
 
-Ten stdlib-only smoke tests: install into a temp directory, check every file lands, the hooks' output (including PreCompact's one-shot block), idempotent re-install, the linter and the CLI. They take about a second. CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs a similar install-and-hooks smoke check on Linux, macOS and Windows with Python 3.8 and 3.11.
+Eleven stdlib-only smoke tests: install into a temp directory, check every file lands, the hooks' output (including PreCompact's one-shot block), idempotent re-install, the linter and the CLI (including the viewer server). They take about a second. CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs a similar install-and-hooks smoke check on Linux, macOS and Windows with Python 3.8 and 3.11.
 
 ## Repository layout
 

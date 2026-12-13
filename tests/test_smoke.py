@@ -123,5 +123,34 @@ class InstalledProject(unittest.TestCase):
         self.assertIn("no API calls made", r.stdout)
 
 
+    def test_cli_serve_finds_viewer_outside_project(self):
+        import socket
+        import time
+        import urllib.request
+        with socket.socket() as s:
+            s.bind(("localhost", 0))
+            port = s.getsockname()[1]
+        env = dict(os.environ, BROWSER="true" if os.name != "nt" else "")
+        proc = subprocess.Popen(
+            [PY, str(REPO / "brain.py"), "serve", "--port", str(port)],
+            cwd=str(self.target), env=env,
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        try:
+            base = "http://localhost:%d/" % port
+            for _ in range(50):
+                try:
+                    viewer = urllib.request.urlopen(base + "brain-viewer.html").read()
+                    break
+                except OSError:
+                    time.sleep(0.1)
+            else:
+                self.fail("serve did not answer")
+            self.assertIn(b"<html", viewer.lower())
+            brain = urllib.request.urlopen(base + "WORKSPACE_BRAIN.md").read()
+            self.assertIn(b"# WORKSPACE BRAIN", brain)
+        finally:
+            proc.terminate()
+            proc.wait(timeout=10)
+
 if __name__ == "__main__":
     unittest.main()

@@ -16,6 +16,9 @@ All notable changes to this project will be documented here. Format loosely foll
   `--yes` (`| bash -s -- --yes`).
 - **`brain.py eval` uses the brain in your current directory** instead of
   silently falling back to the bundled fixture.
+- **`brain.py serve` opens a working viewer** when run from a project that
+  does not contain the repo (the viewer URL used a `../` path and 404'd). The
+  server now listens on `localhost` only.
 
 ### Added
 - **`tests/test_smoke.py`** — stdlib `unittest` smoke tests (install, hooks,

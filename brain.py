@@ -22,7 +22,6 @@ Brain file resolution: defaults to ./WORKSPACE_BRAIN.md, override with
 from __future__ import annotations
 
 import argparse
-import os
 import platform
 import subprocess
 import sys
@@ -122,27 +121,43 @@ def cmd_serve(args: argparse.Namespace) -> int:
             print(f"ERROR: brain-viewer.html not found.", file=sys.stderr)
             return 4
 
-    # Serve the brain's parent directory so the viewer can fetch it
+    # Serve the brain's parent directory so the viewer can fetch it, and map
+    # /brain-viewer.html to the viewer file wherever it lives (the repo is
+    # usually not inside the project, so a relative path would 404).
+    import functools
+    import http.server
+    import threading
+    from urllib.parse import urlsplit
+
     serve_root = brain.parent
-    rel_viewer = os.path.relpath(viewer, serve_root).replace(os.sep, "/")
-    rel_brain = brain.name
     port = args.port
+    url = f"http://localhost:{port}/brain-viewer.html?path={brain.name}&theme={args.theme}"
+
+    class Handler(http.server.SimpleHTTPRequestHandler):
+        def translate_path(self, path):
+            if urlsplit(path).path == "/brain-viewer.html":
+                return str(viewer)
+            return super().translate_path(path)
+
+    try:
+        httpd = http.server.ThreadingHTTPServer(
+            ("localhost", port), functools.partial(Handler, directory=str(serve_root)))
+    except OSError as e:
+        print(f"ERROR: cannot listen on port {port}: {e}", file=sys.stderr)
+        return 1
 
     print(f"Serving {serve_root} on http://localhost:{port}")
-    print(f"Opening viewer: http://localhost:{port}/{rel_viewer}?path={rel_brain}&theme={args.theme}")
+    print(f"Opening viewer: {url}")
     print("Ctrl-C to stop.")
-
-    url = f"http://localhost:{port}/{rel_viewer}?path={rel_brain}&theme={args.theme}"
     # Open browser shortly after server starts
-    import threading
-    threading.Timer(1.2, lambda: webbrowser.open(url)).start()
-
-    # Run http.server inline (blocks until Ctrl-C)
-    cmd = [sys.executable, "-m", "http.server", str(port), "--directory", str(serve_root)]
+    threading.Timer(1.0, lambda: webbrowser.open(url)).start()
     try:
-        return subprocess.call(cmd)
+        httpd.serve_forever()
     except KeyboardInterrupt:
-        return 0
+        pass
+    finally:
+        httpd.server_close()
+    return 0
 
 
 def cmd_eval(args: argparse.Namespace) -> int:
