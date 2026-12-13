@@ -4,8 +4,9 @@
 # Usage from a cloned repo:
 #   ./install.sh [--target <path>] [--force] [--yes] [--with-stop-hook]
 #
-# Usage as a one-liner (clones into ~/.cache and installs to cwd):
-#   curl -sSL https://raw.githubusercontent.com/jim4226/claude-workspace-brain/main/install.sh | bash
+# Usage as a one-liner (clones into ~/.cache and installs to cwd). Pass --yes,
+# because stdin is the piped script and the installer cannot prompt:
+#   curl -sSL https://raw.githubusercontent.com/jim4226/claude-workspace-brain/main/install.sh | bash -s -- --yes
 set -euo pipefail
 
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"

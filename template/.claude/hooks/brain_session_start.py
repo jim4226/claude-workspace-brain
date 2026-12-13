@@ -80,7 +80,7 @@ if os.path.exists(brain_path):
 else:
     print(f"(Brain file {BRAIN_FILENAME} not found at project root.")
     print(" Create it from the template to enable persistent memory:")
-    print(" https://github.com/jim4226/claude-workspace-brain#quick-start)")
+    print(" https://github.com/jim4226/claude-workspace-brain#quickstart)")
 
 print("")
 print("## ===== END BRAIN — resume work =====")

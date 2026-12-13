@@ -153,8 +153,11 @@ def cmd_eval(args: argparse.Namespace) -> int:
     cli = [sys.executable, "-m", "eval.abtest"]
     if args.runs:
         cli += ["--runs", str(args.runs)]
-    if args.brain:
-        cli += ["--brain", str(args.brain)]
+    # The harness runs from the repo root, so resolve the brain here: an
+    # explicit --brain, else ./WORKSPACE_BRAIN.md in the directory you ran from.
+    brain = args.brain or (Path.cwd() / "WORKSPACE_BRAIN.md")
+    if brain.exists():
+        cli += ["--brain", str(brain.resolve())]
     if args.dry_run:
         cli += ["--dry-run"]
     return subprocess.call(cli, cwd=str(REPO_ROOT))
