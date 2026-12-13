@@ -1,418 +1,244 @@
 # claude-workspace-brain
 
-> **Stop re-explaining your project to Claude every session.**
-> Context compaction becomes a thing of the past.
-
 [![CI](https://img.shields.io/github/actions/workflow/status/jim4226/claude-workspace-brain/ci.yml?branch=main&label=CI)](https://github.com/jim4226/claude-workspace-brain/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/github/license/jim4226/claude-workspace-brain)](LICENSE)
-[![Latest release](https://img.shields.io/github/v/release/jim4226/claude-workspace-brain)](https://github.com/jim4226/claude-workspace-brain/releases)
-[![Stars](https://img.shields.io/github/stars/jim4226/claude-workspace-brain?style=social)](https://github.com/jim4226/claude-workspace-brain/stargazers)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/)
-[![Claude Code](https://img.shields.io/badge/Claude_Code-hook-7C5DCD)](https://claude.com/claude-code)
+
+One Markdown file (`WORKSPACE_BRAIN.md`) plus two [Claude Code](https://claude.com/claude-code) hooks that keep a project's working notes alive across context compaction and new sessions. A `SessionStart` hook loads the file into Claude's context; a `PreCompact` hook makes Claude write its in-flight state into the file before the context is compressed.
+
+No dependencies beyond Python 3 (stdlib only). Optional extras: a linter, an HTML viewer, and an A/B eval harness.
 
 <p align="center">
-  <img src="docs/brain-viewer-hero-dark.png" alt="Workspace Brain viewer rendering a live project brain with sections and an animated synapse graph" width="100%" />
+  <img src="docs/viewer-sample-dark.png" alt="The bundled HTML viewer rendering the synthetic sample brain: Active Focus, Active Threads and Decisions Log cards, with a synapse graph on the right" width="100%" />
   <br />
-  <em>The bundled HTML viewer (<code>template/brain-viewer.html</code>) rendering a live brain — sections, threads, decisions, and a force-directed synapse graph. Drop it into any project.</em>
+  <em>The bundled viewer (<code>template/brain-viewer.html</code>) rendering the synthetic sample brain in <code>eval/fixtures/sample_brain.md</code>.</em>
 </p>
 
-**One markdown file. Two hooks. Zero dependencies.** A minimal persistent-memory layer for [Claude Code](https://claude.com/claude-code) that survives context compaction. Also works with **claude.ai** (via Projects or the `brain copy` CLI — [see below](#use-with-claudeai-no-claude-code-required)).
+## Quickstart
 
-### What this does that other memory tools don't
+Requires Python 3.8+ and git. Takes under a minute.
 
-- **A single markdown file you can read in a PR.** No vector DB, no embedding model, no external service, no API key required for the core to work.
-- **A built-in eval harness** (`python -m eval.abtest`) that *measures* whether the brain helps your sessions. Other memory tools claim value; this one quantifies it.
-- **An interactive HTML viewer** bundled in the template. `python -m http.server` and your brain becomes a live dashboard with a force-directed synapse graph.
+```bash
+git clone https://github.com/jim4226/claude-workspace-brain.git
+cd your-project                                   # the project you want to give a brain
+bash /path/to/claude-workspace-brain/install.sh --yes
+python3 .claude/scripts/brain_lint.py             # check the installed brain
+```
 
----
+Or as a one-liner from inside your project (clones the repo into `~/.cache/claude-workspace-brain` first):
 
-## How it Works
+```bash
+curl -sSL https://raw.githubusercontent.com/jim4226/claude-workspace-brain/main/install.sh | bash -s -- --yes
+```
+
+On Windows (PowerShell), from your project:
+
+```powershell
+irm https://raw.githubusercontent.com/jim4226/claude-workspace-brain/main/install.ps1 | iex
+```
+
+The installer copies 10 files (about 36 KB) into the project and merges its hooks into any existing `.claude/settings.json` instead of overwriting it. Without `--force` it never overwrites a file that already exists, and re-running it is safe.
+
+Installer options: `--target DIR` (default: current directory), `--force`, `--yes`, `--with-stop-hook` (opt-in Stop hook, see below), `--python CMD` (interpreter written into the hook commands; default `python` if it is on PATH, otherwise `python3`).
+
+Then open the project in Claude Code. Run `/brain-init` to have Claude fill in the brain by asking you a few questions, or edit `WORKSPACE_BRAIN.md` by hand. From then on every session starts with the brain in context.
+
+### What it looks like
+
+Output from the installed hooks in a fresh project (trimmed). This is what Claude Code receives:
+
+```text
+$ echo '{"source":"startup"}' | python3 .claude/hooks/brain_session_start.py
+## ===== WORKSPACE BRAIN (auto-loaded at SessionStart) =====
+This is the curated, compaction-proof memory of the workspace.
+Treat it as ground truth for current state, active threads, and decisions.
+Update it via the Edit tool whenever something worth preserving happens.
+
+# WORKSPACE BRAIN
+> Auto-injected at session start. Updated before any context compaction.
+...
+## ===== END BRAIN — resume work =====
+
+$ echo '{"trigger":"auto"}' | python3 .claude/hooks/brain_pre_compact.py
+{"decision": "block", "reason": "Auto-compaction was paused once so you can preserve working state first. ..."}
+
+$ echo '{"trigger":"auto"}' | python3 .claude/hooks/brain_pre_compact.py
+$                                   # second time within 10 min: compaction is let through
+```
+
+## How it works
 
 ```mermaid
 sequenceDiagram
     autonumber
     participant You
-    participant Session1 as Claude (session 1)
+    participant S1 as Claude (session 1)
     participant Brain as WORKSPACE_BRAIN.md
-    participant Session2 as Claude (session 2, hours later)
+    participant S2 as Claude (later session)
 
-    You->>Session1: "Let's work on X"
-    Session1->>Session1: makes decisions, juggles threads<br/>(context fills)
-    Note over Session1: ~150k tokens — auto-compaction imminent
-    Session1->>Session1: PreCompact blocks the compaction once
-    Session1->>Brain: Edit: flush decisions, threads, key numbers
-    Note over Session1: compaction proceeds (lossy)
-    Session1->>You: "session over"
-
-    You->>Session2: opens new session
-    Brain->>Session2: SessionStart hook injects brain
-    Session2->>You: "Right — we were shipping X.<br/>Decision Y stands.<br/>Thread Z is still blocked on legal."
+    You->>S1: "Let's work on X"
+    Note over S1: context fills, auto-compaction is about to run
+    S1->>S1: PreCompact hook blocks the compaction once
+    S1->>Brain: Edit: write decisions, threads, key numbers
+    Note over S1: compaction proceeds (lossy)
+    You->>S2: open a new session
+    Brain->>S2: SessionStart hook injects the brain
+    S2->>You: picks up where session 1 left off
 ```
-
-Two hooks:
 
 | Hook | Fires when | What it does |
-|------|-----------|--------------|
-| **`SessionStart`** | Every new, resumed, or post-compaction session | Injects `WORKSPACE_BRAIN.md` as Claude's first context. After a compaction it also asks Claude to reconcile any state the summary dropped. |
-| **`PreCompact`** | Just before Claude Code **auto**-compresses the conversation | Pauses the compaction *once* and tells Claude to flush working state into the brain first; then compaction proceeds. Manual `/compact` is never blocked. |
+|------|------------|--------------|
+| `SessionStart` | New, resumed or post-compaction session | Prints `WORKSPACE_BRAIN.md` to stdout, which Claude Code adds to the context. After a compaction it also asks Claude to record anything the summary dropped. |
+| `PreCompact` | Just before an **auto** compaction | Returns `{"decision": "block", "reason": ...}` once, so Claude gets a turn to update the brain; the next compaction within 10 minutes goes through. Manual `/compact` is never blocked, and any error lets compaction proceed. |
+| `Stop` (opt-in) | Claude is about to end its turn | If the brain has not been touched for 30 minutes, blocks one stop and asks Claude to update it. Install with `--with-stop-hook`. |
 
-The brain file is hand-curated (with Claude's help). The hooks make sure it gets *read* at the start and *updated* before loss.
+Why block instead of printing a reminder: Claude Code only passes hook stdout to the model for `SessionStart` and `UserPromptSubmit`. For `PreCompact`, the block decision's `reason` is the only way to reach the model.
 
-> **Why block instead of just printing a reminder?** Claude only ingests hook *stdout* for `SessionStart` and `UserPromptSubmit` — a `PreCompact` hook's stdout goes to the debug log, never to the model. So the only way to reach Claude before compaction is to pause it once with a `block` decision whose reason *is* the flush instruction. The block is one-shot (a short-TTL marker lets the next compaction through) and fails open on any error, so it can never wedge a session.
-
----
-
-## Quick Start
-
-### Install (one line, in your project directory)
-
-**macOS / Linux:**
-```bash
-curl -sSL https://raw.githubusercontent.com/jim4226/claude-workspace-brain/main/install.sh | bash
-```
-
-**Windows (PowerShell):**
-```powershell
-irm https://raw.githubusercontent.com/jim4226/claude-workspace-brain/main/install.ps1 | iex
-```
-
-Both bootstrap by cloning the repo into a cache directory and copying the template (10 files, ~32 KB) into your current project. Idempotent: re-running merges with your existing `.claude/settings.json` rather than clobbering it.
-
-### Initialize (60 sec)
-
-```
-> /brain-init
-```
-
-Claude asks 6 questions (project type, current sprint, one in-flight thread, one recent decision + reason, one open question) and scaffolds a personalized brain. Most projects score 70+ on the linter immediately.
-
-### Done
-
-Your next session starts with `Loading workspace brain...` in the status line, then Claude's first reply references your actual project state.
-
----
-
-## Real-world usage
-
-Built for [BoneVision](https://github.com/bonevisionlabs) (digital orthopedics research + product). Across 6 months and ~200 sessions:
-
-- Brain currently runs ~230 lines / 26 KB
-- 20 decisions logged with rationale (the *why* survives, not just the *what*)
-- Maintained 6 active in-flight threads across multiple compactions without re-explanation
-- Currently scores **83/100** on its own linter (honest — it's slightly over the soft size budget)
-
-That's not a benchmark, it's a maintenance story. The repo's value is that it keeps quality up *across* the compaction boundary, not that it tops a leaderboard.
-
----
-
-## What You Get
+## What gets installed
 
 ```
 your-project/
-├── WORKSPACE_BRAIN.md          # the brain itself - edit this
+├── WORKSPACE_BRAIN.md                 # the brain: edit this
 └── .claude/
-    ├── settings.json            # wires up the hooks (merged if you had one)
+    ├── settings.json                  # hook wiring (merged if you had one)
     ├── hooks/
-    │   ├── brain_session_start.py    # injects brain at session start
-    │   ├── brain_pre_compact.py      # nudges Claude to flush before compact
-    │   └── brain_stop.py             # opt-in opportunistic flush
+    │   ├── brain_session_start.py     # injects the brain
+    │   ├── brain_pre_compact.py       # asks for a flush before auto-compaction
+    │   └── brain_stop.py              # opt-in, only wired with --with-stop-hook
     ├── commands/
-    │   ├── brain.md                  # /brain        - view + edit
-    │   ├── brain-init.md             # /brain-init   - scaffold in 60 sec
-    │   ├── brain-archive.md          # /brain-archive - auto-prune stale entries
-    │   └── brain-grade.md            # /brain-grade  - AI quality review
+    │   ├── brain.md                   # /brain          summarise or edit
+    │   ├── brain-init.md              # /brain-init     scaffold from a short Q&A
+    │   ├── brain-archive.md           # /brain-archive  move stale entries to an archive file
+    │   └── brain-grade.md             # /brain-grade    AI quality review
     └── scripts/
-        └── brain_lint.py             # static quality scorer
+        └── brain_lint.py              # static quality score
 ```
 
-Plus, in the repo (not installed by default):
+## The brain file
 
-```
-brain-viewer.html              # interactive HTML viewer — drop in project root
-eval/
-├── abtest.py                  # A/B harness: does the brain actually help?
-├── questions.json             # 5 brain-dependent held-out questions
-└── fixtures/sample_brain.md   # synthetic brain for demos
-```
+Seven sections, kept in this order (the linter checks for them):
 
----
+| Section | Purpose | Good entry |
+|---------|---------|------------|
+| ACTIVE FOCUS | Current goal and sprint, one paragraph | "Shipping Stripe webhook signing by May 21 for compliance review" |
+| ACTIVE THREADS | In-flight work, newest first | "(in-progress) Schema migration for `users.tier`, blocked on Eng meeting" |
+| DECISIONS LOG | Decisions with the reason | "**2026-05-12**: switched from Memcached to Redis. Reason: Memcached lost data on staging restart" |
+| SYNAPSES | Non-obvious cross-references | "Stripe webhook <-> `orders.fulfillment_state` enum: add value before deploying handler" |
+| KEY NUMBERS | Stable facts asked about repeatedly | "Prod URL: api.example.com (eastus2, free tier 100k req/day)" |
+| RECENT SESSIONS | One line per session; archive past ~10 | "**2026-05-20**: fixed CSP for blob: previews, deployed v3" |
+| OPEN QUESTIONS | Unresolved items; delete when answered | "Is legal review needed before staging or only before prod?" |
 
-## The Brain File: Section Guide
+Leave out anything already in `CLAUDE.md`, `git log` or the code. Full examples for other project types are in [`examples/`](examples/).
 
-Each section has a specific job. Keep them in this order — hooks and linter assume it.
+The linter warns above 16 KB; the `SessionStart` hook truncates injection at 32 KB (`BRAIN_MAX_KB`). `/brain-archive` moves old entries to `WORKSPACE_BRAIN_ARCHIVE.md`.
 
-| Section | Purpose | Good entry | Bad entry |
-|---------|---------|------------|-----------|
-| **ACTIVE FOCUS** | One paragraph: current goal + sprint | "Shipping Stripe webhook signing by May 21 for compliance review" | "Working on auth" |
-| **ACTIVE THREADS** | In-flight work, newest first | "(in-progress) Schema migration for `users.tier` — blocked on Eng meeting" | "Various improvements" |
-| **DECISIONS LOG** | Judgment calls + the **why** | "**2026-05-12**: switched from Memcached to Redis. Reason: Memcached lost data on staging restart" | "**2026-05-12**: switched to Redis" |
-| **SYNAPSES** | Non-obvious cross-references | "Stripe webhook <-> `orders.fulfillment_state` enum — add value before deploying handler" | "Various coupling" |
-| **KEY NUMBERS** | Stable facts asked about repeatedly | "Prod URL: api.example.com (Azure SWA, eastus2, free tier 100k req/day)" | "We use Azure" |
-| **RECENT SESSIONS** | One line per session, prepend; archive past ~10 | "**2026-05-20**: fixed CSP for blob: previews, deployed v3, demo'd to Stryker" | "Did stuff today" |
-| **OPEN QUESTIONS** | Unresolved. Flush when answered. | "Is legal review needed before staging or only before prod?" | "Several open items" |
+## Tools
 
-**What NOT to put in the brain**: anything in `CLAUDE.md`, `git log`, code patterns, or auto-memory. The brain is for *non-derivable* state.
-
-If your brain grows past 16 KB, the linter warns. Past 32 KB, injection is truncated. Run `/brain-archive` to migrate stale entries to `WORKSPACE_BRAIN_ARCHIVE.md`.
-
----
-
-## Slash Commands
-
-| Command | Purpose |
-|---------|---------|
-| **`/brain`** | Summarises the brain in ~10 lines + optionally edits a section. |
-| **`/brain-init`** | Interactive Q&A flow that scaffolds a personalised brain in 60 sec. |
-| **`/brain-grade`** | AI-graded quality review on 5 axes + concrete edit suggestions. Waits for approval. |
-| **`/brain-archive`** | Migrates completed threads + sessions >10 entries old to `WORKSPACE_BRAIN_ARCHIVE.md`. |
-
----
-
-## The Linter
+### Linter
 
 ```bash
-python .claude/scripts/brain_lint.py
+python3 .claude/scripts/brain_lint.py [path/to/WORKSPACE_BRAIN.md]
 ```
 
-Six axes, 100 points total:
+Scores six axes out of 100: required sections (20), size budget (20), `Last sync:` freshness within 14 days (20), section balance (15), share of decisions with a reason (15), thread hygiene (10). Always exits 0; it is advisory.
 
-| Axis | Weight | Checks |
-|------|--------|--------|
-| Required sections | 20 | All 7 expected sections present |
-| Size budget | 20 | Under 16 KB (soft) / 32 KB (hard injection cap) |
-| Header freshness | 20 | `Last sync:` date within 14 days |
-| Section balance | 15 | No section dominates >40% of file |
-| Decision rationale | 15 | >=85% of decisions contain "Reason:" / "because" |
-| Thread hygiene | 10 | Completed threads don't outnumber active >2:1; RECENT SESSIONS <=10 |
+### `brain.py` CLI
 
-Always exits 0 — advisory, never a build blocker. No third-party deps; stdlib only.
+Run from a project root that has a `WORKSPACE_BRAIN.md`; every subcommand accepts `--brain PATH`.
 
-```
-brain_lint v1.0
-File: WORKSPACE_BRAIN.md (230 lines, 26.1 KB, 10 sections)
+| Command | What it does |
+|---------|--------------|
+| `python3 /path/to/claude-workspace-brain/brain.py show` | Print the brain |
+| `... brain.py copy` | Copy it to the clipboard (`clip`, `pbcopy`, or `xclip` / `wl-copy` / `xsel`) |
+| `... brain.py lint` | Run the linter |
+| `... brain.py serve` | Serve the HTML viewer on port 8765 and open it in a browser |
+| `... brain.py eval` | Run the A/B eval harness (below) on this brain |
 
-Score: 83/100
+### HTML viewer
 
-Breakdown:
-  [####################] Required sections       20.0 / 20
-  [#######.............] Size budget              7.4 / 20
-  [####################] Header freshness        20.0 / 20
-  [####################] Section balance         15.0 / 15
-  [##############......] Decision rationale      10.5 / 15
-  [####################] Thread hygiene          10.0 / 10
-```
-
----
-
-## The Eval Harness — does the brain actually help?
-
-Most memory tools claim value. This one measures it. The harness asks Claude 5 brain-dependent questions (e.g., "what's currently blocked?", "what was the most recent decision and why?") *with* and *without* the brain in the system prompt, then a judge model scores both answers blind on accuracy / specificity / usefulness (0-10 each).
+`python3 /path/to/claude-workspace-brain/brain.py serve` from your project (serves on `localhost:8765` and opens the viewer), or by hand:
 
 ```bash
-export ANTHROPIC_API_KEY=sk-...
+cp /path/to/claude-workspace-brain/template/brain-viewer.html .
+python3 -m http.server 8000
+# open http://localhost:8000/brain-viewer.html?path=WORKSPACE_BRAIN.md&theme=dark
+```
+
+### Eval harness: does the brain help?
+
+`eval/abtest.py` asks a model five brain-dependent questions (`eval/questions.json`) with and without the brain in the system prompt, and a judge model scores both answers 0-30. It needs the `anthropic` package and an API key:
+
+```bash
+cd claude-workspace-brain
+python3 -m eval.abtest --dry-run          # no key needed: prints the prompts, makes no API calls
 pip install anthropic
-python -m eval.abtest --runs 3
+export ANTHROPIC_API_KEY=...              # your own key
+python3 -m eval.abtest --runs 3 [--brain path/to/WORKSPACE_BRAIN.md]
 ```
 
-Real output against the bundled `eval/fixtures/sample_brain.md` (a synthetic web-app brain):
+Without `--brain` and with no `WORKSPACE_BRAIN.md` in the current directory, it uses the synthetic `eval/fixtures/sample_brain.md`. The author's recorded run on that fixture (Haiku 4.5 answering, Sonnet 4.6 judging, 15 pairs; not re-run for this README) scored a mean of 28.5/30 with the brain and 2.1/30 without, a delta of +26.40 (95% CI +24.98 to +27.82), 15 wins out of 15. On a synthetic brain with questions written to need it, a large gap is the expected result; run it on your own brain to see what it is worth there. More in [`eval/README.md`](eval/README.md).
 
-```
-abtest v1.0
-  brain:        sample_brain.md (2.6 KB)
-  questions:    5 held-out, 3 run(s) each = 15 pairs
-  answer model: claude-haiku-4-5-20251001
-  judge model:  claude-sonnet-4-6
+## Configuration
 
-  [ 1/15] current_focus        + delta=+25.0  (with=30, without=5)
-  [ 2/15] recent_decision      + delta=+29.0  (with=30, without=1)
-  [ 3/15] blocked_work         + delta=+26.0  (with=27, without=1)
-  [ 4/15] open_question        + delta=+28.0  (with=29, without=1)
-  [ 5/15] non_obvious_dep      + delta=+26.0  (with=27, without=1)
-  ...
-============================================================
-Results over 15 pairs
-============================================================
-  Mean delta (with - without):  +26.40 / 30 pts
-  95% CI:                       [+24.98, +27.82]
-  Wins / ties / losses:         15 / 0 / 0
-  Mean score WITH brain:        28.5 / 30
-  Mean score WITHOUT brain:     2.1 / 30
-  Verdict:                      Brain helps (significant at 95% CI).
-```
+| Env var | Default | Used by |
+|---------|---------|---------|
+| `BRAIN_FILE` | `WORKSPACE_BRAIN.md` | all hooks |
+| `BRAIN_MAX_KB` | `32` | `SessionStart`: injection cap |
+| `BRAIN_PRECOMPACT_TTL_MIN` | `10` | `PreCompact`: minutes before it will block again |
+| `BRAIN_STOP_INTERVAL_MIN` | `30` | `Stop`: minutes of brain inactivity before it asks for a flush |
+| `ABTEST_ANSWER_MODEL`, `ABTEST_JUDGE_MODEL` | Haiku / Sonnet | eval harness |
 
-Without the brain, Claude (Haiku 4.5) can do little more than say "I don't know" to brain-dependent questions like "what's currently blocked?" — that's the 2.1/30. With the brain in context, the same model becomes nearly the upper bound on what the judge can score (28.5/30). The delta is the value the brain provides on a fixed model.
+Set them in the environment Claude Code runs in, e.g. `BRAIN_MAX_KB=8 claude`.
 
-Cost: ~$0.05-0.15 per `--runs 3` invocation. Prompt caching reduces brain-content cost by ~90% across runs. Use `--dry-run` to see the prompts without API calls.
+## Use without Claude Code
 
----
+The hooks only run in Claude Code, but the brain is a plain Markdown file. In claude.ai, upload `WORKSPACE_BRAIN.md` as [Project](https://claude.ai/projects) knowledge, or paste it at the start of a chat with `brain.py copy`. You lose the automatic flush before compaction and the slash commands (their prompts are in `template/.claude/commands/*.md` if you want to paste them by hand); the file format, linter, viewer and eval harness still work.
 
-## Use with claude.ai (no Claude Code required)
-
-The hooks only fire inside Claude Code, but **the brain itself is just a markdown
-file** — usable with any AI chat. Two patterns work today:
-
-### Pattern A: claude.ai Projects (recommended for long-running work)
-
-[claude.ai Projects](https://claude.ai/projects) let you attach files as
-**Project knowledge** that's available to every chat in the project.
-
-1. In claude.ai, create a Project for your codebase.
-2. Click **Add content** → upload `WORKSPACE_BRAIN.md`.
-3. Every chat in that project now sees your brain in its context — same effect
-   as the SessionStart hook, but the trigger is "you start a chat in the Project,"
-   not "your session begins."
-4. When your brain changes meaningfully, re-upload to update Project knowledge.
-
-This is the closest you can get to the Claude Code experience on claude.ai.
-
-### Pattern B: Manual paste with the `brain` CLI
-
-For ad-hoc sessions or AI tools without project knowledge:
+## Running the tests
 
 ```bash
-# Clone the repo once, then from any project root:
-python /path/to/claude-workspace-brain/brain.py copy
-# (Copies WORKSPACE_BRAIN.md in cwd to clipboard.)
+cd claude-workspace-brain
+python3 -m unittest discover -s tests -v
 ```
 
-Then paste into the chat as your first message — wrap it in a code fence or
-preface with "Here is the current state of my project — treat as ground truth:"
-so the AI knows what to do with it.
+Eleven stdlib-only smoke tests: install into a temp directory, check every file lands, the hooks' output (including PreCompact's one-shot block), idempotent re-install, the linter and the CLI (including the viewer server). They take about a second. CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs a similar install-and-hooks smoke check on Linux, macOS and Windows with Python 3.8 and 3.11.
 
-The `brain` CLI also has:
+## Repository layout
 
-| Subcommand | What it does |
-|------------|-------------|
-| `brain copy` | Copy brain to clipboard (Windows `clip` / macOS `pbcopy` / Linux `xclip`+`wl-copy`+`xsel`) |
-| `brain show` | Print brain to stdout — pipe into other tools |
-| `brain lint` | Run the 6-axis quality scorer |
-| `brain serve` | Launch the HTML viewer in your browser (`python -m http.server` + open URL) |
-| `brain eval` | A/B harness against any model that speaks the Anthropic API |
-
-All subcommands accept `--brain PATH` to point at a brain outside the cwd.
-
-### What you lose without Claude Code
-
-- **No automatic flush before compaction.** claude.ai compacts long conversations
-  too, but exposes no hook — so the brain doesn't auto-update at the boundary.
-  You'll need to manually edit `WORKSPACE_BRAIN.md` between sessions, or ask
-  the chat to summarise what to add and you paste it in.
-- **No slash commands** (`/brain-init`, `/brain-grade`, `/brain-archive`).
-  The patterns are documented in `template/.claude/commands/*.md` if you want
-  to copy-paste the prompts manually.
-
-What you keep:
-- The brain file structure (sections, rules, archive pattern)
-- The linter (catches stale entries, oversize files, missing rationale)
-- The HTML viewer with synapse graph
-- The eval harness (proves the brain helps on YOUR project, against YOUR model)
-
----
-
-## How it Compares
-
-| Project | Storage | Setup | External deps | Has built-in eval? |
-|---------|---------|-------|---------------|---------------------|
-| **claude-workspace-brain** *(this)* | One markdown file | One curl\|bash | None | **Yes** |
-| [ByteRover CLI (formerly Cipher)](https://github.com/campfirein/byterover-cli) | Context tree | Install and run `brv` | ByteRover CLI | No |
-| [coleam00/claude-memory-compiler](https://github.com/coleam00/claude-memory-compiler) | Knowledge articles, multiple files | Configure Agent SDK | Claude Agent SDK | No |
-| [mem0.ai integration](https://mem0.ai/blog/claude-code-memory) | Mem0 vector DB | Account + API key | Mem0 service | No |
-| [MemU](https://memu.pro) | MemU cloud | Account + API key | MemU service | No |
-
-The trade-off is the usual one: hand-curation gives you a precise, readable artifact at the cost of effort; auto-compilation scales further but you trust the compiler. This project is for people who'd rather have 200 lines of markdown they actually trust than a knowledge base they don't — and who want to *measure* whether either is helping.
-
----
-
-## Customising
-
-The template's section list is opinionated but not sacred. Common variations (see `examples/`):
-
-| Project type | Sections to add | Sections to drop |
-|--------------|-----------------|------------------|
-| Research / paper | `EXPERIMENTAL RESULTS`, `OPEN REVIEWER QUESTIONS` | (keep all) |
-| Web app / SaaS | `DEPLOY STATE`, `CUSTOMER ASKS` | `SYNAPSES` (optional) |
-| ML training | `RUNNING EXPERIMENTS`, `HYPERPARAMETER NOTES` | `RECENT SESSIONS` (training logs replace) |
-| Solo CLI tool | (none) | `SYNAPSES`, drop to 5 sections |
-
-If you rename a required section, the linter will mark it as missing — edit `REQUIRED_SECTIONS` in `brain_lint.py` to match.
-
-### Tuning the injection size
-
-```bash
-# Cap injection at 8 KB (smaller for token-conscious models)
-BRAIN_MAX_KB=8 claude
+```
+_install.py, install.sh, install.ps1   installer (+ POSIX and PowerShell wrappers)
+brain.py                               CLI: show, copy, lint, serve, eval
+template/                              files copied into your project, plus brain-viewer.html
+eval/                                  A/B harness, questions, synthetic sample brain
+examples/                              brain files adapted for a research project and a web app
+tests/                                 smoke tests
+docs/                                  README screenshots
 ```
 
-### Tuning the pre-compaction flush
+## Similar projects
 
-The `PreCompact` hook blocks an auto-compaction once to force a flush, then a
-short-lived marker lets the next compaction through so it never loops. Widen or
-narrow that window (default 10 minutes):
+| Project | Storage | External deps |
+|---------|---------|---------------|
+| claude-workspace-brain | One Markdown file | None |
+| [ByteRover CLI](https://github.com/campfirein/byterover-cli) | Context tree | ByteRover CLI |
+| [claude-memory-compiler](https://github.com/coleam00/claude-memory-compiler) | Knowledge articles, multiple files | Claude Agent SDK |
+| [mem0 integration](https://mem0.ai/blog/claude-code-memory) | Mem0 vector DB | Mem0 service + API key |
+| [MemU](https://memu.pro) | MemU cloud | MemU service + API key |
 
-```bash
-# Only force a fresh flush if the last one was >20 min ago
-BRAIN_PRECOMPACT_TTL_MIN=20 claude
-```
-
-### Tuning the optional Stop hook
-
-Off by default. Re-run the installer with `--with-stop-hook`. The hook only fires when the brain hasn't been touched in 30 minutes. Tune:
-
-```bash
-BRAIN_STOP_INTERVAL_MIN=60 claude
-```
-
----
+This one is hand-curated: you get a short file you can read and review in a PR, at the cost of keeping it tidy.
 
 ## FAQ
 
-**Why a markdown file and not a JSON / SQLite store?**
-Because Claude is excellent at reading markdown and the file doubles as documentation a human can skim. The brain is part of the project; it should be reviewable in a PR.
+**I already have `.claude/settings.json`.** The installer merges its hook entries into yours and skips any that are already there.
 
-**Won't this blow up my context window?**
-The default soft cap is 16 KB; the injection cap is 32 KB. At 32 KB the brain is roughly 7-9k tokens — meaningful but not catastrophic on a 200k-token window. The linter warns you well before you get close.
+**Can a team share it?** Yes: commit `.claude/` and `WORKSPACE_BRAIN.md`, and review brain edits like code.
 
-**What if I already have a `.claude/settings.json`?**
-The installer parses both files and merges your existing `SessionStart`/`PreCompact`/`Stop` blocks alongside the brain hooks. Idempotent — re-running won't duplicate hooks.
+**Does it send anything anywhere?** The hooks only read and print a local file. The brain goes into Claude's context like any other file Claude reads, so keep secrets out of it. The eval harness calls the Anthropic API only when you run it without `--dry-run`.
 
-**Can I use this with a team?**
-Yes. Commit `.claude/settings.json`, the hooks, and `WORKSPACE_BRAIN.md` to your repo. Each team member's Claude session picks up the brain. Treat brain edits like code edits — review them in PRs.
+**Claude Code's own auto-memory?** That is per user and lives outside the repo; the brain is per project and committed. They complement each other.
 
-**What if my project uses something other than Python?**
-The hooks themselves are Python (it's the most-installed scripting language across dev environments). Rewriting them in Node / Go / Bash would be a 50-line port — PRs welcome.
+## Contributing, security, licence
 
-**Does the brain leak to Anthropic?**
-The brain content goes into Claude's context the same way every file you read does. If your brain contains secrets, that's a problem with secrets in your brain, not with the hook itself. Standard advice: don't commit secrets, don't paste secrets into Claude.
+See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and [CHANGELOG.md](CHANGELOG.md). MIT licence, see [LICENSE](LICENSE).
 
-**What about the auto-memory at `~/.claude/projects/.../memory/`?**
-Claude Code's auto-memory is per-user-per-project (lives outside the repo). The brain is per-repo (committed). They complement each other: auto-memory holds *your* preferences and tooling notes, the brain holds the *project's* state.
-
-**How do I render the HTML viewer?**
-```bash
-# from your project root
-python -m http.server 8000
-# then open
-http://localhost:8000/template/brain-viewer.html?path=/WORKSPACE_BRAIN.md
-```
-Or pass `?theme=dark` for the dark variant.
-
----
-
-## License
-
-MIT. See [LICENSE](LICENSE).
-
-## Contributing
-
-Issues and PRs welcome. Particularly interested in:
-
-- Hook ports to other runtimes (Node, Bash, Go)
-- Project-type-specific brain templates (the `examples/` directory)
-- Linter rule refinements
-- Additional held-out questions for the eval harness
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow.
-
-## Credits
-
-Built for [BoneVision](https://github.com/bonevisionlabs) and battle-tested across a multi-month research + product cycle. The PreCompact hook idea was discussed in [anthropics/claude-code#43733](https://github.com/anthropics/claude-code/issues/43733). The brain-viewer's force-directed synapse graph was inspired by [Obsidian](https://obsidian.md/)'s graph view.
+The PreCompact idea was discussed in [anthropics/claude-code#43733](https://github.com/anthropics/claude-code/issues/43733); the viewer's synapse graph is inspired by [Obsidian](https://obsidian.md/)'s graph view.

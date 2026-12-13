@@ -7,6 +7,26 @@ All notable changes to this project will be documented here. Format loosely foll
 ## [Unreleased]
 
 ### Fixed
+- **Installer writes a working interpreter into the hooks.** Hook commands now
+  use `python` only when it is on PATH, else `python3` (macOS and many Linux
+  distros ship only `python3`, so `python ...` hooks silently failed there).
+  Override with `--python <cmd>`. Re-runs stay idempotent across interpreters.
+- **`curl ... | bash` no longer crashes** with `EOFError` at the confirmation
+  prompt; the installer now aborts cleanly and the documented one-liner passes
+  `--yes` (`| bash -s -- --yes`).
+- **`brain.py eval` uses the brain in your current directory** instead of
+  silently falling back to the bundled fixture.
+- **`brain.py serve` opens a working viewer** when run from a project that
+  does not contain the repo (the viewer URL used a `../` path and 404'd). The
+  server now listens on `localhost` only.
+
+### Added
+- **`tests/test_smoke.py`** — stdlib `unittest` smoke tests (install, hooks,
+  linter, CLI): `python -m unittest discover -s tests -v`.
+
+### Changed
+- **README** rewritten around a verified quickstart; screenshots replaced with
+  ones of the viewer rendering the bundled synthetic `eval/fixtures/sample_brain.md`.
 - **Hooks now actually reach the model.** Claude Code only injects hook *stdout*
   into context for `SessionStart` / `UserPromptSubmit`; `PreCompact` and `Stop`
   stdout go to the debug log only. The old hooks printed flush directives Claude
@@ -54,7 +74,7 @@ The "extraordinary first impression" pass.
 - **`template/brain-viewer.html`** — self-contained interactive viewer with
   dark/light themes, animated force-directed synapse graph, section cards.
   Renders any `WORKSPACE_BRAIN.md` served over `python -m http.server`.
-  Generic port of the battle-tested BoneVision viewer.
+  Generic port of the viewer from the author's own project.
 - **`eval/abtest.py`** — A/B harness using the Anthropic SDK. Asks Claude 5
   brain-dependent questions with/without the brain, judge model scores
   both blind 0-30, reports mean delta + 95% CI. Prompt caching cuts brain
@@ -65,8 +85,8 @@ The "extraordinary first impression" pass.
 - **`/brain-archive` slash command** — auto-migrates stale completed
   threads + old sessions to `WORKSPACE_BRAIN_ARCHIVE.md`, with an approval
   gate before any edits.
-- **`docs/brain-viewer-hero{,-dark}.png`** — hero screenshots of viewer
-  rendering a real brain, embedded in README.
+- **`docs/brain-viewer-hero{,-dark}.png`** — hero screenshots of the viewer,
+  embedded in README (replaced in Unreleased).
 - **`CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`** — project meta files.
 - **`.github/ISSUE_TEMPLATE/`** — bug + feature request templates.
 
@@ -74,7 +94,7 @@ The "extraordinary first impression" pass.
 - **README** — new hero with two-line tagline naming the pain, embedded
   viewer screenshot, mermaid lifecycle diagram, 3-bullet differentiator
   callout, sharpened comparison table vs Cipher / mem0 / memory-compiler /
-  MemU, real-usage callout with concrete numbers from BoneVision.
+  MemU, real-usage callout with concrete numbers from the author's own project.
 - **Brain viewer accepts `?theme=dark|light` URL param** to override the
   default light theme; useful for headless screenshots and embedded demos.
 

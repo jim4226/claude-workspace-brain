@@ -6,12 +6,16 @@ overwrite existing files without --force.
 
 Usage:
     python _install.py [--target <path>] [--force] [--yes] [--with-stop-hook]
+                       [--python <cmd>]
 
 Defaults:
     --target  current working directory
     --force   off (skip files that already exist)
     --yes     off (prompts before writing)
     --with-stop-hook  off (enables the opportunistic Stop hook)
+    --python  interpreter command written into the hook commands in
+              settings.json. Default: `python` if it is on PATH, else `python3`
+              (macOS and many Linux distros ship only `python3`).
 """
 from __future__ import annotations
 
@@ -55,10 +59,41 @@ STOP_HOOK_BLOCK = {
 }
 
 
+def default_python_cmd() -> str:
+    """Interpreter command the hooks should use on this machine."""
+    if shutil.which("python"):
+        return "python"
+    if shutil.which("python3"):
+        return "python3"
+    return "python"
+
+
+def _with_interpreter(block: dict, python_cmd: str) -> dict:
+    """Copy of a hook block with a leading `python ` swapped for python_cmd."""
+    block = json.loads(json.dumps(block))
+    for h in block.get("hooks", []):
+        cmd = h.get("command", "")
+        if cmd.startswith("python "):
+            h["command"] = python_cmd + cmd[len("python"):]
+    return block
+
+
+def _script_of(command) -> str:
+    """The script part of a hook command, ignoring the interpreter, so a
+    re-run with a different --python does not add duplicate hooks."""
+    parts = (command or "").split(None, 1)
+    return parts[1] if len(parts) == 2 else (command or "")
+
+
 def confirm(prompt: str, default_yes: bool) -> bool:
     if default_yes:
         return True
-    ans = input(f"{prompt} [y/N] ").strip().lower()
+    try:
+        ans = input(f"{prompt} [y/N] ").strip().lower()
+    except EOFError:
+        # No interactive stdin (e.g. `curl ... | bash`). Treat as "no".
+        print("\n  (no interactive input available - re-run with --yes to proceed)")
+        return False
     return ans in ("y", "yes")
 
 
@@ -76,11 +111,14 @@ def copy_with_check(src: Path, dst: Path, force: bool, yes: bool) -> str:
     return "created"
 
 
-def merge_settings(target: Path, force: bool, yes: bool, with_stop: bool) -> str:
+def merge_settings(target: Path, force: bool, yes: bool, with_stop: bool,
+                   python_cmd: str = "python") -> str:
     """Merge our hook entries into the target's settings.json (or create fresh)."""
     template_settings = json.loads((TEMPLATE_DIR / ".claude/settings.json").read_text(encoding="utf-8"))
     if with_stop:
         template_settings.setdefault("hooks", {}).setdefault("Stop", []).append(STOP_HOOK_BLOCK)
+    for event, blocks in template_settings.get("hooks", {}).items():
+        template_settings["hooks"][event] = [_with_interpreter(b, python_cmd) for b in blocks]
 
     target_settings_path = target / ".claude/settings.json"
     if not target_settings_path.exists():
@@ -97,9 +135,9 @@ def merge_settings(target: Path, force: bool, yes: bool, with_stop: bool) -> str
         existing_blocks = existing["hooks"].setdefault(event, [])
         for new_block in blocks:
             # naive de-dupe: same command string already present?
-            new_cmds = {h.get("command") for h in new_block.get("hooks", [])}
+            new_cmds = {_script_of(h.get("command")) for h in new_block.get("hooks", [])}
             existing_cmds = {
-                h.get("command")
+                _script_of(h.get("command"))
                 for block in existing_blocks
                 for h in block.get("hooks", [])
             }
@@ -123,18 +161,22 @@ def main() -> int:
     p.add_argument("--force", action="store_true", help="Overwrite existing files without prompting")
     p.add_argument("--yes", action="store_true", help="Assume yes to all prompts")
     p.add_argument("--with-stop-hook", action="store_true", help="Also enable the opt-in Stop hook")
+    p.add_argument("--python", default=None,
+                   help="Interpreter command for the hooks (default: python if on PATH, else python3)")
     args = p.parse_args()
 
+    python_cmd = args.python or default_python_cmd()
     target = Path(args.target).resolve()
     if not target.is_dir():
         print(f"ERROR: target is not a directory: {target}")
         return 1
 
-    print(f"claude-workspace-brain installer")
+    print("claude-workspace-brain installer")
     print(f"  target:         {target}")
     print(f"  source:         {TEMPLATE_DIR}")
     print(f"  force:          {args.force}")
     print(f"  with-stop-hook: {args.with_stop_hook}")
+    print(f"  hook python:    {python_cmd}")
     print("")
 
     if not args.yes and not args.force:
@@ -145,7 +187,7 @@ def main() -> int:
     results: dict[str, list[str]] = {"created": [], "overwritten": [], "skipped": [], "merged": [], "already-present": []}
 
     # Settings handled specially (merge instead of copy)
-    status = merge_settings(target, args.force, args.yes, args.with_stop_hook)
+    status = merge_settings(target, args.force, args.yes, args.with_stop_hook, python_cmd)
     results.setdefault(status, []).append(".claude/settings.json")
 
     for src_rel, dst_rel in FILES:
@@ -171,7 +213,7 @@ def main() -> int:
     print(f"  1. Open {target / 'WORKSPACE_BRAIN.md'} and fill in the ACTIVE FOCUS section.")
     print(f"  2. Start a new Claude Code session in this project - hooks fire automatically.")
     print(f"  3. Try /brain or /brain-grade.")
-    print(f"  4. Run `python .claude/scripts/brain_lint.py` any time to check quality.")
+    print(f"  4. Run `{python_cmd} .claude/scripts/brain_lint.py` any time to check quality.")
     return 0
 
 

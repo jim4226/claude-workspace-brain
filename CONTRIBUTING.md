@@ -24,10 +24,10 @@ Small focused PRs land fastest. Before opening one:
    ```bash
    python template/.claude/scripts/brain_lint.py template/WORKSPACE_BRAIN.md
    ```
-2. **Run the installer into a throwaway directory** if you touched the
-   installer or hooks:
+2. **Run the smoke tests** if you touched the installer, hooks or CLI
+   (stdlib only, about a second):
    ```bash
-   python _install.py --target /tmp/cwb-test --yes
+   python -m unittest discover -s tests -v
    ```
 3. **Smoke-test the eval in dry-run** if you touched it:
    ```bash

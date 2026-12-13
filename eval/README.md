@@ -11,7 +11,7 @@ Lives at `template/.claude/scripts/brain_lint.py`. After install, runs in-projec
 python .claude/scripts/brain_lint.py [path-to-brain.md]
 ```
 
-Scores 6 axes (total 100). See the [main README](../README.md#the-linter) for details.
+Scores 6 axes (total 100). See the [main README](../README.md#linter) for details.
 
 The linter is intentionally simple: no AST, no LLM call, no dependencies beyond
 the stdlib. It catches the cheap stuff (file too big, no Reason: rationale,
@@ -65,5 +65,5 @@ accuracy / specificity / usefulness and reports the mean delta + 95% CI. Default
 to Haiku for the answers and Sonnet for the judge; override with
 `ABTEST_ANSWER_MODEL` / `ABTEST_JUDGE_MODEL`. Point it at your real brain with
 `--brain ./WORKSPACE_BRAIN.md`. See the
-[main README](../README.md#the-eval-harness--does-the-brain-actually-help) for
+[main README](../README.md#eval-harness-does-the-brain-help) for
 example output and cost.
