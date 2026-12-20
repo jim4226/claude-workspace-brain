@@ -1,69 +1,34 @@
-# Brain quality eval
+# Evaluating Workspace Brain
 
-Two flavors of evaluation are baked in: a **static linter** (no LLM, deterministic)
-and an **AI-graded review** (Claude reads the brain and scores it).
+The [A/B harness](abtest.py) asks how much access to the notes changes a model’s answers about a fictional project. The [static linter](#static-linter) and [AI review](#ai-graded-review) check the quality of the document itself.
+
+## Reproduce the comparison
+
+From the repository root on `main`, use Python 3.8+ to preview the first prompt offline.
+
+```bash
+python3 -m eval.abtest --brain eval/fixtures/sample_brain.md --runs 3 --dry-run
+```
+
+The [synthetic notes](fixtures/sample_brain.md) describe a fictional payments dashboard. All [five questions](questions.json) ask about details in those notes, such as a blocked invoice export. Three repetitions give 15 pairs. The preview shows the input file, models, number of pairs and part of the first prompt. It makes no API calls and returns no scores.
+
+Follow the [paid rerun instructions and reported results](../README.md#eval-harness-does-the-brain-help) for a scored run. Each pair uses two answer requests and one judge request. The judge sees the reference notes and both answers in randomized order. It scores accuracy, specificity and usefulness on a 0–10 scale each.
+
+- Verify the input path in the preview. If the `--brain` path is missing, the script can use a local `WORKSPACE_BRAIN.md` or the fixture instead.
+- Check `summary.n_pairs` in the output JSON. The script skips failed pairs and summarizes successful ones.
+- Record the commit, prompts, model IDs, SDK version and any failures with the output. The interval uses the standard error across pairs, so repeated questions about the same project limit its interpretation.
+- To evaluate another project, pass `--brain` and `--questions` with files you can share with Anthropic. Use the [question format](questions.json) and set `ABTEST_ANSWER_MODEL` and `ABTEST_JUDGE_MODEL` to change the defaults. Review saved answers before sharing them.
 
 ## Static linter
 
-Lives at `template/.claude/scripts/brain_lint.py`. After install, runs in-project:
+Run the [linter](../template/.claude/scripts/brain_lint.py) from a project with the hooks installed.
 
 ```bash
-python .claude/scripts/brain_lint.py [path-to-brain.md]
+python3 .claude/scripts/brain_lint.py
 ```
 
-Scores 6 axes (total 100). See the [main README](../README.md#linter) for details.
-
-The linter is intentionally simple: no AST, no LLM call, no dependencies beyond
-the stdlib. It catches the cheap stuff (file too big, no Reason: rationale,
-stale Last sync date) so you save the LLM round-trip for the harder questions.
+The linter uses the Python standard library to score [six criteria](../README.md#linter) out of 100 points in total. It flags issues such as stale dates, oversized files or decisions without a rationale.
 
 ## AI-graded review
 
-The `/brain-grade` slash command (defined in `template/.claude/commands/brain-grade.md`)
-asks Claude to:
-
-1. Run the static linter and report its findings.
-2. Read the brain and score it 0-10 on **freshness**, **signal-to-noise**,
-   **specificity**, **reason coverage**, and **section balance**.
-3. Propose 1-3 specific edits (entries to remove, rewrite, archive) with
-   exact Edit-tool calls — wait for your approval before applying.
-4. Emit a final line: `Brain quality: <score>/100. <one-sentence recommendation>.`
-
-Run after big sessions or every couple of weeks.
-
-## Building your own brain eval
-
-If you want to compare brain-on vs brain-off objectively, the recipe is:
-
-1. Snapshot the brain (`cp WORKSPACE_BRAIN.md WORKSPACE_BRAIN.bak`).
-2. Start a fresh session, ask Claude a project-specific question that depends
-   on brain content (e.g., "what's the current deploy state? which threads are
-   blocked? what was the most recent decision?").
-3. Score the answer 0-3 on accuracy.
-4. Disable the SessionStart hook (`mv .claude/hooks/brain_session_start.py /tmp/`).
-5. Start another fresh session, ask the same question.
-6. Score again. The delta is your brain's value.
-
-That's the manual version. For the automated equivalent, the repo ships
-**`eval/abtest.py`** (described next).
-
-## Automated A/B harness (`eval/abtest.py`)
-
-The harness runs the loop above for you, over a held-out question set, with a
-judge model scoring both answers blind:
-
-```bash
-export ANTHROPIC_API_KEY=sk-...
-pip install anthropic
-python -m eval.abtest --runs 3        # or: python brain.py eval --runs 3
-python -m eval.abtest --dry-run       # print the prompts, make no API calls
-```
-
-It asks each brain-dependent question in `eval/questions.json` twice — with and
-without the brain in the system prompt — then a judge scores both 0-30 on
-accuracy / specificity / usefulness and reports the mean delta + 95% CI. Defaults
-to Haiku for the answers and Sonnet for the judge; override with
-`ABTEST_ANSWER_MODEL` / `ABTEST_JUDGE_MODEL`. Point it at your real brain with
-`--brain ./WORKSPACE_BRAIN.md`. See the
-[main README](../README.md#eval-harness-does-the-brain-help) for
-example output and cost.
+In Claude Code, [`/brain-grade`](../template/.claude/commands/brain-grade.md) runs the linter and reviews the notes for freshness, signal-to-noise, specificity, reason coverage and section balance. It asks for approval before applying edits. This review scores the document separately from the paired answer comparison.
