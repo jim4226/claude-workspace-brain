@@ -1,0 +1,146 @@
+[
+  {
+    "id": "shipping",
+    "history": {
+      "Active focus": "Ship the label printer update for the Glasgow warehouse.",
+      "Active threads": "The scanner fix SH-14 is on hold until the test scanner arrives. Inez can review print jobs.",
+      "Decisions log": "The team chose ZPL because the floor printers do not support PDF.",
+      "Key numbers": "Enable rollout only if fewer than 2 labels fail per 100.",
+      "Recent sessions": "The last shift was still using the old scanner."
+    },
+    "update": "Today's receiving log confirms that the test scanner arrived. The latest test has 2 failures out of 100. Inez printed labels on bench 7.",
+    "questions": [
+      {"kind":"history","ask":"Why did the team choose ZPL?","answer":"Printers lack PDF support","other":["Licensing costs","Faster printing"]},
+      {"kind":"current","ask":"Which bench was used today?","answer":"7","other":["2","14"]},
+      {"kind":"update","ask":"Is the scanner delivery still blocking SH-14?","answer":"No","other":["Yes","The team cancelled SH-14"]},
+      {"kind":"apply","ask":"What does the failure rule say about this run?","answer":"Hold the release","other":["Enable rollout","Ignore these results"]},
+      {"kind":"unknown","ask":"Who signed off on the release?","answer":"Unknown","other":["Inez","The receiving team","The printer vendor"]}
+    ]
+  },
+  {
+    "id": "gallery",
+    "history": {
+      "Active focus": "Prepare audio tours for three museum galleries.",
+      "Active threads": "The French translation is in review. The Spanish tour is blocked by a missing pronunciation guide.",
+      "Decisions log": "Record the guide with local volunteers because the place names vary by dialect.",
+      "Key numbers": "Use a second recorder for sessions that exceed 40 minutes.",
+      "Recent sessions": "The previous upload of the French tour failed."
+    },
+    "update": "The exhibit lead approved the French translation today. The upload has not been retried. Tomorrow's recording is 41 minutes long.",
+    "questions": [
+      {"kind":"history","ask":"Which material was missing for the Spanish tour?","answer":"Pronunciation guide","other":["French script","An audio license"]},
+      {"kind":"current","ask":"How long is tomorrow's session?","answer":"41 minutes","other":["40 minutes","Three hours"]},
+      {"kind":"update","ask":"What is the current state of the French translation?","answer":"Approved","other":["In review","Rejected"]},
+      {"kind":"apply","ask":"How many recorders does the session need under the policy?","answer":"Two","other":["One","Three"]},
+      {"kind":"unknown","ask":"When will the Spanish guide arrive?","answer":"Unknown","other":["Tomorrow","Today","Next month"]}
+    ]
+  },
+  {
+    "id": "billing",
+    "history": {
+      "Active focus": "Prepare the spring invoice export for a customer trial.",
+      "Active threads": "Invoice export is waiting for a sample file from the finance team. Priya is reviewing the chart colors.",
+      "Decisions log": "Use CSV for the trial because several clients need offline imports.",
+      "Key numbers": "Escalate duplicate invoice rates at or above 3 percent.",
+      "Recent sessions": "The March preview used XML and showed 2 percent duplicates."
+    },
+    "update": "Finance supplied the sample file this morning. The new dry run reported 3 percent duplicates on 400 invoices. A customer asked whether XML could be considered next year.",
+    "questions": [
+      {"kind":"history","ask":"Which requirement drove the export decision?","answer":"Offline imports","other":["Encryption","Chart colors"]},
+      {"kind":"current","ask":"How many invoices did the new dry run include?","answer":"400","other":["3","200"]},
+      {"kind":"update","ask":"Is the sample file still outstanding?","answer":"No","other":["Yes","Finance cancelled the trial"]},
+      {"kind":"apply","ask":"What should the team do with the new duplicate rate?","answer":"Escalate it","other":["Treat it as below threshold","Round it down"]},
+      {"kind":"unknown","ask":"Who owns the export implementation?","answer":"Unknown","other":["Priya","Finance","The customer"]}
+    ]
+  },
+  {
+    "id": "reservoir",
+    "history": {
+      "Active focus": "Rehearse a field sensor deployment at the reservoir.",
+      "Active threads": "Technicians paused station B while waiting for a power adapter. A spare is assigned to station C.",
+      "Decisions log": "Keep raw samples for replay after intermittent network outages.",
+      "Key numbers": "Replace a probe if its absolute drift exceeds 0.5 degrees.",
+      "Recent sessions": "The previous reading showed a drift of 0.7 degrees for station B."
+    },
+    "update": "A technician fitted the power adapter at station B on Monday. Today's reading shows a drift of 0.4 degrees. The west pier is closed.",
+    "questions": [
+      {"kind":"history","ask":"Why were raw samples retained?","answer":"Replay after outages","other":["Compress uploads","Reduce probe temperature"]},
+      {"kind":"current","ask":"Which pier is closed?","answer":"West","other":["East","North"]},
+      {"kind":"update","ask":"What happened to station B's adapter?","answer":"Installed","other":["Still awaiting delivery","Sent to C"]},
+      {"kind":"apply","ask":"Based on today's drift alone, should the probe be replaced?","answer":"No","other":["Yes","Only if the pier reopens"]},
+      {"kind":"unknown","ask":"Who manufactured the adapter?","answer":"Unknown","other":["Harbor Lab","Pier Supply","Station C"]}
+    ]
+  },
+  {
+    "id": "release",
+    "history": {
+      "Active focus": "Prepare a mobile app release for an accessibility review.",
+      "Active threads": "Ticket APP-92 is blocked on the contrast audit. Ticket APP-80 is waiting for the screenshots.",
+      "Decisions log": "Keep the large text mode because some customers use magnification.",
+      "Key numbers": "A build needs both keyboard testing and a contrast pass before publication.",
+      "Recent sessions": "A full keyboard test passed yesterday for build 118."
+    },
+    "update": "Today's message confirms build 118 passed contrast. Build 119 has no test results yet. The screenshots were taken on a tablet.",
+    "questions": [
+      {"kind":"history","ask":"Which item was required for APP-80?","answer":"Screenshots","other":["Contrast audit","Keyboard driver"]},
+      {"kind":"current","ask":"What device was used for screenshots?","answer":"Tablet","other":["Desktop","Phone"]},
+      {"kind":"update","ask":"Is build 118 still waiting for contrast results?","answer":"No","other":["Yes","Only on the desktop"]},
+      {"kind":"apply","ask":"Which build now satisfies both accessibility checks?","answer":"118","other":["119","Both builds"]},
+      {"kind":"unknown","ask":"How many external reviewers will participate?","answer":"Unknown","other":["One","Two","Nine"]}
+    ]
+  },
+  {
+    "id": "archive",
+    "history": {
+      "Active focus": "Digitize a collection of city maps.",
+      "Active threads": "The scanner was booked for Tuesday. The curator has yet to deliver the covers.",
+      "Decisions log": "Store the original scans as TIFF because the archive requires lossless files.",
+      "Key numbers": "Transfer in batches of at most 25 maps.",
+      "Recent sessions": "The initial plan used a single batch of 20 maps."
+    },
+    "update": "The scanner booking moved to Thursday. A donation brought this run to 51 maps. A volunteer asked about JPEG copies.",
+    "questions": [
+      {"kind":"history","ask":"Which format was chosen for original scans?","answer":"TIFF","other":["JPEG","PNG"]},
+      {"kind":"current","ask":"How many maps are in the run now?","answer":"51","other":["25","20"]},
+      {"kind":"update","ask":"When is the scanner booked now?","answer":"Thursday","other":["Tuesday","Friday"]},
+      {"kind":"apply","ask":"What is the minimum number of batches needed now?","answer":"Three","other":["Two","One"]},
+      {"kind":"unknown","ask":"Which volunteer requested copies?","answer":"Unknown","other":["Lee","Morgan","Alex"]}
+    ]
+  },
+  {
+    "id": "clinic",
+    "history": {
+      "Active focus": "Schedule a public demonstration of the appointment kiosk.",
+      "Active threads": "The equipment team is waiting for a barcode reader. The room is provisionally booked for Friday.",
+      "Decisions log": "Use a paper fallback for visitors without phones.",
+      "Key numbers": "Open a second line when more than 12 people are waiting.",
+      "Recent sessions": "Last week's queue peaked at 19 people."
+    },
+    "update": "The venue moved the demonstration to Sunday and confirmed room 8. At the rehearsal today exactly 12 people were waiting.",
+    "questions": [
+      {"kind":"history","ask":"Why does the kiosk need a paper fallback?","answer":"Visitors without phones","other":["A missing printer","Power outages"]},
+      {"kind":"current","ask":"Which room is confirmed?","answer":"8","other":["12","19"]},
+      {"kind":"update","ask":"On what day is the demonstration now?","answer":"Sunday","other":["Friday","Saturday"]},
+      {"kind":"apply","ask":"Does today's queue meet the rule for opening a second line?","answer":"No","other":["Yes","Only at the end of the day"]},
+      {"kind":"unknown","ask":"How much did the barcode reader cost?","answer":"Unknown","other":["$12","$80","$190"]}
+    ]
+  },
+  {
+    "id": "library",
+    "history": {
+      "Active focus": "Reopen weekend reservations for the reading rooms.",
+      "Active threads": "Room A awaits a key. Room B is waiting on an inspection report.",
+      "Decisions log": "Choose two-hour slots to keep the rooms available to more readers.",
+      "Key numbers": "A room opens only when both a key and a signed inspection report are available for that room.",
+      "Recent sessions": "Room A already has a signed report. Room B has a key."
+    },
+    "update": "The desk received the key for room A this morning. The inspector postponed the report for room B. The librarian posted a sign at the south entrance.",
+    "questions": [
+      {"kind":"history","ask":"Why use two-hour slots?","answer":"Serve more readers","other":["Reduce cleaning costs","Limit staff hours"]},
+      {"kind":"current","ask":"Which entrance has the sign?","answer":"South","other":["West","Main"]},
+      {"kind":"update","ask":"What is the latest status of the key for room A?","answer":"Received","other":["Still missing","Returned to the vendor"]},
+      {"kind":"apply","ask":"Which rooms currently meet the reopening criteria?","answer":"Only A","other":["Only B","Both"]},
+      {"kind":"unknown","ask":"How many seats are in room A?","answer":"Unknown","other":["Two","Six","Eight"]}
+    ]
+  }
+]

@@ -1,0 +1,3 @@
+evals/**/*.sh text eol=lf
+evals/**/*.yaml text eol=lf
+eval/handoffs.json text eol=lf

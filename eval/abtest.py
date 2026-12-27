@@ -9,6 +9,7 @@ both answers blind on accuracy / specificity / usefulness (0-10 each).
 Reports mean delta + 95% CI over all (question x run) pairs.
 
 Usage:
+    python -m eval.abtest --three-way --dry-run  # structured vs summary vs no notes
     export ANTHROPIC_API_KEY=sk-...
     python -m eval.abtest                       # default: 1 run per question
     python -m eval.abtest --runs 3              # 3 runs per question (15 pairs)
@@ -205,6 +206,9 @@ def confidence_interval_95(values: list[float]) -> tuple[float, float]:
 
 
 def main() -> int:
+    if "--three-way" in sys.argv[1:]:
+        from eval.compare import main as compare
+        return compare([arg for arg in sys.argv[1:] if arg != "--three-way"])
     p = argparse.ArgumentParser(description="A/B eval: does the brain actually help?")
     p.add_argument("--brain", type=Path, default=None, help="Path to WORKSPACE_BRAIN.md")
     p.add_argument("--questions", type=Path, default=QUESTIONS_PATH)
