@@ -1,0 +1,12 @@
+{
+  "name": "jaron-tools",
+  "metadata": { "description": "Local tools for project notes, decisions and evidence-based handoffs." },
+  "owner": { "name": "Jaron Mohammed" },
+  "plugins": [
+    {
+      "name": "workspace-brain",
+      "source": "./",
+      "description": "Resume projects with a read-only handoff and a checkable decision trail."
+    }
+  ]
+}

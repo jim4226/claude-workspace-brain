@@ -20,3 +20,9 @@ eval/results/
 .env
 .env.*
 !.env.example
+
+# Derived from transfer-checks by python -m eval.direct
+/generated-direct/
+
+# Example handoff report from the quickstart
+/shift.html

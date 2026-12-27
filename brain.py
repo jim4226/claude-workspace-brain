@@ -12,6 +12,7 @@ Usage:
     python brain.py copy            # copy WORKSPACE_BRAIN.md to clipboard
     python brain.py show            # print brain to stdout
     python brain.py lint            # 6-axis quality scorer
+    python brain.py handoff [--since PREVIOUS.md]  # compare active threads
     python brain.py serve [--port N]   # launch HTML viewer in browser
     python brain.py eval [--runs N]    # A/B harness vs your brain
     python brain.py --help
@@ -121,36 +122,56 @@ def cmd_serve(args: argparse.Namespace) -> int:
             print(f"ERROR: brain-viewer.html not found.", file=sys.stderr)
             return 4
 
-    # Serve the brain's parent directory so the viewer can fetch it, and map
-    # /brain-viewer.html to the viewer file wherever it lives (the repo is
-    # usually not inside the project, so a relative path would 404).
-    import functools
     import http.server
     import threading
-    from urllib.parse import urlsplit
 
-    serve_root = brain.parent
-    port = args.port
-    url = f"http://localhost:{port}/brain-viewer.html?path={brain.name}&theme={args.theme}"
+    # Use a stable URL for the selected note. Never expose sibling files, the
+    # chosen filename or a directory index to the viewer.
+    routes = {"/brain-viewer.html": (viewer, "text/html"),
+              "/WORKSPACE_BRAIN.md": (brain, "text/plain")}
 
-    class Handler(http.server.SimpleHTTPRequestHandler):
-        def translate_path(self, path):
-            if urlsplit(path).path == "/brain-viewer.html":
-                return str(viewer)
-            return super().translate_path(path)
+    class Handler(http.server.BaseHTTPRequestHandler):
+        def send_file(self, body):
+            route = routes.get(self.path.partition("?")[0])
+            if not route:
+                self.send_error(404)
+                return
+            path, content_type = route
+            try:
+                raw = path.read_bytes()
+            except OSError:
+                self.send_error(404)
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", content_type + "; charset=utf-8")
+            self.send_header("Content-Length", str(len(raw)))
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.end_headers()
+            if body:
+                self.wfile.write(raw)
+
+        def do_GET(self):
+            self.send_file(True)
+
+        def do_HEAD(self):
+            self.send_file(False)
 
     try:
         httpd = http.server.ThreadingHTTPServer(
-            ("localhost", port), functools.partial(Handler, directory=str(serve_root)))
+            ("127.0.0.1", args.port), Handler)
     except OSError as e:
         print(f"ERROR: cannot listen on port {port}: {e}", file=sys.stderr)
         return 1
 
-    print(f"Serving {serve_root} on http://localhost:{port}")
+    port = httpd.server_port
+    url = f"http://127.0.0.1:{port}/brain-viewer.html?path=WORKSPACE_BRAIN.md&theme={args.theme}"
+    print(f"Serving only the viewer and {brain.name} on http://127.0.0.1:{port}")
     print(f"Opening viewer: {url}")
     print("Ctrl-C to stop.")
     # Open browser shortly after server starts
-    threading.Timer(1.0, lambda: webbrowser.open(url)).start()
+    if not args.no_browser:
+        threading.Timer(1.0, lambda: webbrowser.open(url)).start()
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:
@@ -201,10 +222,24 @@ def main() -> int:
     add_brain_arg(p_lint)
     p_lint.set_defaults(func=cmd_lint)
 
+    def handoff(args):
+        from brain_handoff import command
+        return command(args)
+
+    p_hand = sub.add_parser("handoff", help="Show or compare ticket status with source lines")
+    add_brain_arg(p_hand)
+    p_hand.add_argument("--since", type=Path, help="Earlier snapshot of the same project")
+    p_hand.add_argument("--format", choices=["text", "json", "html"], default="text")
+    p_hand.add_argument("--out", type=Path, help="Save to a new UTF-8 file (default: stdout)")
+    p_hand.add_argument("--check", action="store_true",
+                        help="Exit 1 if any row needs review or no rows are present")
+    p_hand.set_defaults(func=handoff)
+
     p_serve = sub.add_parser("serve", help="Launch HTML viewer in browser")
     add_brain_arg(p_serve)
     p_serve.add_argument("--port", type=int, default=8765)
     p_serve.add_argument("--theme", choices=["dark", "light"], default="light")
+    p_serve.add_argument("--no-browser", action="store_true", help="Print the URL without opening a tab")
     p_serve.set_defaults(func=cmd_serve)
 
     p_eval = sub.add_parser("eval", help="A/B harness: does the brain help on your project?")

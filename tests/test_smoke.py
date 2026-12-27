@@ -132,7 +132,7 @@ class InstalledProject(unittest.TestCase):
             port = s.getsockname()[1]
         env = dict(os.environ, BROWSER="true" if os.name != "nt" else "")
         proc = subprocess.Popen(
-            [PY, str(REPO / "brain.py"), "serve", "--port", str(port)],
+            [PY, str(REPO / "brain.py"), "serve", "--no-browser", "--port", str(port)],
             cwd=str(self.target), env=env,
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         try:
@@ -148,6 +148,11 @@ class InstalledProject(unittest.TestCase):
             self.assertIn(b"<html", viewer.lower())
             brain = urllib.request.urlopen(base + "WORKSPACE_BRAIN.md").read()
             self.assertIn(b"# WORKSPACE BRAIN", brain)
+            (self.target / "another-note.md").write_text("private", encoding="utf-8")
+            for path in ("", "another-note.md", "unused.md"):
+                with self.assertRaises(urllib.error.HTTPError) as error:
+                    urllib.request.urlopen(base + path)
+                self.assertEqual(error.exception.code, 404)
         finally:
             proc.terminate()
             proc.wait(timeout=10)
