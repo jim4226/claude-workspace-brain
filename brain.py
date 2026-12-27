@@ -12,7 +12,7 @@ Usage:
     python brain.py copy            # copy WORKSPACE_BRAIN.md to clipboard
     python brain.py show            # print brain to stdout
     python brain.py lint            # 6-axis quality scorer
-    python brain.py handoff [--since PREVIOUS.md]  # compare active threads
+    python brain.py handoff [--since PREVIOUS.md | --since-git HEAD]  # compare active threads
     python brain.py serve [--port N]   # launch HTML viewer in browser
     python brain.py eval [--runs N]    # A/B harness vs your brain
     python brain.py --help
@@ -56,8 +56,9 @@ def find_brain(explicit: Path | None) -> Path:
 
 def cmd_show(args: argparse.Namespace) -> int:
     brain = find_brain(args.brain)
-    sys.stdout.write(brain.read_text(encoding="utf-8"))
-    if not brain.read_text(encoding="utf-8").endswith("\n"):
+    content = brain.read_text(encoding="utf-8")
+    sys.stdout.write(content)
+    if not content.endswith("\n"):
         sys.stdout.write("\n")
     return 0
 
@@ -160,8 +161,9 @@ def cmd_serve(args: argparse.Namespace) -> int:
     try:
         httpd = http.server.ThreadingHTTPServer(
             ("127.0.0.1", args.port), Handler)
-    except OSError as e:
-        print(f"ERROR: cannot listen on port {port}: {e}", file=sys.stderr)
+    except (OSError, OverflowError) as e:
+        print(f"ERROR: cannot listen on port {args.port}: {e}. "
+              "Use --port 0 to let the system choose a free port.", file=sys.stderr)
         return 1
 
     port = httpd.server_port
@@ -228,7 +230,10 @@ def main() -> int:
 
     p_hand = sub.add_parser("handoff", help="Show or compare ticket status with source lines")
     add_brain_arg(p_hand)
-    p_hand.add_argument("--since", type=Path, help="Earlier snapshot of the same project")
+    baseline = p_hand.add_mutually_exclusive_group()
+    baseline.add_argument("--since", type=Path, help="Earlier snapshot of the same project")
+    baseline.add_argument("--since-git", metavar="REV",
+                          help="Compare the working file to the same path in a local Git commit")
     p_hand.add_argument("--format", choices=["text", "json", "html"], default="text")
     p_hand.add_argument("--out", type=Path, help="Save to a new UTF-8 file (default: stdout)")
     p_hand.add_argument("--check", action="store_true",

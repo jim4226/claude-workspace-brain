@@ -39,6 +39,18 @@ Keep one unindented bullet per task directly under `## ACTIVE THREADS`. Start wi
 
 Use `--format json` to process the results. `--check` exits 1 for items needing review or an empty report. Input and output errors exit 2. `--out` only creates new files. The outputs include verbatim entry text, which may be sensitive. Inspect them before sharing.
 
+### Compare with a Git commit
+
+If you already track a project note, use the version in Git as your baseline. Try it from this clone without creating a second file.
+
+```bash
+python3 brain.py handoff --brain examples/shift-end.md --since-git HEAD
+```
+
+That example still flags the duplicate WH-85 even when both snapshots are identical. For a real handoff, run `python3 /path/to/brain.py handoff --since-git HEAD --check` in your project. It compares the **working file** (including unstaged edits) with the last committed version. To compare a branch with its base, use a locally available commit, branch or tag in place of `HEAD`. The report identifies the baseline by commit. JSON also includes the full `previous_commit`.
+
+The file must exist at the same path in the selected commit. For a renamed or untracked note, use `--since` with the earlier file. Neither mode changes the index or checks out files. Keep private notes local.
+
 ### Try the plugin in Claude Code
 
 Review [the hooks](hooks/hooks.json) and [the Python handler](hooks/workspace.py) first. In a trusted project, load the checkout for a single session.
@@ -206,7 +218,8 @@ Run from a project root that has a `WORKSPACE_BRAIN.md`. Every subcommand accept
 | `... brain.py copy` | Copy it to the clipboard (`clip`, `pbcopy`, or `xclip` / `wl-copy` / `xsel`) |
 | `... brain.py lint` | Run the linter |
 | `... brain.py handoff --since previous.md` | Compare active tickets with source lines |
-| `... brain.py serve` | Serve the HTML viewer on port 8765 and open it in a browser |
+| `... brain.py handoff --since-git HEAD` | Review local edits against the committed note |
+| `... brain.py serve` | Open the viewer on port 8765. Use `--port 0` to find a free port. |
 | `... brain.py eval` | Run the A/B eval harness (below) on this brain |
 
 ### Replay the evidence

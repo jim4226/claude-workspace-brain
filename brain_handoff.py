@@ -2,7 +2,10 @@
 from __future__ import annotations
 
 import json
+import os
 import re
+import shutil
+import subprocess
 import sys
 from collections import defaultdict
 from html import escape
@@ -66,8 +69,12 @@ def snapshot(path: Path) -> list:
         raise ValueError(f"{path.name} is not a regular file")
     with path.open("rb") as stream:
         raw = stream.read(LIMIT + 1)
+    return _parse(raw, path.name)
+
+
+def _parse(raw, label):
     if len(raw) > LIMIT or b"\0" in raw:
-        raise ValueError(f"{path.name} must be UTF-8 text up to 512 KiB")
+        raise ValueError(f"{label} must be UTF-8 text up to 512 KiB")
     entries = []
     for line, body in _thread_lines(raw.decode("utf-8-sig")):
         match = THREAD.fullmatch(body)
@@ -76,6 +83,43 @@ def snapshot(path: Path) -> list:
         entries.append({"ticket": ticket[1] if ticket else None, "line": line,
                         "status": status or None, "text": detail})
     return entries
+
+
+def _git_snapshot(path: Path, ref: str):
+    """Read the same relative file from a single local commit, without a checkout."""
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._/-]*(?:[~^][0-9]*)*", ref) or ".." in ref:
+        raise ValueError("expected one Git commit, tag or branch (e.g. HEAD~1)")
+    git = shutil.which("git")
+    if not git:
+        raise ValueError("Git is required for --since-git. Use --since with a saved note instead.")
+    if path.is_symlink():
+        raise ValueError("use the tracked file itself for --since-git")
+    # Resolve from the note's own repository, even when invoked from a Git hook.
+    env = os.environ.copy()
+    for key in ("GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR", "GIT_INDEX_FILE", "GIT_PREFIX",
+                "GIT_OBJECT_DIRECTORY", "GIT_ALTERNATE_OBJECT_DIRECTORIES"):
+        env.pop(key, None)
+    env.update(GIT_TERMINAL_PROMPT="0", GIT_NO_LAZY_FETCH="1", GIT_ALLOW_PROTOCOL="")
+
+    def run(*args):
+        try:
+            return subprocess.run(
+                [git, "--no-replace-objects", "--literal-pathspecs", "-C", str(path.parent), *args],
+                stdin=subprocess.DEVNULL, capture_output=True, env=env, check=True, timeout=10,
+            ).stdout
+        except (OSError, subprocess.SubprocessError) as exc:
+            raise ValueError("cannot read that local Git revision. Check the repository and commit.") from exc
+
+    commit = run("rev-parse", "--verify", "--end-of-options", ref + "^{commit}").strip().decode("ascii")
+    # Include size so a large historical file is rejected before reading its content.
+    entry = run("ls-tree", "-lz", commit, "--", path.name)
+    fields = entry.partition(b"\t")[0].split()
+    if len(fields) != 4 or fields[0] not in (b"100644", b"100755") or fields[1] != b"blob":
+        raise ValueError(f"{path.name} was not a regular file at {commit[:12]}")
+    if int(fields[3]) > LIMIT:
+        raise ValueError(f"{path.name} must be UTF-8 text up to 512 KiB")
+    raw = run("cat-file", "blob", fields[2].decode("ascii"))
+    return _parse(raw, path.name), commit
 
 
 def _index(entries):
@@ -103,15 +147,23 @@ def _classify(old, new, comparing):
     return "unchanged" if same else "changed"
 
 
-def compare(current: Path, previous: Path | None = None) -> dict:
+def compare(current: Path, previous: Path | None = None, *, since_git: str | None = None) -> dict:
     """A missing row cannot establish completion. Never guess identity from text."""
+    if previous is not None and since_git is not None:
+        raise ValueError("choose either --since or --since-git")
     now = snapshot(current)
-    then = snapshot(previous) if previous is not None else []
+    commit = None
+    if since_git is not None:
+        then, commit = _git_snapshot(current, since_git)
+        prior = f"{current.name} @ {commit[:12]}"
+    else:
+        then = snapshot(previous) if previous is not None else []
+        prior = previous.name if previous is not None else None
     new, old = _index(now), _index(then)
     rows = []
 
     def add(key, before, after):
-        kind = _classify(before, after, previous is not None)
+        kind = _classify(before, after, prior is not None)
         rows.append({"ticket": key, "change": kind, "review": kind in REVIEW,
                      "previous": before, "current": after})
 
@@ -124,8 +176,11 @@ def compare(current: Path, previous: Path | None = None) -> dict:
         if not item["ticket"]:
             add(None, [item], [])
     rows.sort(key=lambda row: (not row["review"], row["change"] == "unchanged"))
-    return {"version": 1, "current": current.name, "previous": previous.name if previous else None,
-            "review_count": sum(r["review"] for r in rows), "rows": rows}
+    result = {"version": 1, "current": current.name, "previous": prior,
+              "review_count": sum(r["review"] for r in rows), "rows": rows}
+    if commit:
+        result["previous_commit"] = commit
+    return result
 
 
 def text_report(data):
@@ -180,7 +235,7 @@ def html_report(data):
 
 def command(args):
     try:
-        data = compare(args.brain or Path("WORKSPACE_BRAIN.md"), args.since)
+        data = compare(args.brain or Path("WORKSPACE_BRAIN.md"), args.since, since_git=args.since_git)
         if args.format == "json":
             output = json.dumps(data, ensure_ascii=False, indent=2)
         elif args.format == "html":

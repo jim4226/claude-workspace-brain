@@ -7,11 +7,13 @@ All notable changes to this project will be documented here. Format loosely foll
 ## [Unreleased]
 
 ### Added
+- Read the prior note from a local Git commit with `brain.py handoff --since-git HEAD`. The report records the resolved commit.
 - Compare two project snapshots with `brain.py handoff --since`. Review missing and repeated ticket IDs with their line numbers in text, JSON or a standalone HTML report.
 - Install `workspace-brain@jaron-tools` from this branch or a local clone.
 - Replay a six-request direct invocation comparison and recheck the recorded answers against their grading patterns.
 
 ### Fixed
+- Report an occupied or invalid viewer port and suggest `--port 0` instead of raising a traceback.
 - Exclude template placeholders, indented examples and subsections from handoff reports. Initialization and updates now preserve real ticket IDs for comparison.
 - Limit the loopback viewer to the selected note and viewer page.
 - **Installer writes a working interpreter into the hooks.** Hook commands now
