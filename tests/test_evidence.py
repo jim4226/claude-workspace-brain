@@ -41,6 +41,31 @@ class Evidence(unittest.TestCase):
                 path = Path(__file__).resolve().parents[1] / folder / case["name"] / "case.yaml"
                 self.assertIn(case["task"], path.read_text(encoding="utf-8"))
 
+    def test_replay_answer_text_against_case_definitions(self):
+        for name in audit.RECHECKS:
+            audit.recheck_answers(name, audit.load(name))
+            audit.plugin_run(name)
+        changed = audit.load("transfer-direct")
+        changed["cases"][0]["arms"]["with"]["answer"] = "unrelated"
+        with self.assertRaisesRegex(ValueError, "Answer mismatch"):
+            audit.recheck_answers("transfer-direct", changed)
+
+    def test_same_six_cases_when_invoked_directly(self):
+        from eval.direct import build, PREFIX
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "generated"
+            keys = build(root)
+            direct = audit.load("transfer-direct")["cases"]
+            self.assertEqual(keys, [case["name"] for case in direct])
+            for case in direct:
+                src = (root / case["name"] / "case.yaml").read_text(encoding="utf-8")
+                self.assertIn(case["task"], src)
+                self.assertTrue(case["task"].startswith(PREFIX))
+                self.assertNotIn("tool_used", src)
+            with self.assertRaises(FileExistsError):
+                build(root)
+
     def test_offline_demo(self):
         html = demo.render()
         match = re.search(r'<script type="application/json" id="data">(.*?)</script>', html)

@@ -1,5 +1,6 @@
 """Replay the published scores offline and inspect what the aggregate tie hides."""
 import json
+import re
 from collections import Counter
 from math import isclose
 from pathlib import Path
@@ -90,6 +91,55 @@ def plugin_run(name):
     return scores, passes, len(cases), sum(c["arms"]["with"]["handoff_calls"] > 0 for c in cases)
 
 
+RECHECKS = {
+    "paired-v4": "evals",
+    "skill-v4": "skill-smoke",
+    "slash-v4": "slash-checks",
+    "transfer-before": "transfer-checks",
+    "transfer-after": "transfer-checks",
+    "transfer-direct": "transfer-checks",
+}
+
+
+def recheck_answers(name, run):
+    """Independently replay the exact regex subset used in our synthetic cases."""
+    from eval.direct import PREFIX
+    cases = {case["name"]: case for case in run["cases"]}
+    configs = sorted((DATA.parents[1] / RECHECKS[name]).glob("*/case.yaml"))
+    expected = set()
+    for path in configs:
+        spec = path.read_text(encoding="utf-8")
+        if name == "transfer-direct" and "  - name: no-handoff" in spec:
+            continue
+        key = path.parent.name
+        expected.add(key)
+        require(key in cases, f"Missing case {key}")
+        case = cases[key]
+        prompt = spec.split("  prompt: >-\n    ", 1)[1].split("\ngraders:", 1)[0]
+        if name == "transfer-direct":
+            prompt = PREFIX + prompt
+        require(case["task"] == prompt, f"Changed prompt: {key}")
+        rules = re.findall(
+            r"  - name: ([\w-]+)\n    type: regex\n    target: last_message\n"
+            r"    pattern: '([^\n]+)'\n    flags: i", spec)
+        require(len(rules) == spec.count("type: regex") > 0, "Unsupported test definition")
+        for side, arm in case["arms"].items():
+            checks = {c["name"]: c for c in arm["checks"]}
+            wanted = {label for label, _ in rules}
+            if "  - name: no-handoff" in spec:
+                wanted.add("no-handoff")
+            if side == "with" and name != "transfer-direct" and "  - name: handoff-used" in spec:
+                wanted.add("handoff-used")
+            require(set(checks) == wanted and len(checks) == len(arm["checks"]),
+                    f"Grader set changed: {key}/{side}")
+            for label, pattern in rules:
+                matched = re.search(pattern.replace("''", "'"), arm["answer"], re.I) is not None
+                check = checks[label]
+                require(check["scored"] and matched == check["passed"],
+                        f"Answer mismatch: {key}/{side}/{label}")
+    require(set(cases) == expected, "Suite membership changed")
+
+
 def main():
     print("Unconstrained:", raw_study("comparison")[1]["summary"]["correct"])
     rows = trials()
@@ -106,6 +156,9 @@ def main():
     print("CLI extracts (scores, passes, cases, Skill tool calls in distinct cases):")
     for name in ("plugin-first", "skill-first", "plugin-interim", "skill-interim",
                  "plugin-paired", "skill-explicit", "slash"):
+        print(name, *plugin_run(name))
+    for name in RECHECKS:
+        recheck_answers(name, load(name))
         print(name, *plugin_run(name))
 
 

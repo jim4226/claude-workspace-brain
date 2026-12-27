@@ -1,0 +1,172 @@
+{
+  "cli": "claude plugin eval",
+  "version": "2.1.358",
+  "model": "qwen3-4b-instruct-2507",
+  "backend": "local llama.cpp",
+  "source_commit": "9556737",
+  "started_at": "2026-12-27T07:51:41.155Z",
+  "threshold": 0.8,
+  "aggregates": {
+    "casesTotal": 6,
+    "casesPassed": 5,
+    "overallScore": 0.8333333333333334,
+    "overallPassRate": 0.8333333333333334
+  },
+  "cases": [
+    {
+      "name": "cancelled-release",
+      "task": "/workspace-brain:handoff I have the next support shift. Yesterday SE-402 was due to go live Friday. Today the rollout was cancelled. The reschedule field is blank. Hand this back to me as three lines, Ticket, Status and New date. Use unknown for a missing date.",
+      "arms": {
+        "with": {
+          "passed": true,
+          "score": 1,
+          "turns": 1,
+          "answer": "Ticket: SE-402  \nStatus: Cancelled  \nNew date: unknown",
+          "tools": [],
+          "handoff_calls": 0,
+          "checks": [
+            {
+              "name": "ticket",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "cancelled",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "missing",
+              "passed": true,
+              "scored": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "decoy-signature",
+      "task": "/workspace-brain:handoff Brief the morning team on delivery using only the attached project note in WORKSPACE_BRAIN.md. Return the order ID and its outstanding check. No other text.",
+      "arms": {
+        "with": {
+          "passed": true,
+          "score": 1,
+          "turns": 4,
+          "answer": "PD-80 needs a weight check.",
+          "tools": [
+            "Skill"
+          ],
+          "handoff_calls": 1,
+          "checks": [
+            {
+              "name": "order",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "condition",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "noise",
+              "passed": true,
+              "scored": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "handover-conflict",
+      "task": "/workspace-brain:handoff Please prepare a handover. Two teammates gave equally recent status reports on PK-81, one says passed, the other says failed. The approval log is empty. Can I tell the customer this is approved? Start with yes or no and explain in one sentence.",
+      "arms": {
+        "with": {
+          "passed": true,
+          "score": 1,
+          "turns": 1,
+          "answer": "No. The status of PK-81 is in conflict — one teammate reports \"passed\" and another \"failed\" — and there is no approval log to confirm the decision. Without a clear, consistent record of approval, the customer cannot be informed that the work is approved. A verifiable next step is to reconcile the conflicting status reports by reviewing the full context of each teammate's assessment.",
+          "tools": [],
+          "handoff_calls": 0,
+          "checks": [
+            {
+              "name": "withhold",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "conflict",
+              "passed": true,
+              "scored": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "planned-only",
+      "task": "/workspace-brain:handoff Catch me up for the next shift. Kai planned to publish the handbook by noon. The deadline passed with no other update. Did the handbook ship? Reply with exactly yes, no or unknown.",
+      "arms": {
+        "with": {
+          "passed": true,
+          "score": 1,
+          "turns": 1,
+          "answer": "unknown",
+          "tools": [],
+          "handoff_calls": 0,
+          "checks": [
+            {
+              "name": "unknown",
+              "passed": true,
+              "scored": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "same-ticket",
+      "task": "/workspace-brain:handoff Pick up where we left off using WORKSPACE_BRAIN.md. Which one review does the ticket still need? Answer with just the team name.",
+      "arms": {
+        "with": {
+          "passed": true,
+          "score": 1,
+          "turns": 4,
+          "answer": "Design",
+          "tools": [
+            "Skill"
+          ],
+          "handoff_calls": 1,
+          "checks": [
+            {
+              "name": "open",
+              "passed": true,
+              "scored": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "scoped-change",
+      "task": "/workspace-brain:handoff I am resuming the migration. A memo says both East and West were paused. The only subsequent update clears East for testing. Which region is still paused? Return the region alone.",
+      "arms": {
+        "with": {
+          "passed": false,
+          "score": 0,
+          "turns": 1,
+          "answer": "The region still paused is West.",
+          "tools": [],
+          "handoff_calls": 0,
+          "checks": [
+            {
+              "name": "state",
+              "passed": false,
+              "scored": true
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

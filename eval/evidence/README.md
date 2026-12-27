@@ -1,5 +1,7 @@
 # Does a structured handoff beat a plain summary?
 
+**Looking for the plugin retest?** [See the same six handoffs with and without a direct Skill command](handoff-retest.md). The formatting experiment below is separate.
+
 **They tied at 147/160 each.** A local Qwen3-4B model answered 118/160 correctly with only the latest update. These are 40 synthetic questions in four answer orders, across eight fictional projects. The [Claude Code plugin tests](#claude-code-plugin-tests) are a separate experiment.
 
 The original five-question benchmark gave only one side the information needed to answer. This time both full contexts contain the **same sentences in the same order**. One adds section headings and line breaks. The plain summary joins the sentences into a paragraph. Every condition gets the latest update, the same question and the same four choices, including “Unknown.”
@@ -44,7 +46,7 @@ The model here was also local Qwen3-4B-Instruct-2507. Claude Code 2.1.358 ran th
 | --- | ---: | ---: | ---: | ---: |
 | [First](plugin-first.json) · [explicit](skill-first.json) | 8/10 | 7/10 | 0/8 | 3/3 |
 | [Interim](plugin-interim.json) · [explicit](skill-interim.json) | 9/10 | 6/10 | 1/8 | 1/3 |
-| [Final](plugin-paired.json) · [explicit](skill-explicit.json) | **8/10** | **7/10** | **0/8** | **2/3** |
+| [Original baseline](plugin-paired.json) · [explicit](skill-explicit.json) | **8/10** | **7/10** | **0/8** | **2/3** |
 
 - The [paired suite](../../evals) includes four file-based tasks, four inline handoffs and two unrelated controls. Both arms can access the same evidence. The plugin can inject the project file at session start. Seven handoffs make no Skill request, one hints that the Skill is available. The CLI reports Skill calls separately from the paired answer score. The final run's mean graded score was 91.7% with the plugin and 81.7% without it. A case passes at 80% of its scored checks. No automatic Skill calls were observed in the final paired run. The plugin can affect context even when the model skips the Skill.
 - On the final run, Qwen gave a wrong number on the arithmetic control and contradicted itself by listing warehouse tickets and saying no IDs were available. The [explicit suite](../../skill-smoke) requires both the requested tool call and the answer checks. On one case the answer was correct but the model skipped the requested tool call.

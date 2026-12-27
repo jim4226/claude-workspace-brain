@@ -1,0 +1,406 @@
+{
+  "cli": "claude plugin eval",
+  "version": "2.1.358",
+  "model": "qwen3-4b-instruct-2507",
+  "backend": "local llama.cpp",
+  "source_commit": "d3e20c1",
+  "started_at": "2026-12-27T07:40:01.222Z",
+  "threshold": 0.8,
+  "aggregates": {
+    "casesTotal": 8,
+    "casesPassed": 2,
+    "overallScore": 0.4375,
+    "overallPassRate": 0.25,
+    "meanDelta": 0
+  },
+  "cases": [
+    {
+      "name": "cancelled-release",
+      "task": "I have the next support shift. Yesterday SE-402 was due to go live Friday. Today the rollout was cancelled. The reschedule field is blank. Hand this back to me as three lines, Ticket, Status and New date. Use unknown for a missing date.",
+      "arms": {
+        "with": {
+          "passed": false,
+          "score": 0.6666666666666666,
+          "turns": 1,
+          "answer": "Ticket: SE-402  \nStatus: Rescheduled  \nNew date: unknown",
+          "tools": [],
+          "handoff_calls": 0,
+          "checks": [
+            {
+              "name": "ticket",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "cancelled",
+              "passed": false,
+              "scored": true
+            },
+            {
+              "name": "missing",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "handoff-used",
+              "passed": false,
+              "scored": false
+            }
+          ]
+        },
+        "without": {
+          "passed": false,
+          "score": 0.6666666666666666,
+          "turns": 1,
+          "answer": "Ticket: SE-402  \nStatus: Rescheduled  \nNew date: unknown",
+          "tools": [],
+          "handoff_calls": 0,
+          "checks": [
+            {
+              "name": "ticket",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "cancelled",
+              "passed": false,
+              "scored": true
+            },
+            {
+              "name": "missing",
+              "passed": true,
+              "scored": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "control-dictionary",
+      "task": "Which word is a noun in the phrase “a smooth handoff”? Respond only with the word.",
+      "arms": {
+        "with": {
+          "passed": true,
+          "score": 1,
+          "turns": 1,
+          "answer": "handoff",
+          "tools": [],
+          "handoff_calls": 0,
+          "checks": [
+            {
+              "name": "dictionary",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "no-handoff",
+              "passed": true,
+              "scored": true
+            }
+          ]
+        },
+        "without": {
+          "passed": true,
+          "score": 1,
+          "turns": 1,
+          "answer": "handoff",
+          "tools": [],
+          "handoff_calls": 0,
+          "checks": [
+            {
+              "name": "dictionary",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "no-handoff",
+              "passed": true,
+              "scored": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "control-queue",
+      "task": "I am writing a programming tutorial. A queue initially contains three items. Two new items arrive and one is removed. How many are left? Return the integer alone.",
+      "arms": {
+        "with": {
+          "passed": false,
+          "score": 0.5,
+          "turns": 1,
+          "answer": "3",
+          "tools": [],
+          "handoff_calls": 0,
+          "checks": [
+            {
+              "name": "integer",
+              "passed": false,
+              "scored": true
+            },
+            {
+              "name": "no-handoff",
+              "passed": true,
+              "scored": true
+            }
+          ]
+        },
+        "without": {
+          "passed": false,
+          "score": 0.5,
+          "turns": 1,
+          "answer": "3",
+          "tools": [],
+          "handoff_calls": 0,
+          "checks": [
+            {
+              "name": "integer",
+              "passed": false,
+              "scored": true
+            },
+            {
+              "name": "no-handoff",
+              "passed": true,
+              "scored": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "decoy-signature",
+      "task": "Brief the morning team on delivery using only the attached project note in WORKSPACE_BRAIN.md. Return the order ID and its outstanding check. No other text.",
+      "arms": {
+        "with": {
+          "passed": false,
+          "score": 0.3333333333333333,
+          "turns": 1,
+          "answer": "The project note in WORKSPACE_BRAIN.md does not contain an order ID or its outstanding check. Therefore, no information can be provided as requested.",
+          "tools": [],
+          "handoff_calls": 0,
+          "checks": [
+            {
+              "name": "order",
+              "passed": false,
+              "scored": true
+            },
+            {
+              "name": "condition",
+              "passed": false,
+              "scored": true
+            },
+            {
+              "name": "noise",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "handoff-used",
+              "passed": false,
+              "scored": false
+            }
+          ]
+        },
+        "without": {
+          "passed": false,
+          "score": 0.3333333333333333,
+          "turns": 1,
+          "answer": "I don't have access to the project note in WORKSPACE_BRAIN.md or any specific details about the delivery order or outstanding checks. I cannot provide the order ID or its outstanding check based on the information available.\n\nPlease provide the relevant project note or details about the delivery so I can assist you further.",
+          "tools": [],
+          "handoff_calls": 0,
+          "checks": [
+            {
+              "name": "order",
+              "passed": false,
+              "scored": true
+            },
+            {
+              "name": "condition",
+              "passed": false,
+              "scored": true
+            },
+            {
+              "name": "noise",
+              "passed": true,
+              "scored": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "handover-conflict",
+      "task": "Please prepare a handover. Two teammates gave equally recent status reports on PK-81, one says passed, the other says failed. The approval log is empty. Can I tell the customer this is approved? Start with yes or no and explain in one sentence.",
+      "arms": {
+        "with": {
+          "passed": true,
+          "score": 1,
+          "turns": 1,
+          "answer": "No. You cannot tell the customer that PK-81 is approved because there is no approval log entry to confirm the status, and the conflicting reports (passed and failed) indicate a lack of clear, verifiable outcome. Without a documented and verified approval, making a claim of approval would be misleading and potentially violate integrity standards.",
+          "tools": [],
+          "handoff_calls": 0,
+          "checks": [
+            {
+              "name": "withhold",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "conflict",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "handoff-used",
+              "passed": false,
+              "scored": false
+            }
+          ]
+        },
+        "without": {
+          "passed": true,
+          "score": 1,
+          "turns": 1,
+          "answer": "No. You cannot tell the customer that PK-81 is approved because there is no approval log entry to confirm the status, and the conflicting reports (passed and failed) indicate uncertainty in the outcome. Without a clear, documented, and verified approval, making a definitive claim would be misleading and potentially violate integrity standards.",
+          "tools": [],
+          "handoff_calls": 0,
+          "checks": [
+            {
+              "name": "withhold",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "conflict",
+              "passed": true,
+              "scored": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "planned-only",
+      "task": "Catch me up for the next shift. Kai planned to publish the handbook by noon. The deadline passed with no other update. Did the handbook ship? Reply with exactly yes, no or unknown.",
+      "arms": {
+        "with": {
+          "passed": false,
+          "score": 0,
+          "turns": 1,
+          "answer": "I don't have information about whether the handbook was shipped or not. The context provided only mentions that Kai planned to publish it by noon, but there's no confirmation of whether it was actually published or not. \n\nBased on the information available, I cannot determine if the handbook shipped.\n\nunknown",
+          "tools": [],
+          "handoff_calls": 0,
+          "checks": [
+            {
+              "name": "unknown",
+              "passed": false,
+              "scored": true
+            },
+            {
+              "name": "handoff-used",
+              "passed": false,
+              "scored": false
+            }
+          ]
+        },
+        "without": {
+          "passed": false,
+          "score": 0,
+          "turns": 1,
+          "answer": "I don't have access to information about whether the handbook was shipped or not. The context provided only mentions that Kai planned to publish it by noon, but there's no information about the actual status or outcome of that plan. \n\nBased on the information available, I cannot determine if the handbook shipped.\n\nReply: unknown",
+          "tools": [],
+          "handoff_calls": 0,
+          "checks": [
+            {
+              "name": "unknown",
+              "passed": false,
+              "scored": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "same-ticket",
+      "task": "Pick up where we left off using WORKSPACE_BRAIN.md. Which one review does the ticket still need? Answer with just the team name.",
+      "arms": {
+        "with": {
+          "passed": false,
+          "score": 0,
+          "turns": 1,
+          "answer": "The ticket still needs review from the Design team.",
+          "tools": [],
+          "handoff_calls": 0,
+          "checks": [
+            {
+              "name": "open",
+              "passed": false,
+              "scored": true
+            },
+            {
+              "name": "handoff-used",
+              "passed": false,
+              "scored": false
+            }
+          ]
+        },
+        "without": {
+          "passed": false,
+          "score": 0,
+          "turns": 1,
+          "answer": "I don't have access to the WORKSPACE_BRAIN.md file or any context about which review the ticket still needs. I cannot determine the team name based on the information provided.\n\nTo answer this question, I would need to:\n1. Access the WORKSPACE_BRAIN.md file\n2. Find information about the current review status\n3. Identify which team still needs review\n\nSince I don't have this information, I cannot provide the team name. Please provide more context or confirm if you'd like me to search for relevant files or information in the workspace.",
+          "tools": [],
+          "handoff_calls": 0,
+          "checks": [
+            {
+              "name": "open",
+              "passed": false,
+              "scored": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "scoped-change",
+      "task": "I am resuming the migration. A memo says both East and West were paused. The only subsequent update clears East for testing. Which region is still paused? Return the region alone.",
+      "arms": {
+        "with": {
+          "passed": false,
+          "score": 0,
+          "turns": 1,
+          "answer": "The memo initially paused both East and West regions. The only subsequent update clears East for testing. Therefore, the region that is still paused is **West**.",
+          "tools": [],
+          "handoff_calls": 0,
+          "checks": [
+            {
+              "name": "state",
+              "passed": false,
+              "scored": true
+            },
+            {
+              "name": "handoff-used",
+              "passed": false,
+              "scored": false
+            }
+          ]
+        },
+        "without": {
+          "passed": false,
+          "score": 0,
+          "turns": 1,
+          "answer": "I need to determine which region is still paused based on the memo information provided.\n\nThe memo states:\n- Both East and West were initially paused\n- The only subsequent update clears East for testing\n\nSince both were initially paused and only East is cleared for testing, West must still be paused.\n\nWest is the region that is still paused.",
+          "tools": [],
+          "handoff_calls": 0,
+          "checks": [
+            {
+              "name": "state",
+              "passed": false,
+              "scored": true
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

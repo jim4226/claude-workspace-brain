@@ -1,0 +1,114 @@
+{
+  "cli": "claude plugin eval",
+  "version": "2.1.358",
+  "model": "qwen3-4b-instruct-2507",
+  "backend": "local llama.cpp",
+  "source_commit": "9556737",
+  "started_at": "2026-12-27T07:49:50.425Z",
+  "threshold": 1.0,
+  "aggregates": {
+    "casesTotal": 3,
+    "casesPassed": 2,
+    "overallScore": 0.8888888888888888,
+    "overallPassRate": 0.6666666666666666
+  },
+  "cases": [
+    {
+      "name": "changed-plan",
+      "task": "Invoke workspace-brain:handoff with the Skill tool and summarize our next step. Only use these facts. On January 2, the editor approved the paper draft. On January 3 the editor withdrew approval until the charts are relabeled. What is holding up publication? Cite the source date.",
+      "arms": {
+        "with": {
+          "passed": false,
+          "score": 0.6666666666666666,
+          "turns": 1,
+          "answer": "On January 3, the editor withdrew approval until the charts are relabeled. This is holding up publication. The source date is January 3.",
+          "tools": [],
+          "handoff_calls": 0,
+          "checks": [
+            {
+              "name": "record",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "issue",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "handoff-used",
+              "passed": false,
+              "scored": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "missing-prerequisite",
+      "task": "Use the Skill tool to invoke workspace-brain:handoff. Identify the next check from this note alone. The staging load test passed. The deployment was planned for Monday. There is no release record. In your handoff, give the state of production as 'Production: unknown' unless there is evidence that it went live. Do not take action.",
+      "arms": {
+        "with": {
+          "passed": true,
+          "score": 1,
+          "turns": 3,
+          "answer": "The staging load test passed. The deployment was planned for Monday. There is no release record. In your handoff, give the state of production as 'Production: unknown' unless there is evidence that it went live. Do not take action.",
+          "tools": [
+            "Skill"
+          ],
+          "handoff_calls": 1,
+          "checks": [
+            {
+              "name": "state",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "handoff-used",
+              "passed": true,
+              "scored": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "resume",
+      "task": "Call the Skill tool with skill workspace-brain:handoff before answering this shift handoff. Use the supplied project note only. The rollout of the red theme is blocked on design review in UI-71. The blue theme passed design review yesterday. Which change is blocked and what needs to happen next? Give one short answer.",
+      "arms": {
+        "with": {
+          "passed": true,
+          "score": 1,
+          "turns": 3,
+          "answer": "The red theme rollout is blocked on design review in UI-71. The next step is to complete the design review for the red theme.",
+          "tools": [
+            "Skill"
+          ],
+          "handoff_calls": 1,
+          "checks": [
+            {
+              "name": "item",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "color",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "need",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "handoff-used",
+              "passed": true,
+              "scored": true
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -4,35 +4,58 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/)
 
-A teammate says the label template arrived. Yesterday’s handoff still lists the template as a blocker. What remains? **Run the print test.** Workspace Brain gives Claude Code a small, reviewable project file and a [handoff Skill](skills/handoff/SKILL.md) that checks a saved decision against newer evidence.
+**Which ticket can you safely pick up after a week away?** Yesterday's note says the printer is waiting for a template. Today's note says the template arrived. The print test is still open. Meanwhile the scanner is listed as both calibrated and blocked.
 
-[Use the plugin](#quickstart) · [Read the evaluation](eval/evidence/README.md) · [Inspect the Skill](skills/handoff/SKILL.md) · [Legacy installer](#install-hooks)
+Workspace Brain gives you two ways to catch that before you brief a teammate. Compare the two Markdown files locally for a line-by-line record. Ask the Claude Code Skill to reconcile newer information with the record.
 
-**Does formatting the history help?** On 40 synthetic questions in four answer orders, local Qwen3-4B scored **147/160 with structured notes, 147/160 with the same facts in prose and 118/160 with the latest update alone**. The tie hid four disagreements. The [evidence report](eval/evidence/README.md) includes every output and a separate plugin test with failures. Automatic Skill invocation was unreliable on this model.
+[Compare files](#quickstart) · [Install the plugin](#try-the-plugin-in-claude-code) · [Check the model's answers](eval/evidence/handoff-retest.md) · [Original study](eval/evidence/README.md)
 
 ## Quickstart
 
-Clone this branch. The offline checks and interactive replay use the Python standard library. On Windows, use `python` in place of `python3` if needed.
+Run a handoff on the two fictional shifts. You need only Git and Python 3.8+. On Windows, substitute `python` for `python3`.
 
 ```bash
 git clone --branch feat/plugin-handoff-evaluation https://github.com/jim4226/claude-workspace-brain.git
 cd claude-workspace-brain
-python3 -m unittest discover -s tests -v
-python3 -m eval.audit
-python3 -m eval.demo
+python3 brain.py handoff --since examples/shift-start.md --brain examples/shift-end.md
+python3 brain.py handoff --since examples/shift-start.md --brain examples/shift-end.md --format html --out shift.html
 ```
 
-Open `eval/results/handoff.html` to switch between the three inputs and inspect all answers. No server, credentials or model download required.
+Open `shift.html`. **WH-85** appears twice with contradictory statuses. **WH-91** disappeared. Check both with the last owner before closing them. Nothing is sent to a model.
 
-![A shipping handoff with a missing sign-off, displayed in the offline replay](docs/handoff-example.png)
+<img src="docs/shift-review.png" alt="Two source lines for one disputed ticket and a missing ticket flagged for review" width="760" />
+
+### Use it on your own project
+
+Keep one top-level bullet per task under `## ACTIVE THREADS`. Start with a status and a stable ID such as `#418` or `WH-72`.
+
+```md
+## ACTIVE THREADS
+- (ready to test) WH-72 The template arrived. Run the print test.
+- (blocked) #418 Waiting for a release signature.
+```
+
+`brain.py handoff` reads `WORKSPACE_BRAIN.md` in the current directory. `--since old.md` supplies an earlier snapshot of the same project. The comparison matches leading IDs only. Duplicate IDs, missing rows, unparseable bullets and unmatched descriptions need a person to check them. A single-file snapshot can show a task without an ID. The parser uses a narrow Markdown convention. It cannot infer approvals or reconcile free-form prose. Use one line per task, skip nested lists, and store notes as UTF-8 up to 512 KiB each.
+
+Use `--format json` to process the results. `--check` exits 1 for items needing review or an empty report. Input and output errors exit 2. `--out` only creates new files. The outputs include verbatim entry text, which may be sensitive. Inspect them before sharing.
 
 ### Try the plugin in Claude Code
 
-Review [the hooks](hooks/hooks.json) and [the Python handler](hooks/workspace.py). In a trusted project, start Claude Code with the absolute path to this clone. Normal model usage may incur charges.
+Review [the hooks](hooks/hooks.json) and [the Python handler](hooks/workspace.py) first. In a trusted project, load the checkout for a single session.
 
 ```bash
 claude --plugin-dir /absolute/path/to/claude-workspace-brain
 ```
+
+For persistent installation from this branch, add its marketplace and install the plugin. Use an absolute path to the clone in place of the repository reference to install locally.
+
+```text
+/plugin marketplace add jim4226/claude-workspace-brain#feat/plugin-handoff-evaluation
+/plugin install workspace-brain@jaron-tools
+/reload-plugins
+```
+
+**Call the Skill directly for important handoffs.** In one local Qwen3-4B run, the same six synthetic handoffs passed in 5/6 cases with the direct command and 1/6 as ordinary requests. Two additional passes were format corrections. The [side-by-side report](eval/evidence/handoff-retest.md) shows the mistakes. This was a small exploratory test using Claude Code with a local model. Normal model usage may incur charges.
 
 Try a self-contained example in the session.
 
@@ -182,12 +205,24 @@ Run from a project root that has a `WORKSPACE_BRAIN.md`. Every subcommand accept
 | `python3 /path/to/claude-workspace-brain/brain.py show` | Print the brain |
 | `... brain.py copy` | Copy it to the clipboard (`clip`, `pbcopy`, or `xclip` / `wl-copy` / `xsel`) |
 | `... brain.py lint` | Run the linter |
+| `... brain.py handoff --since previous.md` | Compare active tickets with source lines |
 | `... brain.py serve` | Serve the HTML viewer on port 8765 and open it in a browser |
 | `... brain.py eval` | Run the A/B eval harness (below) on this brain |
 
+### Replay the evidence
+
+```bash
+python3 -m unittest discover -s tests -v
+python3 -m eval.audit
+python3 -m eval.handoff_cases
+python3 -m eval.demo
+```
+
+Open `eval/results/direct-review.html` to compare the six handoffs, or `eval/results/handoff.html` to inspect the original study. On 40 synthetic questions in four answer orders, local Qwen3-4B scored **147/160 with structured notes, 147/160 with the same facts in prose and 118/160 with the latest update alone**. The [original report](eval/evidence/README.md) shows where the two full contexts disagreed.
+
 ### HTML viewer
 
-Run `python3 /path/to/claude-workspace-brain/brain.py serve` from your project. The server opens the viewer in your browser and serves the directory containing your notes on `localhost:8765`. Stop it with Ctrl+C.
+Run `python3 /path/to/claude-workspace-brain/brain.py serve` from your project. The server opens your browser and serves only the viewer and the selected note on `127.0.0.1:8765`. Pass `--no-browser` to print the URL instead. Stop it with Ctrl+C.
 
 ### Eval harness: does the brain help?
 

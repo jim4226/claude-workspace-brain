@@ -6,7 +6,13 @@ All notable changes to this project will be documented here. Format loosely foll
 
 ## [Unreleased]
 
+### Added
+- Compare two project snapshots with `brain.py handoff --since`. Review missing and repeated ticket IDs with their line numbers in text, JSON or a standalone HTML report.
+- Install `workspace-brain@jaron-tools` from this branch or a local clone.
+- Replay a six-request direct invocation comparison and recheck the recorded answers against their grading patterns.
+
 ### Fixed
+- Limit the loopback viewer to the selected note and viewer page.
 - **Installer writes a working interpreter into the hooks.** Hook commands now
   use `python` only when it is on PATH, else `python3` (macOS and many Linux
   distros ship only `python3`, so `python ...` hooks silently failed there).
