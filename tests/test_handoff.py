@@ -47,6 +47,56 @@ class Handoff(unittest.TestCase):
         self.assertEqual(next(r["change"] for r in data["rows"] if r["ticket"] == "#418"),
                          "changed")
 
+    def test_correction_after_inline_comment_is_visible_in_each_report(self):
+        before = self.put("- (pending) JOB-27 Print proof. <!-- private team A -->")
+        earlier = before.rename(before.with_name("yesterday.md"))
+        self.put("- (pending) JOB-27 Print proof. <!-- private team B -->")
+        self.assertEqual(compare(self.note, earlier)["rows"][0]["change"], "unchanged")
+        self.put("- (pending) JOB-27 Print proof. <!-- private team B --> "
+                 "Correction: wait <!-- private date --> for a new proof.")
+        data = compare(self.note, earlier)
+        self.assertEqual(data["rows"][0]["change"], "changed")
+        for report in (text_report(data), html_report(data), json.dumps(data)):
+            self.assertIn("JOB-27 Print proof. Correction: wait for a new proof.", report)
+            self.assertNotIn("private", report)
+
+    def test_multiline_comments_preserve_visible_text_and_original_lines(self):
+        self.put("- (held) JOB-27 Print proof. <!-- private\n"
+                 "- (done) JOB-27 private example\n"
+                 "--> Correction: wait for a new proof.\n"
+                 "<!-- private --> <!-- private\n"
+                 "- (done) JOB-29 private example\n"
+                 "--> - (ready) JOB-28 Check ink. <!-- private -->\n"
+                 "- (pending) JOB-30 Count stock. <!-- private\n"
+                 "--> - (held) JOB-31 Review. <!-- private\n"
+                 "--> ### Past work\n"
+                 "- (done) JOB-32 Old example.\n")
+        entries = snapshot(self.note)
+        self.assertEqual([(r["ticket"], r["line"]) for r in entries],
+                         [("JOB-27", 2), ("JOB-28", 7), ("JOB-30", 8), ("JOB-31", 9)])
+        self.assertIn("Correction: wait for a new proof.", entries[0]["text"])
+        self.assertNotIn("private", json.dumps(entries))
+
+    def test_unclosed_comment_keeps_visible_prefix_and_hides_the_rest(self):
+        self.put("- (held) JOB-1 Wait. <!-- private --> Call back. <!-- private\n"
+                 "- (ready) JOB-2 private example\n")
+        self.assertEqual([r["text"] for r in snapshot(self.note)], ["JOB-1 Wait. Call back."])
+
+    def test_comments_do_not_manufacture_ticket_ids(self):
+        self.put("- (ready) JOB-<!-- private -->27 Print\n"
+                 "- (held) #4<!-- private -->18 Hold\n"
+                 "- (pending) JOB-2<!-- private -->7 Inspect\n"
+                 "- (ready) JOB-27<!-- private --> Approve\n")
+        entries = snapshot(self.note)
+        self.assertEqual([r["ticket"] for r in entries], [None, None, None, "JOB-27"])
+        self.assertEqual(entries[1]["text"], "#4 18 Hold")
+
+    def test_comment_markers_inside_fences_stay_inert(self):
+        self.put("```md <!-- private\n- (done) JOB-10 example\n```\n"
+                 "<!-- private --> ~~~md\n<!-- private\n- (held) JOB-11 example\n~~~\n"
+                 "- (ready) JOB-12 Print. <!-- private --> Check ink.\n")
+        self.assertEqual([r["text"] for r in snapshot(self.note)], ["JOB-12 Print. Check ink."])
+
     def test_unidentified_bullets_are_never_joined_by_guessing(self):
         self.put("- (blocked) Request legal sign-off\n- (done) Export reviewed\n- Wrong format")
         rows = compare(self.note, self.note)["rows"]

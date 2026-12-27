@@ -32,25 +32,67 @@ LABELS = {
 }
 
 
-def _thread_lines(text):
-    """Recognize the template's top-level bullets. Keep original line numbers."""
+# Input NULs are rejected by _parse. Mark adjacent fragments until ID matching
+# so "#4<!--...-->18" can become neither "#418" nor a leading "#4".
+COMMENT_GAP = "\0"
+
+
+def _visible_lines(text):
+    """Skip fenced examples and join visible pieces around HTML comments."""
     fence = None
-    active = comment = found = False
+    comment = False
+    parts = []
+    first = 0
     for number, line in enumerate(text.splitlines(), 1):
         if fence:
             if re.fullmatch(r" {0,3}" + fence[0] + "{" + str(len(fence)) + r",}\s*", line):
                 fence = None
             continue
-        if comment:
-            comment = "-->" not in line
-            continue
-        match = FENCE.match(line)
-        if match:
-            fence = match[1]
-            continue
-        if "<!--" in line:
-            line, _, rest = line.partition("<!--")
-            comment = "-->" not in rest
+        pos = 0
+        while True:
+            if comment:
+                end = line.find("-->", pos)
+                if end < 0:
+                    break
+                comment = False
+                pos = end + 3
+            start = line.find("<!--", pos)
+            piece = line[pos:] if start < 0 else line[pos:start]
+            # A fresh bullet or heading after a multiline comment stands alone.
+            if not parts or first != number:
+                if pos and piece.startswith(" ") and (not parts or BULLET.match(piece[1:])):
+                    piece = piece[1:]
+                opener = FENCE.match(piece)
+                if parts and (opener or HEADING.match(piece) or BULLET.match(piece.lstrip())):
+                    yield first, "".join(parts)
+                    parts.clear()
+                if opener:
+                    fence = opener[1]
+                    break
+            if piece:
+                if not parts:
+                    first = number
+                elif parts[-1][-1].isspace():
+                    piece = piece.lstrip()
+                elif not piece[0].isspace():
+                    parts.append(COMMENT_GAP)
+                if piece:
+                    parts.append(piece)
+            if start < 0:
+                if parts:
+                    yield first, "".join(parts)
+                    parts.clear()
+                break
+            pos = start + 4
+            comment = True
+    if parts:
+        yield first, "".join(parts)
+
+
+def _thread_lines(text):
+    """Recognize the template's top-level bullets. Keep original line numbers."""
+    active = found = False
+    for number, line in _visible_lines(text):
         match = HEADING.match(line)
         if match:
             active = match[1] == "##" and (match[2] or "").strip().casefold() == "active threads"
@@ -81,7 +123,8 @@ def _parse(raw, label):
         status, detail = (match[1].strip(), match[2]) if match else ("", body)
         ticket = TICKET.match(detail)
         entries.append({"ticket": ticket[1] if ticket else None, "line": line,
-                        "status": status or None, "text": detail})
+                        "status": status.replace(COMMENT_GAP, " ") or None,
+                        "text": detail.replace(COMMENT_GAP, " ")})
     return entries
 
 

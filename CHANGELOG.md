@@ -14,6 +14,7 @@ All notable changes to this project will be documented here. Format loosely foll
 - Compare matched no-plugin responses, tool calls and recorded passes alongside a separate retrospective review of handoff content and format.
 
 ### Fixed
+- Keep visible corrections after HTML comments in handoff reports and prevent fragments separated by comments from becoming a different ticket ID.
 - Report an occupied or invalid viewer port and suggest `--port 0` instead of raising a traceback.
 - Exclude template placeholders, indented examples and subsections from handoff reports. Initialization and updates now preserve real ticket IDs for comparison.
 - Limit the loopback viewer to the selected note and viewer page.
