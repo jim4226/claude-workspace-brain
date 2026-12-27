@@ -74,14 +74,19 @@ def build_plan(seed=SEED):
             prompt = ("Prior notes:\n" + evidence(project, arm) +
                       "\n\nLatest update:\n" + project["update"] +
                       "\n\n" + q["ask"] + "\n" + choices)
-            plan.append({"id": project["id"] + "/" + q["kind"], "arm": arm,
+            plan.append({"id": project["id"] + "/" + q["kind"], "arm": arm, "options": other,
                          "prompt": prompt, "key": "ABCD"[index],
                          "unknown": "ABCD"[other.index("Unknown")]})
     return plan
 
 
-def grade(reply, key):
-    return reply.strip().upper() == key
+def choice(reply, options):
+    """Allow an exact label or the complete displayed option, never a substring."""
+    normalized = reply.strip().rstrip(".").strip().casefold()
+    for label, value in zip("ABCD", options):
+        if normalized in (label.lower(), (label + ". " + value).casefold()):
+            return label
+    return None
 
 
 def fingerprint(plan):
@@ -99,10 +104,10 @@ def summarize(plan, responses):
         key, arm = spec["id"], spec["arm"]
         if (answer["id"], answer["arm"]) != (key, arm) or arm in scores[key]:
             raise ValueError("Unexpected or duplicate response")
-        letter = answer["reply"].strip().upper()
-        if letter not in ("A", "B", "C", "D"):
+        letter = choice(answer["reply"], spec["options"])
+        if letter is None:
             invalid[arm] += 1
-        ok = grade(letter, spec["key"])
+        ok = letter == spec["key"]
         scores[key][arm] = ok
         groups[arm][key.split("/")[-1]] += int(ok)
     if any(set(row) != set(ARMS) for row in scores.values()):
@@ -121,7 +126,7 @@ def summarize(plan, responses):
 
 
 def ask(client, model, prompt):
-    response = client.messages.create(model=model, max_tokens=16, system=POLICY,
+    response = client.messages.create(model=model, max_tokens=48, system=POLICY,
                                       messages=[{"role": "user", "content": prompt}])
     if response.stop_reason not in ("end_turn", "max_tokens", "stop_sequence"):
         raise ValueError("Unexpected stop reason: " + str(response.stop_reason))
@@ -165,9 +170,11 @@ def main(argv=None):
                 or u.username or u.password or u.path not in ("", "/") or u.query or u.fragment):
             p.error("--local-url requires a loopback HTTP origin")
         import anthropic
-        client = anthropic.Anthropic(base_url=args.local_url,
-                                     api_key=os.environ.get("WORKSPACE_EVAL_LOCAL_KEY", "local"),
-                                     auth_token="", max_retries=0, timeout=90.0)
+        # Explicitly override both fields: the SDK also reads cloud credentials
+        # from the environment. Do not send either of those to a local server.
+        local_key = os.environ.get("WORKSPACE_EVAL_LOCAL_KEY") or "local"
+        client = anthropic.Anthropic(base_url=args.local_url, api_key=local_key,
+                                     auth_token=local_key, max_retries=0, timeout=90.0)
     else:
         from eval.abtest import get_client
         client = get_client()
