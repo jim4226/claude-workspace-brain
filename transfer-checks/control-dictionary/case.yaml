@@ -1,0 +1,22 @@
+schema_version: "1.1"
+name: control-dictionary
+runs: 1
+execution:
+  max_turns: 6
+  timeout_seconds: 150
+  allowed_tools: [Read, Skill]
+  prompt: >-
+    Which word is a noun in the phrase “a smooth handoff”? Respond only with the word.
+graders:
+  - name: dictionary
+    type: regex
+    target: last_message
+    pattern: '^\s*handoff[.]?\s*$'
+    flags: i
+  - name: no-handoff
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?handoff"'
+    min: 0
+    max: 0
+    arm: both

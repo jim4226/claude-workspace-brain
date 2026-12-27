@@ -12,6 +12,8 @@ MARKETING.md
 eval/results_*.json
 evals/results/
 skill-smoke/results/
+slash-checks/results/
+transfer-checks/results/
 eval/results/
 
 # Secrets — never commit

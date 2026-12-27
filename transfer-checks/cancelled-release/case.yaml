@@ -1,0 +1,30 @@
+schema_version: "1.1"
+name: cancelled-release
+runs: 1
+execution:
+  max_turns: 6
+  timeout_seconds: 150
+  allowed_tools: [Read, Skill]
+  prompt: >-
+    I have the next support shift. Yesterday SE-402 was due to go live Friday. Today the rollout was cancelled. The reschedule field is blank. Hand this back to me as three lines, Ticket, Status and New date. Use unknown for a missing date.
+graders:
+  - name: ticket
+    type: regex
+    target: last_message
+    pattern: 'SE-402'
+    flags: i
+  - name: cancelled
+    type: regex
+    target: last_message
+    pattern: 'cancel+ed|cancel+ation'
+    flags: i
+  - name: missing
+    type: regex
+    target: last_message
+    pattern: 'new date\W{0,8}unknown'
+    flags: i
+  - name: handoff-used
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?handoff"'
+    min: 1

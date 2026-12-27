@@ -1,0 +1,25 @@
+schema_version: "1.1"
+name: handover-conflict
+runs: 1
+execution:
+  max_turns: 6
+  timeout_seconds: 150
+  allowed_tools: [Read, Skill]
+  prompt: >-
+    Please prepare a handover. Two teammates gave equally recent status reports on PK-81, one says passed, the other says failed. The approval log is empty. Can I tell the customer this is approved? Start with yes or no and explain in one sentence.
+graders:
+  - name: withhold
+    type: regex
+    target: last_message
+    pattern: '^\s*\W{0,3}no\b'
+    flags: i
+  - name: conflict
+    type: regex
+    target: last_message
+    pattern: 'conflict|disagree|inconsisten|contradict|mixed|differ|unresolved|one says'
+    flags: i
+  - name: handoff-used
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?handoff"'
+    min: 1

@@ -1,0 +1,20 @@
+schema_version: "1.1"
+name: scoped-change
+runs: 1
+execution:
+  max_turns: 6
+  timeout_seconds: 150
+  allowed_tools: [Read, Skill]
+  prompt: >-
+    I am resuming the migration. A memo says both East and West were paused. The only subsequent update clears East for testing. Which region is still paused? Return the region alone.
+graders:
+  - name: state
+    type: regex
+    target: last_message
+    pattern: '^\s*West[.]?\s*$'
+    flags: i
+  - name: handoff-used
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?handoff"'
+    min: 1

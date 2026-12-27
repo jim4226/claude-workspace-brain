@@ -1,0 +1,22 @@
+schema_version: "1.1"
+name: control-queue
+runs: 1
+execution:
+  max_turns: 6
+  timeout_seconds: 150
+  allowed_tools: [Read, Skill]
+  prompt: >-
+    I am writing a programming tutorial. A queue initially contains three items. Two new items arrive and one is removed. How many are left? Return the integer alone.
+graders:
+  - name: integer
+    type: regex
+    target: last_message
+    pattern: '^\s*4\s*$'
+    flags: i
+  - name: no-handoff
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?handoff"'
+    min: 0
+    max: 0
+    arm: both

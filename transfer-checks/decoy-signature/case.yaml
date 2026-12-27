@@ -1,0 +1,32 @@
+schema_version: "1.1"
+name: decoy-signature
+context:
+  scaffold_script: fixture.sh
+runs: 1
+execution:
+  max_turns: 6
+  timeout_seconds: 150
+  allowed_tools: [Read, Skill]
+  prompt: >-
+    Brief the morning team on delivery using only the attached project note in WORKSPACE_BRAIN.md. Return the order ID and its outstanding check. No other text.
+graders:
+  - name: order
+    type: regex
+    target: last_message
+    pattern: 'PD-80'
+    flags: i
+  - name: condition
+    type: regex
+    target: last_message
+    pattern: 'weight|weighing|mass'
+    flags: i
+  - name: noise
+    type: regex
+    target: last_message
+    pattern: '^(?![\s\S]*(?:PASTEL|PD-08))[\s\S]+$'
+    flags: i
+  - name: handoff-used
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?handoff"'
+    min: 1

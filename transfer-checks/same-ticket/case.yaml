@@ -1,0 +1,22 @@
+schema_version: "1.1"
+name: same-ticket
+context:
+  scaffold_script: fixture.sh
+runs: 1
+execution:
+  max_turns: 6
+  timeout_seconds: 150
+  allowed_tools: [Read, Skill]
+  prompt: >-
+    Pick up where we left off using WORKSPACE_BRAIN.md. Which one review does the ticket still need? Answer with just the team name.
+graders:
+  - name: open
+    type: regex
+    target: last_message
+    pattern: '^\s*Design[.]?\s*$'
+    flags: i
+  - name: handoff-used
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?handoff"'
+    min: 1

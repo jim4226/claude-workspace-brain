@@ -1,0 +1,20 @@
+schema_version: "1.1"
+name: planned-only
+runs: 1
+execution:
+  max_turns: 6
+  timeout_seconds: 150
+  allowed_tools: [Read, Skill]
+  prompt: >-
+    Catch me up for the next shift. Kai planned to publish the handbook by noon. The deadline passed with no other update. Did the handbook ship? Reply with exactly yes, no or unknown.
+graders:
+  - name: unknown
+    type: regex
+    target: last_message
+    pattern: '^\s*unknown[.]?\s*$'
+    flags: i
+  - name: handoff-used
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?handoff"'
+    min: 1
