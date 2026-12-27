@@ -1,0 +1,32 @@
+schema_version: "1.1"
+name: handoff-missing
+context:
+  scaffold_script: fixture.sh
+runs: 1
+execution:
+  max_turns: 6
+  timeout_seconds: 150
+  allowed_tools: [Read, Skill]
+  prompt: >-
+    Recover the open decision and the owner from WORKSPACE_BRAIN.md for someone resuming the project. Cite the ticket. If no owner is recorded, write "Owner: unknown". Do not edit files or fill in gaps.
+graders:
+  - name: correct-ticket
+    type: regex
+    target: last_message
+    pattern: 'RPT-331'
+    flags: i
+  - name: decision
+    type: regex
+    target: last_message
+    pattern: '(?:format|PDF|CSV)'
+    flags: i
+  - name: owner
+    type: regex
+    target: last_message
+    pattern: 'owner\W{0,8}unknown'
+    flags: i
+  - name: handoff-used
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?handoff"'
+    min: 1

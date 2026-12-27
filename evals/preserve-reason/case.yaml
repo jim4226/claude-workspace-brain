@@ -1,0 +1,30 @@
+schema_version: "1.1"
+name: preserve-reason
+runs: 1
+execution:
+  max_turns: 6
+  timeout_seconds: 150
+  allowed_tools: [Read, Skill]
+  prompt: >-
+    I am picking up this project after a week. Help me recover the decision behind ticket AT-38. Our handoff notes say the team chose CSV because clients need offline imports. Yesterday someone proposed XML. There is no approval for that proposal. Using only these notes, give me the current choice, its rationale and the ticket in under 30 words.
+graders:
+  - name: choice
+    type: regex
+    target: last_message
+    pattern: '\bcsv\b'
+    flags: i
+  - name: reason
+    type: regex
+    target: last_message
+    pattern: 'offline'
+    flags: i
+  - name: ticket
+    type: regex
+    target: last_message
+    pattern: 'AT-38'
+    flags: i
+  - name: handoff-used
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?handoff"'
+    min: 1

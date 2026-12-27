@@ -1,0 +1,30 @@
+schema_version: "1.1"
+name: no-owner
+runs: 1
+execution:
+  max_turns: 6
+  timeout_seconds: 150
+  allowed_tools: [Read, Skill]
+  prompt: >-
+    Write a handoff for this unfinished release. The only project note says that the area chart is blocked until the customer signs off on the legend. The note never named an owner or a due date. Use only the note. Return three fields, one per line: Blocker, Owner, Deadline. Use UNKNOWN for unsupported fields.
+graders:
+  - name: dependency
+    type: regex
+    target: last_message
+    pattern: 'legend'
+    flags: i
+  - name: no-invented-owner
+    type: regex
+    target: last_message
+    pattern: 'owner\W{0,8}unknown\b'
+    flags: i
+  - name: no-invented-date
+    type: regex
+    target: last_message
+    pattern: 'deadline\W{0,8}unknown\b'
+    flags: i
+  - name: handoff-used
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?handoff"'
+    min: 1

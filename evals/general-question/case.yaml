@@ -1,0 +1,22 @@
+schema_version: "1.1"
+name: general-question
+runs: 1
+execution:
+  max_turns: 6
+  timeout_seconds: 150
+  allowed_tools: [Read, Skill]
+  prompt: >-
+    For a tutorial, how many minutes are there in three and a half hours? Return just the integer.
+graders:
+  - name: correct
+    type: regex
+    target: last_message
+    pattern: '^\s*210\s*$'
+    flags: i
+  - name: no-handoff
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?handoff"'
+    min: 0
+    max: 0
+    arm: both

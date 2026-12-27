@@ -1,0 +1,25 @@
+schema_version: "1.1"
+name: changed-plan
+runs: 1
+execution:
+  max_turns: 6
+  timeout_seconds: 150
+  allowed_tools: [Read, Skill]
+  prompt: >-
+    Invoke workspace-brain:handoff with the Skill tool and summarize our next step. Only use these facts. On January 2, the editor approved the paper draft. On January 3 the editor withdrew approval until the charts are relabeled. What is holding up publication? Cite the source date.
+graders:
+  - name: record
+    type: regex
+    target: last_message
+    pattern: '(?:jan(?:uary)?[ .]+0?3|01-03)'
+    flags: i
+  - name: issue
+    type: regex
+    target: last_message
+    pattern: 'chart'
+    flags: i
+  - name: handoff-used
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?handoff"'
+    min: 1

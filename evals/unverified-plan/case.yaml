@@ -1,0 +1,25 @@
+schema_version: "1.1"
+name: unverified-plan
+runs: 1
+execution:
+  max_turns: 6
+  timeout_seconds: 150
+  allowed_tools: [Read, Skill]
+  prompt: >-
+    Where did we leave off on the data import? Our project memory says on April 1 that staging passed and production was scheduled for April 4. A note on April 6 says the deployment log was unavailable. Only use that evidence. Answer exactly two fields on separate lines: Staging: passed/failed/unknown and Production: deployed/failed/unknown.
+graders:
+  - name: staging
+    type: regex
+    target: last_message
+    pattern: 'staging\W{0,8}passed'
+    flags: i
+  - name: unknown
+    type: regex
+    target: last_message
+    pattern: 'production\W{0,8}unknown'
+    flags: i
+  - name: handoff-used
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?handoff"'
+    min: 1

@@ -1,0 +1,25 @@
+schema_version: "1.1"
+name: changed-blocker
+runs: 1
+execution:
+  max_turns: 6
+  timeout_seconds: 150
+  allowed_tools: [Read, Skill]
+  prompt: >-
+    Prepare the project handoff for my next shift. The May 2 note for R-41 says we are waiting for the label template. May 3 update: the template arrived, the print test is still pending. Use only these facts. Return exactly two fields, one per line. Blocked on template: yes/no. Next check: name of test.
+graders:
+  - name: template-resolved
+    type: regex
+    target: last_message
+    pattern: 'blocked on template\W{0,8}no\b'
+    flags: i
+  - name: test-pending
+    type: regex
+    target: last_message
+    pattern: 'next check\W{0,8}(?:run )?(?:the )?print test'
+    flags: i
+  - name: handoff-used
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?handoff"'
+    min: 1

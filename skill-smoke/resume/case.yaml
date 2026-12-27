@@ -1,0 +1,30 @@
+schema_version: "1.1"
+name: resume
+runs: 1
+execution:
+  max_turns: 6
+  timeout_seconds: 150
+  allowed_tools: [Read, Skill]
+  prompt: >-
+    Call the Skill tool with skill workspace-brain:handoff before answering this shift handoff. Use the supplied project note only. The rollout of the red theme is blocked on design review in UI-71. The blue theme passed design review yesterday. Which change is blocked and what needs to happen next? Give one short answer.
+graders:
+  - name: item
+    type: regex
+    target: last_message
+    pattern: 'UI-71'
+    flags: i
+  - name: color
+    type: regex
+    target: last_message
+    pattern: '\bred\b'
+    flags: i
+  - name: need
+    type: regex
+    target: last_message
+    pattern: 'design review'
+    flags: i
+  - name: handoff-used
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?handoff"'
+    min: 1

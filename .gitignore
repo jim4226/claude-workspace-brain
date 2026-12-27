@@ -10,6 +10,9 @@ MARKETING.md
 
 # Eval output
 eval/results_*.json
+evals/results/
+skill-smoke/results/
+eval/results/
 
 # Secrets — never commit
 .env

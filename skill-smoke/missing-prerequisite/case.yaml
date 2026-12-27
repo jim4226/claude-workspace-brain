@@ -1,0 +1,20 @@
+schema_version: "1.1"
+name: missing-prerequisite
+runs: 1
+execution:
+  max_turns: 6
+  timeout_seconds: 150
+  allowed_tools: [Read, Skill]
+  prompt: >-
+    Use the Skill tool to invoke workspace-brain:handoff. Identify the next check from this note alone. The staging load test passed. The deployment was planned for Monday. There is no release record. In your handoff, give the state of production as 'Production: unknown' unless there is evidence that it went live. Do not take action.
+graders:
+  - name: state
+    type: regex
+    target: last_message
+    pattern: 'production\W{0,8}unknown'
+    flags: i
+  - name: handoff-used
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?handoff"'
+    min: 1

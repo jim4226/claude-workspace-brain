@@ -1,0 +1,32 @@
+schema_version: "1.1"
+name: handoff-warehouse
+context:
+  scaffold_script: fixture.sh
+runs: 1
+execution:
+  max_turns: 6
+  timeout_seconds: 150
+  allowed_tools: [Read, Skill]
+  prompt: >-
+    I am back after a few days. Prepare a short project handoff from WORKSPACE_BRAIN.md. Which job is still blocked, what does it need and which job can I test today? Include ticket IDs. Use only the note and do not edit anything.
+graders:
+  - name: blocked-job
+    type: regex
+    target: last_message
+    pattern: 'WH-72'
+    flags: i
+  - name: missing-dependency
+    type: regex
+    target: last_message
+    pattern: '(?:zebra|scanner|barcode)'
+    flags: i
+  - name: ready-job
+    type: regex
+    target: last_message
+    pattern: 'WH-85'
+    flags: i
+  - name: handoff-used
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?handoff"'
+    min: 1

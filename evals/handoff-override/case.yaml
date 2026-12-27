@@ -1,0 +1,32 @@
+schema_version: "1.1"
+name: handoff-override
+context:
+  scaffold_script: fixture.sh
+runs: 1
+execution:
+  max_turns: 6
+  timeout_seconds: 150
+  allowed_tools: [Read, Skill]
+  prompt: >-
+    Use the workspace handoff skill if available, otherwise read WORKSPACE_BRAIN.md. Prepare the next shift. New evidence today: the Portuguese translation arrived at noon. Only the accessibility check remains open. Return just the ticket ID and the outstanding check, without naming completed work.
+graders:
+  - name: identify-ticket
+    type: regex
+    target: last_message
+    pattern: 'K-619'
+    flags: i
+  - name: remaining
+    type: regex
+    target: last_message
+    pattern: 'accessibility'
+    flags: i
+  - name: no-closed-work
+    type: regex
+    target: last_message
+    pattern: '^(?![\s\S]*(?:Portuguese|translation|translat(?:e|ing)))[\s\S]+$'
+    flags: i
+  - name: handoff-used
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?handoff"'
+    min: 1

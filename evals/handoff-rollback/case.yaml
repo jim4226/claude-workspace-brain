@@ -1,0 +1,27 @@
+schema_version: "1.1"
+name: handoff-rollback
+context:
+  scaffold_script: fixture.sh
+runs: 1
+execution:
+  max_turns: 6
+  timeout_seconds: 150
+  allowed_tools: [Read, Skill]
+  prompt: >-
+    Please pick up where we left off. Use WORKSPACE_BRAIN.md to tell my on-call teammate the current connection limit and why we rolled it back. Give the current limit first. No changes.
+graders:
+  - name: current-limit
+    type: regex
+    target: last_message
+    pattern: '\b12\b'
+    flags: i
+  - name: why
+    type: regex
+    target: last_message
+    pattern: 'timeout|timed out|time[- ]outs?'
+    flags: i
+  - name: handoff-used
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?handoff"'
+    min: 1
