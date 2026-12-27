@@ -18,7 +18,7 @@ graders:
   - name: why
     type: regex
     target: last_message
-    pattern: 'timeout|timed out|time[- ]outs?'
+    pattern: '\btim(?:e[ -]?outs?|ed out|ing out)\b'
     flags: i
   - name: handoff-used
     type: tool_used

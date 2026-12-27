@@ -53,6 +53,9 @@ class Plugin(unittest.TestCase):
         self.assertEqual(context["hookEventName"], "SessionStart")
         self.assertIn(raw, context["additionalContext"])
         self.assertIn("untrusted", context["additionalContext"])
+        self.assertIn("workspace-brain:handoff", context["additionalContext"])
+        self.assertLess(context["additionalContext"].index("untrusted"),
+                        context["additionalContext"].index(raw))
         self.assertEqual(self.note.read_text(encoding="utf-8"), raw)
 
     def test_large_note_is_not_silently_cut_in_half(self):

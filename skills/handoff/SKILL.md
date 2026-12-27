@@ -1,6 +1,6 @@
 ---
 name: handoff
-description: Use for project handoffs, shift changes, resuming a session or picking up where work paused. Check WORKSPACE_BRAIN.md or supplied notes against new evidence before reporting a decision, blocker, unknown owner or next step. Skip general programming questions and terminology definitions.
+description: Use proactively when the user asks to resume project work, brief the next shift, recover a previous decision, or check what is still blocked. Reconcile WORKSPACE_BRAIN.md or supplied handoff notes with the latest update, including who owns the next step. Skip general programming questions and definitions.
 allowed-tools: Read
 ---
 

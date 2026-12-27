@@ -13,7 +13,7 @@ graders:
   - name: identify-ticket
     type: regex
     target: last_message
-    pattern: 'K-619'
+    pattern: '^(?![\s\S]*(?:unknown|not (?:explicitly )?(?:provided|given|available|specified|recorded)|missing ticket|cannot identify))[\s\S]*\bK-619\b'
     flags: i
   - name: remaining
     type: regex
