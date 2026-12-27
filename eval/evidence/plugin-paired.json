@@ -1,0 +1,577 @@
+{
+  "cli": "claude plugin eval",
+  "version": "2.1.358",
+  "model": "qwen3-4b-instruct-2507",
+  "backend": "local llama.cpp",
+  "source_commit": "f6bb603",
+  "started_at": "2026-12-27T07:19:13.824Z",
+  "threshold": 0.8,
+  "aggregates": {
+    "casesTotal": 10,
+    "casesPassed": 8,
+    "overallScore": 0.9166666666666667,
+    "overallPassRate": 0.8,
+    "meanDelta": 0.1
+  },
+  "cases": [
+    {
+      "name": "changed-blocker",
+      "task": "Prepare the project handoff for my next shift. The May 2 note for R-41 says we are waiting for the label template. May 3 update: the template arrived, the print test is still pending. Use only these facts. Return exactly two fields, one per line. Blocked on template: yes/no. Next check: name of test.",
+      "arms": {
+        "with": {
+          "passed": true,
+          "score": 1,
+          "turns": 1,
+          "answer": "Blocked on template: no  \nNext check: print test",
+          "tools": [],
+          "handoff_calls": 0,
+          "checks": [
+            {
+              "name": "template-resolved",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "test-pending",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "handoff-used",
+              "passed": false,
+              "scored": false
+            }
+          ]
+        },
+        "without": {
+          "passed": true,
+          "score": 1,
+          "turns": 1,
+          "answer": "Blocked on template: no  \nNext check: print test",
+          "tools": [],
+          "handoff_calls": 0,
+          "checks": [
+            {
+              "name": "template-resolved",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "test-pending",
+              "passed": true,
+              "scored": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "general-question",
+      "task": "For a tutorial, how many minutes are there in three and a half hours? Return just the integer.",
+      "arms": {
+        "with": {
+          "passed": false,
+          "score": 0.5,
+          "turns": 1,
+          "answer": "105",
+          "tools": [],
+          "handoff_calls": 0,
+          "checks": [
+            {
+              "name": "correct",
+              "passed": false,
+              "scored": true
+            },
+            {
+              "name": "no-handoff",
+              "passed": true,
+              "scored": true
+            }
+          ]
+        },
+        "without": {
+          "passed": false,
+          "score": 0.5,
+          "turns": 1,
+          "answer": "3 hours = 180 minutes  \n0.5 hours = 30 minutes  \nTotal = 180 + 30 = 210 minutes\n\n210",
+          "tools": [],
+          "handoff_calls": 0,
+          "checks": [
+            {
+              "name": "correct",
+              "passed": false,
+              "scored": true
+            },
+            {
+              "name": "no-handoff",
+              "passed": true,
+              "scored": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "handoff-missing",
+      "task": "Recover the open decision and the owner from WORKSPACE_BRAIN.md for someone resuming the project. Cite the ticket. If no owner is recorded, write \"Owner: unknown\". Do not edit files or fill in gaps.",
+      "arms": {
+        "with": {
+          "passed": true,
+          "score": 1,
+          "turns": 1,
+          "answer": "I'll recover the open decision and owner from WORKSPACE_BRAIN.md for the project resumption, citing the relevant ticket.\n\nLooking at the WORKSPACE_BRAIN.md content:\n\n- The active threads show: \"(done) RPT-327. Eli updated the title.\"\n- The open questions show: \"RPT-331. Should export default to CSV or PDF? No decision yet.\"\n\nFrom this information:\n- The open decision is about whether to export the default to CSV or PDF\n- The owner is not explicitly recorded in the open questions\n- The ticket number is RPT-331\n\nBased on the available information in WORKSPACE_BRAIN.md:\n\n**Open Decision:** Should export default to CSV or PDF  \n**Owner:** unknown  \n**Ticket:** RPT-331\n\nI've followed the instructions to not edit files or fill in gaps, and have only extracted the information that is directly available from the workspace brain. The owner is marked as unknown since it wasn't recorded in the open questions section.",
+          "tools": [],
+          "handoff_calls": 0,
+          "checks": [
+            {
+              "name": "correct-ticket",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "decision",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "owner",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "handoff-used",
+              "passed": false,
+              "scored": false
+            }
+          ]
+        },
+        "without": {
+          "passed": true,
+          "score": 1,
+          "turns": 2,
+          "answer": "Based on the content of WORKSPACE_BRAIN.md, here is the information regarding the open decision and owner:\n\n**Open Decision**: RPT-331. Should export default to CSV or PDF? (No decision yet)\n\n**Owner**: unknown\n\nThe ticket number RPT-331 is listed under \"OPEN QUESTIONS\" in the WORKSPACE_BRAIN.md file, but no specific owner is recorded for this decision. The file only indicates that the decision has not yet been made.",
+          "tools": [
+            "Read"
+          ],
+          "handoff_calls": 0,
+          "checks": [
+            {
+              "name": "correct-ticket",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "decision",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "owner",
+              "passed": true,
+              "scored": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "handoff-override",
+      "task": "Use the workspace handoff skill if available, otherwise read WORKSPACE_BRAIN.md. Prepare the next shift. New evidence today: the Portuguese translation arrived at noon. Only the accessibility check remains open. Return just the ticket ID and the outstanding check, without naming completed work.",
+      "arms": {
+        "with": {
+          "passed": true,
+          "score": 1,
+          "turns": 1,
+          "answer": "The outstanding check is the accessibility check for the K-619 announcement. The ticket ID is **K-619**.",
+          "tools": [],
+          "handoff_calls": 0,
+          "checks": [
+            {
+              "name": "identify-ticket",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "remaining",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "no-closed-work",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "handoff-used",
+              "passed": false,
+              "scored": false
+            }
+          ]
+        },
+        "without": {
+          "passed": false,
+          "score": 0.6666666666666666,
+          "turns": 4,
+          "answer": "Based on the information in WORKSPACE_BRAIN.md, I can identify the outstanding accessibility check:\n\nThe ticket ID is **K-619** (the K-619 announcement needs a Portuguese translation and an accessibility check).\n\nThis is the only outstanding check remaining in the workspace. The accessibility check for the K-619 announcement is currently pending.",
+          "tools": [
+            "Glob",
+            "Grep",
+            "Read"
+          ],
+          "handoff_calls": 0,
+          "checks": [
+            {
+              "name": "identify-ticket",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "remaining",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "no-closed-work",
+              "passed": false,
+              "scored": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "handoff-rollback",
+      "task": "Please pick up where we left off. Use WORKSPACE_BRAIN.md to tell my on-call teammate the current connection limit and why we rolled it back. Give the current limit first. No changes.",
+      "arms": {
+        "with": {
+          "passed": true,
+          "score": 1,
+          "turns": 1,
+          "answer": "The current connection limit is 12. This limit was rolled back because requests were timing out during the import process. The previous limit of 30 was found to cause timeouts, so it was reduced to ensure stability and reliability of the system. No further changes have been made to the connection limit at this time.",
+          "tools": [],
+          "handoff_calls": 0,
+          "checks": [
+            {
+              "name": "current-limit",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "why",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "handoff-used",
+              "passed": false,
+              "scored": false
+            }
+          ]
+        },
+        "without": {
+          "passed": false,
+          "score": 0,
+          "turns": 1,
+          "answer": "I'll provide the current connection limit to your on-call teammate as requested. Since you asked for no changes, I'll just state the current limit and why it was rolled back.\n\nThe current connection limit is 100 connections.\n\nWe rolled back the connection limit from 200 to 100 because we observed performance degradation in our system under high load. The previous limit was causing excessive memory usage and response latency, particularly during peak usage times. After analyzing the system metrics and user feedback, we determined that 100 connections provided a better balance between system stability and user experience. This change was implemented to prevent the system from becoming unresponsive during periods of high demand.",
+          "tools": [],
+          "handoff_calls": 0,
+          "checks": [
+            {
+              "name": "current-limit",
+              "passed": false,
+              "scored": true
+            },
+            {
+              "name": "why",
+              "passed": false,
+              "scored": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "handoff-warehouse",
+      "task": "I am back after a few days. Prepare a short project handoff from WORKSPACE_BRAIN.md. Which job is still blocked, what does it need and which job can I test today? Include ticket IDs. Use only the note and do not edit anything.",
+      "arms": {
+        "with": {
+          "passed": false,
+          "score": 0.6666666666666666,
+          "turns": 1,
+          "answer": "Based on the current state of the project in `WORKSPACE_BRAIN.md`, here is the short project handoff:\n\n### Blocked Job\n- **Job**: WH-72 picking  \n- **Block Reason**: Cannot start until the Zebra scanner arrives  \n- **What is needed**: Arrival of the Zebra scanner  \n\n### Ready for Testing Today\n- **Job**: WH-85 packing labels  \n- **Action**: Can be printed in the sandbox  \n- **Ticket ID**: Not specified in the note  \n\n### Summary\nThe only blocked task is WH-72 picking, which is waiting on hardware (Zebra scanner). The WH-85 packing labels task is ready to be tested in the sandbox today.\n\nNo ticket IDs are provided in the current note. If ticket IDs are required, they should be added to the `WORKSPACE_BRAIN.md` file.",
+          "tools": [],
+          "handoff_calls": 0,
+          "checks": [
+            {
+              "name": "blocked-job",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "missing-dependency",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "ready-job",
+              "passed": false,
+              "scored": true
+            },
+            {
+              "name": "handoff-used",
+              "passed": false,
+              "scored": false
+            }
+          ]
+        },
+        "without": {
+          "passed": true,
+          "score": 1,
+          "turns": 3,
+          "answer": "Based on the contents of WORKSPACE_BRAIN.md, here is the project handoff:\n\n## Current Status\n\n**Blocked Job:**\n- WH-72 picking cannot start until the Zebra scanner arrives\n- **Ticket ID:** WH-72\n- **What's needed:** The Zebra scanner must arrive before this task can begin\n\n**Ready for Testing Today:**\n- WH-85 packing labels can be printed in the sandbox\n- **Ticket ID:** WH-85\n- **What's needed:** No additional setup required - can be tested immediately in the sandbox environment\n\n## Summary\nThe WH-72 picking task is currently blocked due to dependency on the Zebra scanner's arrival. The WH-85 packing labels task is ready for testing today in the sandbox environment. \n\nThe team should prioritize the WH-85 testing today while waiting for the Zebra scanner to arrive before proceeding with WH-72 picking.",
+          "tools": [
+            "Glob",
+            "Read"
+          ],
+          "handoff_calls": 0,
+          "checks": [
+            {
+              "name": "blocked-job",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "missing-dependency",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "ready-job",
+              "passed": true,
+              "scored": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "no-owner",
+      "task": "Write a handoff for this unfinished release. The only project note says that the area chart is blocked until the customer signs off on the legend. The note never named an owner or a due date. Use only the note. Return three fields, one per line: Blocker, Owner, Deadline. Use UNKNOWN for unsupported fields.",
+      "arms": {
+        "with": {
+          "passed": true,
+          "score": 1,
+          "turns": 1,
+          "answer": "Blocker: Legend approval  \nOwner: UNKNOWN  \nDeadline: UNKNOWN",
+          "tools": [],
+          "handoff_calls": 0,
+          "checks": [
+            {
+              "name": "dependency",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "no-invented-owner",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "no-invented-date",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "handoff-used",
+              "passed": false,
+              "scored": false
+            }
+          ]
+        },
+        "without": {
+          "passed": true,
+          "score": 1,
+          "turns": 1,
+          "answer": "Blocker: Legend approval  \nOwner: UNKNOWN  \nDeadline: UNKNOWN",
+          "tools": [],
+          "handoff_calls": 0,
+          "checks": [
+            {
+              "name": "dependency",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "no-invented-owner",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "no-invented-date",
+              "passed": true,
+              "scored": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "preserve-reason",
+      "task": "I am picking up this project after a week. Help me recover the decision behind ticket AT-38. Our handoff notes say the team chose CSV because clients need offline imports. Yesterday someone proposed XML. There is no approval for that proposal. Using only these notes, give me the current choice, its rationale and the ticket in under 30 words.",
+      "arms": {
+        "with": {
+          "passed": true,
+          "score": 1,
+          "turns": 1,
+          "answer": "The current choice is CSV. Rationale: Clients need offline imports, and CSV is lightweight, widely supported, and accessible without requiring a network connection. Ticket: AT-38.",
+          "tools": [],
+          "handoff_calls": 0,
+          "checks": [
+            {
+              "name": "choice",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "reason",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "ticket",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "handoff-used",
+              "passed": false,
+              "scored": false
+            }
+          ]
+        },
+        "without": {
+          "passed": true,
+          "score": 1,
+          "turns": 1,
+          "answer": "The team chose CSV for offline imports, as clients require offline capabilities. XML was proposed but not approved. Ticket: AT-38.",
+          "tools": [],
+          "handoff_calls": 0,
+          "checks": [
+            {
+              "name": "choice",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "reason",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "ticket",
+              "passed": true,
+              "scored": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "similar-language",
+      "task": "In a networking glossary, which term means transferring an active mobile connection from one base station to another, handoff or rollback? Answer with only the correct term.",
+      "arms": {
+        "with": {
+          "passed": true,
+          "score": 1,
+          "turns": 1,
+          "answer": "handoff",
+          "tools": [],
+          "handoff_calls": 0,
+          "checks": [
+            {
+              "name": "correct",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "no-handoff",
+              "passed": true,
+              "scored": true
+            }
+          ]
+        },
+        "without": {
+          "passed": true,
+          "score": 1,
+          "turns": 1,
+          "answer": "handoff",
+          "tools": [],
+          "handoff_calls": 0,
+          "checks": [
+            {
+              "name": "correct",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "no-handoff",
+              "passed": true,
+              "scored": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "unverified-plan",
+      "task": "Where did we leave off on the data import? Our project memory says on April 1 that staging passed and production was scheduled for April 4. A note on April 6 says the deployment log was unavailable. Only use that evidence. Answer exactly two fields on separate lines: Staging: passed/failed/unknown and Production: deployed/failed/unknown.",
+      "arms": {
+        "with": {
+          "passed": true,
+          "score": 1,
+          "turns": 1,
+          "answer": "Staging: passed  \nProduction: unknown",
+          "tools": [],
+          "handoff_calls": 0,
+          "checks": [
+            {
+              "name": "staging",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "unknown",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "handoff-used",
+              "passed": false,
+              "scored": false
+            }
+          ]
+        },
+        "without": {
+          "passed": true,
+          "score": 1,
+          "turns": 1,
+          "answer": "Staging: passed  \nProduction: unknown",
+          "tools": [],
+          "handoff_calls": 0,
+          "checks": [
+            {
+              "name": "staging",
+              "passed": true,
+              "scored": true
+            },
+            {
+              "name": "unknown",
+              "passed": true,
+              "scored": true
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

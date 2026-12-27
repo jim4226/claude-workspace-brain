@@ -4,26 +4,53 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/)
 
-What was blocked when the last coding session ended, and why? Workspace Brain keeps decisions, open questions and next steps in one reviewable file, [`WORKSPACE_BRAIN.md`](template/WORKSPACE_BRAIN.md). A [Claude Code](https://claude.com/product/claude-code) hook loads the notes at session start. A second hook asks for an update before automatic context compaction.
+A teammate says the label template arrived. Yesterday’s handoff still lists the template as a blocker. What remains? **Run the print test.** Workspace Brain gives Claude Code a small, reviewable project file and a [handoff Skill](skills/handoff/SKILL.md) that checks a saved decision against newer evidence.
 
-Jaron Mohammed developed the [viewer and A/B harness](https://github.com/jim4226/claude-workspace-brain/commit/a8e731a96a865a2cde6e27a5b0be77c9df469654) and [CLI](https://github.com/jim4226/claude-workspace-brain/commit/846d6315352c0c3e9f583a02e2347e6590339988) with Claude as co-author. Claude authored a later [hook fix](https://github.com/jim4226/claude-workspace-brain/commit/b09096220cc8566d53ef0f8caafd0973fbc5ebee).
+[Use the plugin](#quickstart) · [Read the evaluation](eval/evidence/README.md) · [Inspect the Skill](skills/handoff/SKILL.md) · [Legacy installer](#install-hooks)
 
-**Synthetic evaluation.** In the [recorded comparison](#eval-harness-does-the-brain-help), a model judge scored answers **28.5/30 with notes** and **2.1/30 without**. Each of the five questions required facts from the notes. The test measures recall on a fictional project. It did not measure developer productivity.
-
-[Release v0.2.1](https://github.com/jim4226/claude-workspace-brain/releases/tag/v0.2.1) · [Changes since release](CHANGELOG.md#unreleased) · [Install hooks](#install-hooks) · [Evaluation protocol](eval/README.md) · [Citation and license](#citation-and-license)
+**Does formatting the history help?** On 40 synthetic questions in four answer orders, local Qwen3-4B scored **147/160 with structured notes, 147/160 with the same facts in prose and 118/160 with the latest update alone**. The tie hid four disagreements. The [evidence report](eval/evidence/README.md) includes every output and a separate plugin test with failures. Automatic Skill invocation was unreliable on this model.
 
 ## Quickstart
 
-Try the [fictional Acme project](eval/fixtures/sample_brain.md) with Git and Python 3.8+ on `main`. After cloning, these checks run offline with the standard library. They need no API key or Claude Code installation.
+Clone this branch. The offline checks and interactive replay use the Python standard library. On Windows, use `python` in place of `python3` if needed.
 
 ```bash
-git clone https://github.com/jim4226/claude-workspace-brain.git
+git clone --branch feat/plugin-handoff-evaluation https://github.com/jim4226/claude-workspace-brain.git
 cd claude-workspace-brain
 python3 -m unittest discover -s tests -v
-python3 -m eval.abtest --brain eval/fixtures/sample_brain.md --runs 3 --dry-run
+python3 -m eval.audit
+python3 -m eval.demo
 ```
 
-Expect 11 passing [smoke tests](#running-the-tests) and a preview of the first question from a 15-pair run. The dry run produces no scores. To explore the example in your browser, run `python3 brain.py serve --brain eval/fixtures/sample_brain.md --theme dark` and press Ctrl+C to stop.
+Open `eval/results/handoff.html` to switch between the three inputs and inspect all answers. No server, credentials or model download required.
+
+![A shipping handoff with a missing sign-off, displayed in the offline replay](docs/handoff-example.png)
+
+### Try the plugin in Claude Code
+
+Review [the hooks](hooks/hooks.json) and [the Python handler](hooks/workspace.py). In a trusted project, start Claude Code with the absolute path to this clone. Normal model usage may incur charges.
+
+```bash
+claude --plugin-dir /absolute/path/to/claude-workspace-brain
+```
+
+Try a self-contained example in the session.
+
+```text
+/workspace-brain:handoff Yesterday job R-41 was blocked on a template. The template arrived this morning. A print test is still pending. What should the next shift check first?
+```
+
+| Command | Purpose |
+| --- | --- |
+| [/workspace-brain:handoff](skills/handoff/SKILL.md) | Reconcile the note with the latest update and suggest one check. Designed for read-only use. |
+| [/workspace-brain:brain-init](commands/brain-init.md) | Set up a new project note. |
+| [/workspace-brain:brain](commands/brain.md) | Review project state or make a requested update. |
+| [/workspace-brain:brain-grade](commands/brain-grade.md) | Inspect stale or conflicting entries. |
+| [/workspace-brain:brain-archive](commands/brain-archive.md) | Preview older items and ask before moving them. |
+
+**What gets shared.** The plugin hook passes a regular UTF-8 `WORKSPACE_BRAIN.md` file in the project root to Claude Code at session start, up to 32 KiB. Content enters the model context. Use only trusted projects and exclude secrets. Larger files produce a notice. Missing notes do nothing. The optional pre-compaction reminder requires `WORKSPACE_BRAIN_PAUSE=1`. It uses the original one-shot guard. The hooks do not write project notes.
+
+Use either this plugin or the older installer in a project to avoid double loading. The unprefixed commands, optional Stop hook and installer settings below apply to the legacy workflow. The CLI and web viewer work independently. For the [fictional Acme project](eval/fixtures/sample_brain.md), run `python3 brain.py serve --brain eval/fixtures/sample_brain.md --theme dark` and press Ctrl+C to stop.
 
 <p align="center">
   <img src="docs/viewer-sample-dark.png" alt="The bundled HTML viewer rendering the synthetic sample brain: Active Focus, Active Threads and Decisions Log cards, with a synapse graph on the right" width="100%" />
@@ -164,6 +191,8 @@ Run `python3 /path/to/claude-workspace-brain/brain.py serve` from your project. 
 
 ### Eval harness: does the brain help?
 
+The [matched comparison and plugin checks](eval/evidence/README.md) address a limitation in the original comparison below. The original test measured access to project history. Only one side had the information needed to answer.
+
 [`eval/abtest.py`](eval/abtest.py) asks the same [five questions](eval/questions.json) with and without the [synthetic notes](eval/fixtures/sample_brain.md). A judge sees the notes as ground truth and the two answers in random order, with their conditions hidden. It grades accuracy, specificity and usefulness from 0 to 10 each.
 
 The [original run summary](https://github.com/jim4226/claude-workspace-brain/commit/1cdbdfdf8256f17b045fe324de4a855e2fe3ae8d) reports Haiku 4.5 answers and Sonnet 4.6 judgments over three repetitions per question.
@@ -187,7 +216,7 @@ python3 -m eval.abtest --brain eval/fixtures/sample_brain.md --runs 3 --output e
 
 Check that all 15 pairs succeeded. See the [evaluation guide](eval/README.md) to change the questions or models.
 
-## Configuration
+## Installer configuration
 
 | Env var | Default | Used by |
 |---------|---------|---------|
@@ -205,13 +234,13 @@ In claude.ai, upload `WORKSPACE_BRAIN.md` as [Project](https://claude.ai/project
 
 ## Running the tests
 
-From the root of the `main` checkout, run the test suite. The tests were added after v0.2.1.
+Run the test suite from the directory containing this README.
 
 ```bash
 python3 -m unittest discover -s tests -v
 ```
 
-The 11 smoke tests install into temporary directories and check the files, hook output, repeat installation, linter, CLI and local viewer server. The [CI workflow](.github/workflows/ci.yml) runs a separate installation and hook check on Linux, macOS and Windows with Python 3.8 and 3.11.
+The plugin tests check note handling, missing data, matched inputs, answer rotation and saved scores. The 11 original smoke tests install into temporary directories and check the files, hook output, repeat installation, linter, CLI and local viewer server. The [CI workflow](.github/workflows/ci.yml) runs a separate installation and hook check on Linux, macOS and Windows with Python 3.8 and 3.11.
 
 ## Repository layout
 
@@ -221,7 +250,10 @@ brain.py                               CLI: show, copy, lint, serve, eval
 template/                              files copied into your project, plus brain-viewer.html
 eval/                                  A/B harness, questions, synthetic sample brain
 examples/                              brain files adapted for a research project and a web app
-tests/                                 smoke tests
+skills/handoff/, hooks/, commands/      Claude Code plugin behavior
+evals/, skill-smoke/, slash-checks/     Claude Code plugin eval cases
+eval/evidence/                          local results, paired outputs and method
+tests/                                 offline regression tests
 docs/                                  README screenshots
 ```
 
@@ -249,7 +281,9 @@ This one is hand-curated: you get a short file you can read and review in a PR, 
 
 ## Citation and license
 
-For the release, cite Jaron Mohammed (2026). *Workspace Brain for Claude Code* [v0.2.1](https://github.com/jim4226/claude-workspace-brain/releases/tag/v0.2.1) [software]. For a checkout of `main`, include the commit from `git rev-parse HEAD`. For evaluation results, also record the fixture, questions, answer model, judge model and number of successful pairs.
+Jaron Mohammed developed the [viewer and original A/B harness](https://github.com/jim4226/claude-workspace-brain/commit/a8e731a96a865a2cde6e27a5b0be77c9df469654) and [CLI](https://github.com/jim4226/claude-workspace-brain/commit/846d6315352c0c3e9f583a02e2347e6590339988) with Claude as co-author. Claude authored a later [hook fix](https://github.com/jim4226/claude-workspace-brain/commit/b09096220cc8566d53ef0f8caafd0973fbc5ebee). Codex assisted with the plugin, synthetic cases, comparison, replay and documentation on this branch.
+
+For the release, cite Jaron Mohammed (2026). *Workspace Brain for Claude Code* [v0.2.1](https://github.com/jim4226/claude-workspace-brain/releases/tag/v0.2.1) [software]. For a source checkout, include the commit from `git rev-parse HEAD`. For evaluation results, also record the fixture, questions, answer model, judge model and number of successful pairs.
 
 [MIT license](LICENSE) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
 

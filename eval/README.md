@@ -1,5 +1,71 @@
 # Evaluating Workspace Brain
 
+[Read the results and inspect every answer](evidence/README.md). The memory-format test and the native Claude Code plugin test measure separate questions. All fixtures are fictional.
+
+## Inspect the published run
+
+Run these from the root with Python 3.11 or a compatible version. These commands make no network calls.
+
+```sh
+python -m eval.audit
+python -m eval.demo
+python -m eval.abtest --three-way --dry-run
+python -m eval.rotate --dry-run
+```
+
+The interactive page at `eval/results/handoff.html` is self-contained. The audit rebuilds the prompt plans and scores the saved answers. It also recomputes the CLI summary statistics from the exported grader decisions.
+
+## Repeat the local model comparison
+
+The reference run used [Qwen3-4B-Instruct-2507 Q4_K_M](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/tree/a06e946bb6b655725eafa393f4a9745d460374c9) and [llama.cpp b13729](https://github.com/ggml-org/llama.cpp/releases/tag/b13729) with Vulkan offload, flash attention, one slot and a 24,576-token context. The GGUF SHA-256 is `3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597`. Backend, hardware and sampling differences can change responses.
+
+Use a temporary environment, a fresh local-only key and a loopback server. In a POSIX shell, put a newly generated random value in `WORKSPACE_EVAL_LOCAL_KEY`. Never use a cloud credential. Run the server in a separate terminal with the same temporary variable. The reference run used an API key file outside the project. This example uses the server's environment variable instead.
+
+```sh
+LLAMA_API_KEY="$WORKSPACE_EVAL_LOCAL_KEY" llama-server \
+  -m /path/to/Qwen3-4B-Instruct-2507-Q4_K_M.gguf \
+  --host 127.0.0.1 --port 8080 --no-webui -c 24576 -np 1 -ngl all -fa on \
+  --alias qwen3-4b-instruct-2507 --jinja --seed 417 --temp 0 -t 5
+```
+
+Run each script with a fresh output name. The first uses the Messages endpoint. The second enforces A/B/C/D using llama.cpp's grammar option and a chat-completions endpoint. Leaving `--local-url` out of the SDK run selects the configured API and may incur charges.
+
+```sh
+python -m pip install anthropic==0.100.0
+python -m eval.abtest --three-way --run --local-url http://127.0.0.1:8080 \
+  --model qwen3-4b-instruct-2507 --output eval/results_local.json
+python -m eval.rotate --run --port 8080 --output eval/results_local_rotated.json
+python -m eval.abtest --three-way --verify eval/results_local.json
+python -m eval.rotate --verify eval/results_local_rotated.json
+```
+
+## Repeat the native plugin tests
+
+Use Claude Code 2.1.358 with an isolated configuration directory and local Messages-compatible backend. Run this in a disposable environment with no cloud credentials or personal project files. Verify the server is listening locally first. Other configurations may send requests to a provider and incur charges. Review the plugin, hooks and four fixture shell scripts before trusting this checkout. The scripts create synthetic files in temporary working directories. Only the paired suite needs `--scaffold`.
+
+```sh
+export ANTHROPIC_BASE_URL=http://127.0.0.1:8080
+export ANTHROPIC_AUTH_TOKEN="${WORKSPACE_EVAL_LOCAL_KEY:?use a new local key}"
+export ANTHROPIC_MODEL=qwen3-4b-instruct-2507
+export ANTHROPIC_DEFAULT_HAIKU_MODEL="$ANTHROPIC_MODEL"
+export ANTHROPIC_DEFAULT_SONNET_MODEL="$ANTHROPIC_MODEL"
+export ANTHROPIC_DEFAULT_OPUS_MODEL="$ANTHROPIC_MODEL"
+export CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
+export CLAUDE_CONFIG_DIR="$(mktemp -d)"
+export NO_PROXY=127.0.0.1,localhost
+claude plugin validate .
+claude plugin eval . --no-publish --trust-plugin --model "$ANTHROPIC_MODEL" \
+  --ablation with-without --runs 1 --concurrency 1 --threshold 0.8 --scaffold
+claude plugin eval . --no-publish --trust-plugin --model "$ANTHROPIC_MODEL" \
+  --ablation none --runs 1 --concurrency 1 --threshold 1 --eval-dir skill-smoke
+claude plugin eval . --no-publish --trust-plugin --model "$ANTHROPIC_MODEL" \
+  --ablation none --runs 1 --concurrency 1 --threshold 1 --eval-dir slash-checks
+```
+
+Run each separately. A nonzero exit is expected when any case misses the threshold. Inspect the run status and the answer before drawing conclusions. Keep raw traces, settings, private paths and tokens out of source control. Stop the server and discard the temporary key when finished.
+
+## Earlier two-condition evaluation
+
 The [A/B harness](abtest.py) asks how much access to the notes changes a model’s answers about a fictional project. The [static linter](#static-linter) and [AI review](#ai-graded-review) check the quality of the document itself.
 
 ## Reproduce the comparison

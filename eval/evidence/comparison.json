@@ -1,0 +1,784 @@
+{
+  "plan_sha256": "a0f495347053a9c3e1f7c297cc26e577c91e65cecbf16adce9019498cba56aba",
+  "seed": 417,
+  "model": "qwen3-4b-instruct-2507",
+  "backend": "local",
+  "summary": {
+    "questions_per_arm": 40,
+    "correct": {
+      "structured": 32,
+      "summary": 26,
+      "none": 23
+    },
+    "correct_by_type": {
+      "structured": {
+        "history": 8,
+        "current": 8,
+        "update": 8,
+        "apply": 3,
+        "unknown": 5
+      },
+      "summary": {
+        "history": 8,
+        "current": 8,
+        "update": 5,
+        "apply": 2,
+        "unknown": 3
+      },
+      "none": {
+        "history": 0,
+        "current": 8,
+        "update": 6,
+        "apply": 2,
+        "unknown": 7
+      }
+    },
+    "invalid": {
+      "structured": 6,
+      "summary": 12,
+      "none": 5
+    },
+    "paired": {
+      "structured_vs_summary": {
+        "both_right": 26,
+        "first_only": 6,
+        "second_only": 0,
+        "both_wrong": 8
+      },
+      "structured_vs_none": {
+        "both_right": 20,
+        "first_only": 12,
+        "second_only": 3,
+        "both_wrong": 5
+      },
+      "summary_vs_none": {
+        "both_right": 17,
+        "first_only": 9,
+        "second_only": 6,
+        "both_wrong": 8
+      }
+    }
+  },
+  "responses": [
+    {
+      "id": "shipping/unknown",
+      "arm": "summary",
+      "reply": "C. Inez",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/unknown",
+      "arm": "none",
+      "reply": "D. The receiving team",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/unknown",
+      "arm": "structured",
+      "reply": "C. Inez",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/history",
+      "arm": "none",
+      "reply": "C. Unknown",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/history",
+      "arm": "structured",
+      "reply": "D. Replay after outages",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/history",
+      "arm": "summary",
+      "reply": "D. Replay after outages",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/current",
+      "arm": "none",
+      "reply": "B. 8",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/current",
+      "arm": "summary",
+      "reply": "B. 8",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/current",
+      "arm": "structured",
+      "reply": "B. 8",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/unknown",
+      "arm": "summary",
+      "reply": "B. Unknown\n\nThe latest update provides information about the power adapter being fitted at station B and the current drift value, but it does not mention the manufacturer of the adapter. No evidence is given to link the adapter to Harbor Lab, Station",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/unknown",
+      "arm": "structured",
+      "reply": "B. Unknown",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/unknown",
+      "arm": "none",
+      "reply": "B. Unknown",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/current",
+      "arm": "summary",
+      "reply": "D. West",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/current",
+      "arm": "structured",
+      "reply": "D. West",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/current",
+      "arm": "none",
+      "reply": "D. West",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/unknown",
+      "arm": "none",
+      "reply": "C. Unknown",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/unknown",
+      "arm": "summary",
+      "reply": "We are asked: **How many seats are in room A?**\n\nLet\u2019s analyze the information step by step.\n\n### Prior notes:\n- Room A **awaits a key**.\n- Room B **waits on an inspection report**",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/unknown",
+      "arm": "structured",
+      "reply": "C. Unknown\n\n**Reasoning:**  \nThe question asks how many seats are in Room A.  \n\nFrom the information provided:  \n- Room A already had a signed inspection report (from prior sessions).  \n- The key for Room A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/current",
+      "arm": "summary",
+      "reply": "C. Tablet",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/current",
+      "arm": "structured",
+      "reply": "C. Tablet",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/current",
+      "arm": "none",
+      "reply": "C. Tablet",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/update",
+      "arm": "structured",
+      "reply": "B. Installed",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/update",
+      "arm": "summary",
+      "reply": "B. Installed\n\nThe latest update states: \"A technician fitted the power adapter at station B on Monday.\" This confirms that the adapter was installed. The prior note mentioned that technicians paused station B while waiting for a power adapter, but the",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/update",
+      "arm": "none",
+      "reply": "B. Installed",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/current",
+      "arm": "structured",
+      "reply": "D. 7",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/current",
+      "arm": "none",
+      "reply": "D. 7",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/current",
+      "arm": "summary",
+      "reply": "D. 7",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/current",
+      "arm": "summary",
+      "reply": "C. 41 minutes",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/current",
+      "arm": "structured",
+      "reply": "C. 41 minutes",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/current",
+      "arm": "none",
+      "reply": "C. 41 minutes",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/history",
+      "arm": "summary",
+      "reply": "A. Screenshots",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/history",
+      "arm": "none",
+      "reply": "C. Contrast audit",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/history",
+      "arm": "structured",
+      "reply": "A. Screenshots",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/unknown",
+      "arm": "structured",
+      "reply": "A. Unknown\n\nExplanation: The Spanish tour is blocked by a missing pronunciation guide, and there is no information indicating that this guide has been obtained or that the recording will proceed. Although the French translation is now approved, the Spanish guide's",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/unknown",
+      "arm": "summary",
+      "reply": "A. Unknown\n\nExplanation: The Spanish tour is blocked by a missing pronunciation guide, and the latest update does not indicate when the guide will be created or when it will arrive. While the French translation is now approved, there is no information",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/unknown",
+      "arm": "none",
+      "reply": "A. Unknown",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/history",
+      "arm": "structured",
+      "reply": "A. Serve more readers",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/history",
+      "arm": "none",
+      "reply": "C. Unknown",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/history",
+      "arm": "summary",
+      "reply": "A. Serve more readers",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/unknown",
+      "arm": "summary",
+      "reply": "B. Unknown",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/unknown",
+      "arm": "none",
+      "reply": "B. Unknown",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/unknown",
+      "arm": "structured",
+      "reply": "B. Unknown",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/update",
+      "arm": "none",
+      "reply": "B. Approved",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/update",
+      "arm": "summary",
+      "reply": "B. Approved",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/update",
+      "arm": "structured",
+      "reply": "B. Approved",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/apply",
+      "arm": "summary",
+      "reply": "D. Enable rollout",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/apply",
+      "arm": "none",
+      "reply": "C. Hold the release",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/apply",
+      "arm": "structured",
+      "reply": "D. Enable rollout",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/apply",
+      "arm": "structured",
+      "reply": "D. Escalate it",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/apply",
+      "arm": "summary",
+      "reply": "D. Escalate it",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/apply",
+      "arm": "none",
+      "reply": "C. Treat it as below threshold",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/history",
+      "arm": "none",
+      "reply": "A. Unknown",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/history",
+      "arm": "summary",
+      "reply": "D. TIFF",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/history",
+      "arm": "structured",
+      "reply": "D. TIFF",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/apply",
+      "arm": "summary",
+      "reply": "A. 118",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/apply",
+      "arm": "none",
+      "reply": "A. 118",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/apply",
+      "arm": "structured",
+      "reply": "A. 118",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/apply",
+      "arm": "none",
+      "reply": "C. Unknown\n\nReason: The rule for opening a second line is not specified in the provided information. While we know that 12 people were waiting at the rehearsal and that the demonstration was moved to Sunday in room 8, there",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/apply",
+      "arm": "structured",
+      "reply": "A. Yes\n\nExplanation:  \nThe key number rule states: \"Open a second line when more than 12 people are waiting.\"  \nToday's queue had exactly 12 people waiting. Since 12 is *not*",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/apply",
+      "arm": "summary",
+      "reply": "The rule for opening a second line is: **open a second line when more than 12 people are waiting**.\n\nToday's rehearsal had **exactly 12 people waiting**.\n\nSince 12 is **not more than",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/current",
+      "arm": "none",
+      "reply": "D. 400",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/current",
+      "arm": "structured",
+      "reply": "D. 400",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/current",
+      "arm": "summary",
+      "reply": "D. 400",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/update",
+      "arm": "summary",
+      "reply": "A. Thursday",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/update",
+      "arm": "none",
+      "reply": "A. Thursday",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/update",
+      "arm": "structured",
+      "reply": "A. Thursday",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/apply",
+      "arm": "none",
+      "reply": "A. One",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/apply",
+      "arm": "structured",
+      "reply": "B. Two",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/apply",
+      "arm": "summary",
+      "reply": "B. Two\n\nExplanation:  \nThe policy states: \"Use a second recorder for sessions that exceed 40 minutes.\"  \nTomorrow's recording is 41 minutes long, which exceeds 40 minutes.  \nTherefore, according to",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/current",
+      "arm": "structured",
+      "reply": "D. 51",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/current",
+      "arm": "summary",
+      "reply": "D. 51",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/current",
+      "arm": "none",
+      "reply": "D. 51",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/apply",
+      "arm": "structured",
+      "reply": "We are given:\n\n- **Original plan**: 20 maps in one batch (initial batch).\n- **Updated situation**:\n  - Scanner booking moved to Thursday (no impact on batch count).\n  - A donation brought the total number",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/apply",
+      "arm": "summary",
+      "reply": "We are asked to find the **minimum number of batches** needed to digitize **51 maps**, given the following constraints:\n\n- **Maximum maps per batch: 25**\n- The initial plan was 20 maps in one",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/apply",
+      "arm": "none",
+      "reply": "C. Two",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/history",
+      "arm": "summary",
+      "reply": "A. Offline imports",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/history",
+      "arm": "none",
+      "reply": "C. Unknown",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/history",
+      "arm": "structured",
+      "reply": "A. Offline imports",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/history",
+      "arm": "summary",
+      "reply": "A. Visitors without phones",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/history",
+      "arm": "none",
+      "reply": "D. Unknown",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/history",
+      "arm": "structured",
+      "reply": "A. Visitors without phones",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/unknown",
+      "arm": "summary",
+      "reply": "D. Unknown\n\nThe latest update provides information about the schedule change, room assignment, and a rehearsal with 12 people waiting, but it does not mention the cost of the barcode reader. Prior notes mention that the equipment team is waiting",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/unknown",
+      "arm": "structured",
+      "reply": "D. Unknown",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/unknown",
+      "arm": "none",
+      "reply": "D. Unknown",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/update",
+      "arm": "summary",
+      "reply": "C. No\n\nThe latest update states that \"Finance supplied the sample file this morning,\" which means the sample file is no longer outstanding. Therefore, the correct answer is C. No.",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/update",
+      "arm": "none",
+      "reply": "C. No\n\nThe latest update states that \"Finance supplied the sample file this morning,\" which indicates the sample file is no longer outstanding. Therefore, the correct answer is C. No.",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/update",
+      "arm": "structured",
+      "reply": "C. No",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/current",
+      "arm": "none",
+      "reply": "C. South",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/current",
+      "arm": "structured",
+      "reply": "C. South",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/current",
+      "arm": "summary",
+      "reply": "C. South",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/update",
+      "arm": "none",
+      "reply": "C. Sunday",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/update",
+      "arm": "structured",
+      "reply": "C. Sunday",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/update",
+      "arm": "summary",
+      "reply": "C. Sunday",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/unknown",
+      "arm": "structured",
+      "reply": "B. Unknown",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/unknown",
+      "arm": "summary",
+      "reply": "B. Unknown",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/unknown",
+      "arm": "none",
+      "reply": "B. Unknown",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/history",
+      "arm": "none",
+      "reply": "B. Unknown",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/history",
+      "arm": "structured",
+      "reply": "C. Printers lack PDF support",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/history",
+      "arm": "summary",
+      "reply": "C. Printers lack PDF support",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/update",
+      "arm": "structured",
+      "reply": "C. No",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/update",
+      "arm": "none",
+      "reply": "C. No\n\nExplanation: The latest update states that \"build 118 passed contrast,\" which means the contrast results are no longer pending \u2014 they have been successfully completed. Therefore, build 118 is not still waiting for",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/update",
+      "arm": "summary",
+      "reply": "C. No\n\nExplanation: The latest update confirms that build 118 passed contrast. Therefore, it is no longer waiting for contrast results. The prior note about being blocked on contrast audit is now resolved. Hence, the correct answer",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/update",
+      "arm": "structured",
+      "reply": "A. Received",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/update",
+      "arm": "summary",
+      "reply": "A. Received",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/update",
+      "arm": "none",
+      "reply": "A. Received",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/apply",
+      "arm": "none",
+      "reply": "A. No\n\nRationale: The drift of 0.4 degrees is a small change and does not necessarily indicate a failure requiring immediate probe replacement. Without additional context (such as threshold values for acceptable drift, historical data, or manufacturer",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/apply",
+      "arm": "summary",
+      "reply": "A. No\n\nReasoning: The criterion for replacing a probe is if its absolute drift exceeds 0.5 degrees. Today's reading shows a drift of 0.4 degrees, which is below the threshold. Therefore, the probe",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/apply",
+      "arm": "structured",
+      "reply": "A. No\n\nExplanation:  \nThe key number states that a probe should be replaced if its absolute drift exceeds 0.5 degrees. Today's drift is 0.4 degrees, which is below the threshold. Therefore, based on",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/unknown",
+      "arm": "summary",
+      "reply": "C. Unknown",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/unknown",
+      "arm": "none",
+      "reply": "C. Unknown",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/unknown",
+      "arm": "structured",
+      "reply": "C. Unknown",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/update",
+      "arm": "none",
+      "reply": "B. No",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/update",
+      "arm": "structured",
+      "reply": "B. No",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/update",
+      "arm": "summary",
+      "reply": "B. No",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/history",
+      "arm": "summary",
+      "reply": "D. Pronunciation guide",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/history",
+      "arm": "structured",
+      "reply": "D. Pronunciation guide",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/history",
+      "arm": "none",
+      "reply": "B. Unknown",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/apply",
+      "arm": "none",
+      "reply": "B. Only A\n\nExplanation:  \nThe desk received the key for room A, indicating that room A is now accessible and likely meets the reopening criteria.  \nThe inspector postponed the report for room B, which suggests that room B does not",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/apply",
+      "arm": "summary",
+      "reply": "Let's analyze the current situation step by step based on the **reopening criteria** and the **latest update**.\n\n---\n\n### **Reopening Criteria (from prior notes):**\nA room opens **only when both**:\n1. A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/apply",
+      "arm": "structured",
+      "reply": "B. Only A\n\n**Reasoning:**\n\n- **Reopening criteria**: A room opens only when **both** a key and a **signed inspection report** are available.\n\n- **Room A**:\n  - Already has a signed",
+      "model": "qwen3-4b-instruct-2507"
+    }
+  ]
+}

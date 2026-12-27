@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Workspace Brain · Handoff experiment</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152e36;--muted:#485e65;--line:#ccd6d3;--paper:#f4f5ef;--green:#07675d;--blue:#355d9f;--ochre:#885118}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 "Segoe UI",system-ui,sans-serif}
+main{max-width:1130px;padding:28px 32px;margin:auto}
+.brand,.row,.pair,.summary,nav,.tools,.kpi,.result{display:flex;align-items:center;gap:12px}
+.brand,nav,.result,.tools,.pair{justify-content:space-between}
+.brand{font-size:14px;border-bottom:1px solid var(--ink);padding-bottom:16px}
+.brand b{display:flex;align-items:center;gap:10px;font-size:17px;letter-spacing:-.3px}
+.logo{display:inline-block;height:22px;width:22px;background:linear-gradient(90deg,var(--green) 28%,transparent 28%,transparent 36%,var(--green) 36% 64%,transparent 64%,transparent 72%,var(--green) 72%);border-radius:5px}
+.label,dt,.source{font:600 11px/1.4 Consolas,monospace;text-transform:uppercase;letter-spacing:1.25px;color:var(--muted)}
+.source{color:var(--green)}
+h1,h2,h3,p,dl,dd{margin:0}
+h1{font:normal clamp(34px,4vw,52px)/1.1 Georgia,serif;letter-spacing:-1.55px;margin:23px 0 9px}
+h2{font:normal 27px/1.25 Georgia,serif;margin:9px 0}
+p{color:var(--muted)}
+.summary{gap:0;margin:21px 0 26px;background:white;border:1px solid var(--line);border-radius:10px}
+.kpi{flex:1;gap:16px;padding:17px 23px;border-right:1px solid var(--line)}
+.kpi:last-child{border-right:0}
+.score{font-size:31px;font-weight:640;font-variant-numeric:tabular-nums;line-height:1}
+.score small{color:var(--muted);font-size:14px;font-weight:400}
+.measure{flex:1;font-size:14px}
+.bar{background:#e5ebe7;border-radius:3px;height:5px;margin-top:7px}
+.bar i{background:var(--tone);display:block;height:5px;border-radius:3px}
+nav{flex-wrap:wrap;margin-bottom:12px}
+button,select{font:600 14px "Segoe UI",system-ui,sans-serif;color:var(--ink);cursor:pointer;border:1px solid #afc0bb;background:#fff;padding:9px 13px;border-radius:6px}
+select{max-width:100%;font-weight:500}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ce753b;outline-offset:3px}
+button:hover{background:#e5efea}button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+#position{min-width:65px;text-align:center;font-variant-numeric:tabular-nums;font-size:14px}
+.row{gap:6px;flex-wrap:wrap}
+article{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);background:white;border-radius:12px;overflow:hidden}
+section{padding:24px 27px}
+section+section{border-left:1px solid var(--line);background:#fbfcfa}
+.tools{flex-wrap:wrap}.tools button{padding:6px 10px;font-size:13px}
+dl{padding:14px 0 6px;min-height:205px;font-size:14px}
+dt{color:var(--green);font-size:10.5px;letter-spacing:.7px}
+dd{margin:0 0 9px}
+.update{border-top:1px solid var(--line);padding-top:13px;font-size:15px}
+.update p{color:var(--ink);margin-top:6px}
+#case{color:var(--green)}
+.answer{font-size:14px;color:var(--muted);margin-bottom:18px}
+.answer strong{color:var(--ink)}
+.result{font-size:15px;border-top:1px solid var(--line);padding:11px 0}
+.result b{text-align:right;font-size:14px}
+.ok{color:var(--green)}.miss{color:#9c4223}
+#explain{margin-top:8px;padding:14px 16px;background:#edf2ee;border-radius:7px;font-size:14px;color:var(--ink)}
+#opts{margin-top:12px;font:13px/1.6 Consolas,monospace;color:var(--muted)}
+details{font-size:14px;margin-top:17px}summary{cursor:pointer;font-weight:600}details p{max-width:90ch;margin:10px 0}
+footer{font-size:12px;color:var(--muted);margin-top:20px}
+@media(max-width:850px){.kpi{flex-direction:column;align-items:stretch;padding:15px;gap:8px}section{padding:19px}main{padding:19px}}
+@media(max-width:700px){article{grid-template-columns:1fr}section+section{border-left:none;border-top:1px solid var(--line)}.brand{flex-wrap:wrap;gap:6px}.summary{flex-direction:column;align-items:stretch}.kpi{border-right:none;border-bottom:1px solid var(--line);flex-direction:row;align-items:center}.kpi:last-child{border:0}.score{min-width:95px;font-size:26px}dl{min-height:auto}select{width:100%}.row{max-width:100%}.kpi .measure{font-size:13px}button{padding:8px 10px}}
+</style>
+</head>
+<body>
+<main>
+<header class="brand"><b><span aria-hidden="true" class="logo"></span>Workspace Brain</b><span class="source">Recorded responses · Qwen3-4B · Offline</span></header>
+<h1>Same score. Different mistakes.</h1>
+<p>Do headings help a model pick up a project? Compare the same facts in notes and prose across 40 synthetic questions, each asked with four answer orders.</p>
+<div class="summary" id="scores"></div>
+<nav aria-label="Browse recorded trials">
+ <div class="row"><button id="diff" aria-pressed="true">4 disagreements</button><button id="all" aria-pressed="false">All 160 trials</button><select id="jump" aria-label="Choose a trial"></select></div>
+ <div class="row"><button id="prev" aria-label="Previous trial">←</button><span id="position"></span><button id="next" aria-label="Next trial">→</button></div>
+</nav>
+<article>
+<section>
+<div class="tools"><span class="label">Prior context</span><div class="row" id="view"><button data-source="structured" aria-pressed="true">Notes</button><button data-source="summary" aria-pressed="false">Prose</button><button data-source="none" aria-pressed="false">None</button></div></div>
+<div id="evidence"></div>
+<div class="update"><span class="label">Latest update · All three conditions</span><p id="update"></p></div>
+</section>
+<section aria-live="polite">
+<div class="label" id="case"></div>
+<h2 id="question"></h2>
+<p class="answer">Reference answer &nbsp; <strong id="reference"></strong></p>
+<div id="results"></div>
+<p id="explain"></p>
+<p id="opts"></p>
+</section>
+</article>
+<details><summary>How to interpret these results</summary>
+<p>The two full contexts use identical sentences in the same order. One adds headings and line breaks. The third condition receives only the latest update. A local model picked A, B, C or D. Each correct answer appeared once in each position. This page replays saved outputs without calling a model.</p>
+<p>Both full contexts answered 145 trials correctly and missed the same 11. Each won twice. Only three unique questions produced disagreements. On questions about current details, revised information and missing facts, the scores were 93, 91 and 91 out of 96. The other questions depend on facts or policies omitted from the update. An answer can match the key by guessing.</p>
+<p>The four answer orders repeat each question. There are eight fictional projects and one model. The results describe this sample. They cannot establish a general productivity gain or predict Claude’s behavior. The separate Claude Code plugin tests are in the evidence report.</p>
+</details>
+<footer>Jaron Mohammed &nbsp; / &nbsp; Workspace Brain &nbsp; / &nbsp; Synthetic handoff evaluation &nbsp; / &nbsp; December 2026</footer>
+<noscript>Enable local JavaScript to inspect the recorded answers.</noscript>
+</main>
+<script type="application/json" id="data">{{HANDOFF_DATA}}</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const data=JSON.parse($("data").textContent);
+const labels={structured:"Structured notes",summary:"Plain summary",none:"Latest update only"};
+const colors=["#07675d","#355d9f","#946323"];
+const types={history:"Prior decision",current:"Current fact",update:"Changed status",apply:"Apply a rule",unknown:"Missing information"};
+const el=(tag,t="",css="")=>{let x=document.createElement(tag);x.textContent=t;x.className=css;return x};
+Object.keys(labels).forEach((arm,i)=>{
+ let k=el("div","","kpi"),s=el("div",data.counts[arm],"score"),m=el("div",labels[arm],"measure");
+ s.append(el("small"," / "+data.rows.length));let bar=el("div","","bar"),fill=el("i");
+ fill.style.width=(100*data.counts[arm]/data.rows.length)+"%";fill.style.setProperty("--tone",colors[i]);bar.append(fill);m.append(bar);k.append(s,m);$("scores").append(k);
+});
+const changed=data.rows.filter(r=>r.picks.structured!==r.picks.summary);
+let rows=changed,index=0,source="structured";
+const pickText=(r,ref)=>r.options["ABCD".indexOf(ref)];
+const title=r=>r.id.split("/")[0]+" / "+r.id.split("/")[1]+" · "+r.order;
+function show(){
+ const r=rows[index], [project,kind]=r.id.split("/"), info=data.projects[project], history=Object.entries(info.history);
+ $("jump").value=index; $("position").textContent=(index+1)+" of "+rows.length;
+ $("case").textContent=project+" · "+types[kind]+" · Order "+r.order;
+ $("question").textContent=data.questions[r.id];$("reference").textContent=pickText(r,r.key);
+ $("update").textContent=info.update;
+ let box=$("evidence");box.replaceChildren();
+ if(source==="structured"){
+   let dl=el("dl");history.forEach(([key,val])=>dl.append(el("dt",key),el("dd",val)));box.append(dl);
+ }else{
+   let msg=el("p",source==="none"?"The model received only the latest update and the question with its four options.":history.map(h=>h[1]).join(" "));
+   msg.style.margin="18px 0";box.append(msg);
+ }
+ $("results").replaceChildren();
+ for(const arm of Object.keys(labels)){
+   let x=el("div","","result"),correct=r.picks[arm]===r.key;
+   x.append(el("span",labels[arm]),el("b",pickText(r,r.picks[arm])+(correct?" · correct":" · miss"),correct?"ok":"miss"));$("results").append(x);
+ }
+ let both=r.picks.structured===r.picks.summary;
+ let why=both?"The two formats produced the same choice.":"The two formats produced different choices with the same facts.";
+ if(!both && r.id==="shipping/unknown")why="Printing labels is not sign-off. The summary led Qwen to pick an approver who was never identified in the record.";
+ if(!both && r.id==="archive/apply")why="Two batches hold 50 maps. The 51st map needs a third batch. In this order, Qwen applied the rule correctly with plain prose.";
+ if(!both && r.id==="clinic/apply")why="Exactly 12 people were waiting. The rule requires more than 12. Only the structured version missed that distinction in this order.";
+ if(both && (kind==="apply"||kind==="history"))why+=" The update alone omits a relevant detail or rule, so a correct choice there may be a guess.";
+ $("explain").textContent=why;
+ $("opts").textContent=r.options.map((s,i)=>"ABCD"[i]+". "+s).join("   /   ");
+}
+function setRows(next,key){
+ rows=next;index=Math.max(0,rows.findIndex(r=>title(r)===key));
+ $("diff").setAttribute("aria-pressed",String(rows===changed));$("all").setAttribute("aria-pressed",String(rows!==changed));
+ $("jump").replaceChildren(...rows.map((r,i)=>new Option(title(r),i)));show()
+}
+$("diff").onclick=()=>setRows(changed,title(rows[index]));
+$("all").onclick=()=>setRows(data.rows,title(rows[index]));
+$("prev").onclick=()=>{index=(index+rows.length-1)%rows.length;show()};
+$("next").onclick=()=>{index=(index+1)%rows.length;show()};
+$("jump").onchange=()=>{index=Number($("jump").value);show()};
+$("view").onclick=e=>{if(!e.target.dataset.source)return;source=e.target.dataset.source;for(const b of $("view").children)b.setAttribute("aria-pressed",String(b.dataset.source===source));show()};
+setRows(changed,"shipping / unknown · 3");
+</script>
+</body>
+</html>

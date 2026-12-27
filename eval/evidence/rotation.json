@@ -1,0 +1,3606 @@
+{
+  "plan_sha256": "7271a253beef6697c71e02ea3bf23e1f0ce38623ce28300ce0571f5a814a0add",
+  "model": "qwen3-4b-instruct-2507",
+  "summary": {
+    "distinct_questions": 40,
+    "answers_per_arm": 160,
+    "correct": {
+      "structured": 147,
+      "summary": 147,
+      "none": 118
+    },
+    "correct_in_all_four_orders": {
+      "structured": 35,
+      "summary": 35,
+      "none": 23
+    },
+    "rotations": [
+      {
+        "questions_per_arm": 40,
+        "correct": {
+          "structured": 36,
+          "summary": 37,
+          "none": 27
+        },
+        "correct_by_type": {
+          "structured": {
+            "history": 8,
+            "current": 8,
+            "update": 8,
+            "apply": 5,
+            "unknown": 7
+          },
+          "summary": {
+            "history": 8,
+            "current": 8,
+            "update": 8,
+            "apply": 6,
+            "unknown": 7
+          },
+          "none": {
+            "history": 0,
+            "current": 8,
+            "update": 8,
+            "apply": 4,
+            "unknown": 7
+          }
+        },
+        "invalid": {
+          "structured": 0,
+          "summary": 0,
+          "none": 0
+        },
+        "paired": {
+          "structured_vs_summary": {
+            "both_right": 36,
+            "first_only": 0,
+            "second_only": 1,
+            "both_wrong": 3
+          },
+          "structured_vs_none": {
+            "both_right": 26,
+            "first_only": 10,
+            "second_only": 1,
+            "both_wrong": 3
+          },
+          "summary_vs_none": {
+            "both_right": 26,
+            "first_only": 11,
+            "second_only": 1,
+            "both_wrong": 2
+          }
+        }
+      },
+      {
+        "questions_per_arm": 40,
+        "correct": {
+          "structured": 36,
+          "summary": 37,
+          "none": 31
+        },
+        "correct_by_type": {
+          "structured": {
+            "history": 8,
+            "current": 8,
+            "update": 8,
+            "apply": 5,
+            "unknown": 7
+          },
+          "summary": {
+            "history": 8,
+            "current": 8,
+            "update": 8,
+            "apply": 6,
+            "unknown": 7
+          },
+          "none": {
+            "history": 4,
+            "current": 8,
+            "update": 8,
+            "apply": 4,
+            "unknown": 7
+          }
+        },
+        "invalid": {
+          "structured": 0,
+          "summary": 0,
+          "none": 0
+        },
+        "paired": {
+          "structured_vs_summary": {
+            "both_right": 36,
+            "first_only": 0,
+            "second_only": 1,
+            "both_wrong": 3
+          },
+          "structured_vs_none": {
+            "both_right": 29,
+            "first_only": 7,
+            "second_only": 2,
+            "both_wrong": 2
+          },
+          "summary_vs_none": {
+            "both_right": 30,
+            "first_only": 7,
+            "second_only": 1,
+            "both_wrong": 2
+          }
+        }
+      },
+      {
+        "questions_per_arm": 40,
+        "correct": {
+          "structured": 38,
+          "summary": 37,
+          "none": 30
+        },
+        "correct_by_type": {
+          "structured": {
+            "history": 8,
+            "current": 8,
+            "update": 8,
+            "apply": 6,
+            "unknown": 8
+          },
+          "summary": {
+            "history": 8,
+            "current": 8,
+            "update": 8,
+            "apply": 6,
+            "unknown": 7
+          },
+          "none": {
+            "history": 4,
+            "current": 8,
+            "update": 6,
+            "apply": 4,
+            "unknown": 8
+          }
+        },
+        "invalid": {
+          "structured": 0,
+          "summary": 0,
+          "none": 0
+        },
+        "paired": {
+          "structured_vs_summary": {
+            "both_right": 37,
+            "first_only": 1,
+            "second_only": 0,
+            "both_wrong": 2
+          },
+          "structured_vs_none": {
+            "both_right": 29,
+            "first_only": 9,
+            "second_only": 1,
+            "both_wrong": 1
+          },
+          "summary_vs_none": {
+            "both_right": 28,
+            "first_only": 9,
+            "second_only": 2,
+            "both_wrong": 1
+          }
+        }
+      },
+      {
+        "questions_per_arm": 40,
+        "correct": {
+          "structured": 37,
+          "summary": 36,
+          "none": 30
+        },
+        "correct_by_type": {
+          "structured": {
+            "history": 8,
+            "current": 8,
+            "update": 8,
+            "apply": 6,
+            "unknown": 7
+          },
+          "summary": {
+            "history": 8,
+            "current": 8,
+            "update": 8,
+            "apply": 6,
+            "unknown": 6
+          },
+          "none": {
+            "history": 2,
+            "current": 8,
+            "update": 7,
+            "apply": 5,
+            "unknown": 8
+          }
+        },
+        "invalid": {
+          "structured": 0,
+          "summary": 0,
+          "none": 0
+        },
+        "paired": {
+          "structured_vs_summary": {
+            "both_right": 36,
+            "first_only": 1,
+            "second_only": 0,
+            "both_wrong": 3
+          },
+          "structured_vs_none": {
+            "both_right": 28,
+            "first_only": 9,
+            "second_only": 2,
+            "both_wrong": 1
+          },
+          "summary_vs_none": {
+            "both_right": 27,
+            "first_only": 9,
+            "second_only": 3,
+            "both_wrong": 1
+          }
+        }
+      }
+    ]
+  },
+  "responses": [
+    {
+      "id": "reservoir/apply",
+      "arm": "none",
+      "rotation": 3,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/apply",
+      "arm": "structured",
+      "rotation": 3,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/apply",
+      "arm": "summary",
+      "rotation": 3,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/unknown",
+      "arm": "none",
+      "rotation": 3,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/unknown",
+      "arm": "structured",
+      "rotation": 3,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/unknown",
+      "arm": "summary",
+      "rotation": 3,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/apply",
+      "arm": "summary",
+      "rotation": 3,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/apply",
+      "arm": "structured",
+      "rotation": 3,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/apply",
+      "arm": "none",
+      "rotation": 3,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/history",
+      "arm": "structured",
+      "rotation": 3,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/history",
+      "arm": "summary",
+      "rotation": 3,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/history",
+      "arm": "none",
+      "rotation": 3,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/update",
+      "arm": "summary",
+      "rotation": 3,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/update",
+      "arm": "none",
+      "rotation": 3,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/update",
+      "arm": "structured",
+      "rotation": 3,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/current",
+      "arm": "none",
+      "rotation": 1,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/current",
+      "arm": "summary",
+      "rotation": 1,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/current",
+      "arm": "structured",
+      "rotation": 1,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/apply",
+      "arm": "structured",
+      "rotation": 2,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/apply",
+      "arm": "summary",
+      "rotation": 2,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/apply",
+      "arm": "none",
+      "rotation": 2,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/update",
+      "arm": "structured",
+      "rotation": 3,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/update",
+      "arm": "none",
+      "rotation": 3,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/update",
+      "arm": "summary",
+      "rotation": 3,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/apply",
+      "arm": "none",
+      "rotation": 1,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/apply",
+      "arm": "summary",
+      "rotation": 1,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/apply",
+      "arm": "structured",
+      "rotation": 1,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/apply",
+      "arm": "none",
+      "rotation": 0,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/apply",
+      "arm": "structured",
+      "rotation": 0,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/apply",
+      "arm": "summary",
+      "rotation": 0,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/unknown",
+      "arm": "none",
+      "rotation": 3,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/unknown",
+      "arm": "structured",
+      "rotation": 3,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/unknown",
+      "arm": "summary",
+      "rotation": 3,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/update",
+      "arm": "summary",
+      "rotation": 1,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/update",
+      "arm": "none",
+      "rotation": 1,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/update",
+      "arm": "structured",
+      "rotation": 1,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/history",
+      "arm": "none",
+      "rotation": 2,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/history",
+      "arm": "structured",
+      "rotation": 2,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/history",
+      "arm": "summary",
+      "rotation": 2,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/apply",
+      "arm": "structured",
+      "rotation": 0,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/apply",
+      "arm": "summary",
+      "rotation": 0,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/apply",
+      "arm": "none",
+      "rotation": 0,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/update",
+      "arm": "structured",
+      "rotation": 2,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/update",
+      "arm": "summary",
+      "rotation": 2,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/update",
+      "arm": "none",
+      "rotation": 2,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/apply",
+      "arm": "summary",
+      "rotation": 2,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/apply",
+      "arm": "structured",
+      "rotation": 2,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/apply",
+      "arm": "none",
+      "rotation": 2,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/history",
+      "arm": "summary",
+      "rotation": 0,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/history",
+      "arm": "none",
+      "rotation": 0,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/history",
+      "arm": "structured",
+      "rotation": 0,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/apply",
+      "arm": "none",
+      "rotation": 3,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/apply",
+      "arm": "summary",
+      "rotation": 3,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/apply",
+      "arm": "structured",
+      "rotation": 3,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/unknown",
+      "arm": "summary",
+      "rotation": 3,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/unknown",
+      "arm": "structured",
+      "rotation": 3,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/unknown",
+      "arm": "none",
+      "rotation": 3,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/update",
+      "arm": "none",
+      "rotation": 3,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/update",
+      "arm": "summary",
+      "rotation": 3,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/update",
+      "arm": "structured",
+      "rotation": 3,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/update",
+      "arm": "structured",
+      "rotation": 0,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/update",
+      "arm": "none",
+      "rotation": 0,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/update",
+      "arm": "summary",
+      "rotation": 0,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/update",
+      "arm": "none",
+      "rotation": 3,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/update",
+      "arm": "structured",
+      "rotation": 3,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/update",
+      "arm": "summary",
+      "rotation": 3,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/history",
+      "arm": "structured",
+      "rotation": 3,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/history",
+      "arm": "summary",
+      "rotation": 3,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/history",
+      "arm": "none",
+      "rotation": 3,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/apply",
+      "arm": "summary",
+      "rotation": 1,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/apply",
+      "arm": "none",
+      "rotation": 1,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/apply",
+      "arm": "structured",
+      "rotation": 1,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/history",
+      "arm": "structured",
+      "rotation": 2,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/history",
+      "arm": "none",
+      "rotation": 2,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/history",
+      "arm": "summary",
+      "rotation": 2,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/update",
+      "arm": "structured",
+      "rotation": 2,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/update",
+      "arm": "none",
+      "rotation": 2,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/update",
+      "arm": "summary",
+      "rotation": 2,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/apply",
+      "arm": "none",
+      "rotation": 3,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/apply",
+      "arm": "structured",
+      "rotation": 3,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/apply",
+      "arm": "summary",
+      "rotation": 3,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/update",
+      "arm": "summary",
+      "rotation": 1,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/update",
+      "arm": "none",
+      "rotation": 1,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/update",
+      "arm": "structured",
+      "rotation": 1,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/current",
+      "arm": "none",
+      "rotation": 1,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/current",
+      "arm": "summary",
+      "rotation": 1,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/current",
+      "arm": "structured",
+      "rotation": 1,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/update",
+      "arm": "summary",
+      "rotation": 1,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/update",
+      "arm": "structured",
+      "rotation": 1,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/update",
+      "arm": "none",
+      "rotation": 1,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/apply",
+      "arm": "none",
+      "rotation": 3,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/apply",
+      "arm": "summary",
+      "rotation": 3,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/apply",
+      "arm": "structured",
+      "rotation": 3,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/current",
+      "arm": "none",
+      "rotation": 1,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/current",
+      "arm": "structured",
+      "rotation": 1,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/current",
+      "arm": "summary",
+      "rotation": 1,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/history",
+      "arm": "summary",
+      "rotation": 2,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/history",
+      "arm": "none",
+      "rotation": 2,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/history",
+      "arm": "structured",
+      "rotation": 2,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/apply",
+      "arm": "structured",
+      "rotation": 1,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/apply",
+      "arm": "none",
+      "rotation": 1,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/apply",
+      "arm": "summary",
+      "rotation": 1,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/current",
+      "arm": "summary",
+      "rotation": 1,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/current",
+      "arm": "structured",
+      "rotation": 1,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/current",
+      "arm": "none",
+      "rotation": 1,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/unknown",
+      "arm": "summary",
+      "rotation": 0,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/unknown",
+      "arm": "structured",
+      "rotation": 0,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/unknown",
+      "arm": "none",
+      "rotation": 0,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/current",
+      "arm": "structured",
+      "rotation": 3,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/current",
+      "arm": "summary",
+      "rotation": 3,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/current",
+      "arm": "none",
+      "rotation": 3,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/apply",
+      "arm": "structured",
+      "rotation": 2,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/apply",
+      "arm": "summary",
+      "rotation": 2,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/apply",
+      "arm": "none",
+      "rotation": 2,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/update",
+      "arm": "none",
+      "rotation": 3,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/update",
+      "arm": "structured",
+      "rotation": 3,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/update",
+      "arm": "summary",
+      "rotation": 3,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/history",
+      "arm": "structured",
+      "rotation": 0,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/history",
+      "arm": "none",
+      "rotation": 0,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/history",
+      "arm": "summary",
+      "rotation": 0,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/history",
+      "arm": "none",
+      "rotation": 1,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/history",
+      "arm": "structured",
+      "rotation": 1,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/history",
+      "arm": "summary",
+      "rotation": 1,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/current",
+      "arm": "summary",
+      "rotation": 3,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/current",
+      "arm": "structured",
+      "rotation": 3,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/current",
+      "arm": "none",
+      "rotation": 3,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/current",
+      "arm": "summary",
+      "rotation": 3,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/current",
+      "arm": "structured",
+      "rotation": 3,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/current",
+      "arm": "none",
+      "rotation": 3,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/current",
+      "arm": "summary",
+      "rotation": 0,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/current",
+      "arm": "none",
+      "rotation": 0,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/current",
+      "arm": "structured",
+      "rotation": 0,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/apply",
+      "arm": "structured",
+      "rotation": 0,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/apply",
+      "arm": "none",
+      "rotation": 0,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/apply",
+      "arm": "summary",
+      "rotation": 0,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/unknown",
+      "arm": "summary",
+      "rotation": 0,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/unknown",
+      "arm": "none",
+      "rotation": 0,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/unknown",
+      "arm": "structured",
+      "rotation": 0,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/history",
+      "arm": "summary",
+      "rotation": 3,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/history",
+      "arm": "none",
+      "rotation": 3,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/history",
+      "arm": "structured",
+      "rotation": 3,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/history",
+      "arm": "none",
+      "rotation": 3,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/history",
+      "arm": "structured",
+      "rotation": 3,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/history",
+      "arm": "summary",
+      "rotation": 3,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/unknown",
+      "arm": "none",
+      "rotation": 3,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/unknown",
+      "arm": "structured",
+      "rotation": 3,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/unknown",
+      "arm": "summary",
+      "rotation": 3,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/history",
+      "arm": "summary",
+      "rotation": 3,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/history",
+      "arm": "structured",
+      "rotation": 3,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/history",
+      "arm": "none",
+      "rotation": 3,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/unknown",
+      "arm": "none",
+      "rotation": 2,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/unknown",
+      "arm": "structured",
+      "rotation": 2,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/unknown",
+      "arm": "summary",
+      "rotation": 2,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/unknown",
+      "arm": "structured",
+      "rotation": 0,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/unknown",
+      "arm": "summary",
+      "rotation": 0,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/unknown",
+      "arm": "none",
+      "rotation": 0,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/apply",
+      "arm": "structured",
+      "rotation": 0,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/apply",
+      "arm": "summary",
+      "rotation": 0,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/apply",
+      "arm": "none",
+      "rotation": 0,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/history",
+      "arm": "structured",
+      "rotation": 1,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/history",
+      "arm": "summary",
+      "rotation": 1,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/history",
+      "arm": "none",
+      "rotation": 1,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/current",
+      "arm": "structured",
+      "rotation": 0,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/current",
+      "arm": "none",
+      "rotation": 0,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/current",
+      "arm": "summary",
+      "rotation": 0,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/update",
+      "arm": "structured",
+      "rotation": 1,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/update",
+      "arm": "summary",
+      "rotation": 1,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/update",
+      "arm": "none",
+      "rotation": 1,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/update",
+      "arm": "none",
+      "rotation": 2,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/update",
+      "arm": "structured",
+      "rotation": 2,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/update",
+      "arm": "summary",
+      "rotation": 2,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/history",
+      "arm": "structured",
+      "rotation": 2,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/history",
+      "arm": "none",
+      "rotation": 2,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/history",
+      "arm": "summary",
+      "rotation": 2,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/current",
+      "arm": "summary",
+      "rotation": 2,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/current",
+      "arm": "none",
+      "rotation": 2,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/current",
+      "arm": "structured",
+      "rotation": 2,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/unknown",
+      "arm": "none",
+      "rotation": 2,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/unknown",
+      "arm": "summary",
+      "rotation": 2,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/unknown",
+      "arm": "structured",
+      "rotation": 2,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/history",
+      "arm": "none",
+      "rotation": 1,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/history",
+      "arm": "structured",
+      "rotation": 1,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/history",
+      "arm": "summary",
+      "rotation": 1,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/current",
+      "arm": "none",
+      "rotation": 2,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/current",
+      "arm": "structured",
+      "rotation": 2,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/current",
+      "arm": "summary",
+      "rotation": 2,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/current",
+      "arm": "structured",
+      "rotation": 1,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/current",
+      "arm": "summary",
+      "rotation": 1,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/current",
+      "arm": "none",
+      "rotation": 1,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/unknown",
+      "arm": "summary",
+      "rotation": 1,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/unknown",
+      "arm": "none",
+      "rotation": 1,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/unknown",
+      "arm": "structured",
+      "rotation": 1,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/apply",
+      "arm": "structured",
+      "rotation": 1,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/apply",
+      "arm": "none",
+      "rotation": 1,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/apply",
+      "arm": "summary",
+      "rotation": 1,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/current",
+      "arm": "none",
+      "rotation": 2,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/current",
+      "arm": "summary",
+      "rotation": 2,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/current",
+      "arm": "structured",
+      "rotation": 2,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/apply",
+      "arm": "structured",
+      "rotation": 1,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/apply",
+      "arm": "summary",
+      "rotation": 1,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/apply",
+      "arm": "none",
+      "rotation": 1,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/unknown",
+      "arm": "summary",
+      "rotation": 2,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/unknown",
+      "arm": "structured",
+      "rotation": 2,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/unknown",
+      "arm": "none",
+      "rotation": 2,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/update",
+      "arm": "summary",
+      "rotation": 3,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/update",
+      "arm": "structured",
+      "rotation": 3,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/update",
+      "arm": "none",
+      "rotation": 3,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/current",
+      "arm": "summary",
+      "rotation": 2,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/current",
+      "arm": "none",
+      "rotation": 2,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/current",
+      "arm": "structured",
+      "rotation": 2,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/current",
+      "arm": "summary",
+      "rotation": 0,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/current",
+      "arm": "none",
+      "rotation": 0,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/current",
+      "arm": "structured",
+      "rotation": 0,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/update",
+      "arm": "summary",
+      "rotation": 0,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/update",
+      "arm": "none",
+      "rotation": 0,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/update",
+      "arm": "structured",
+      "rotation": 0,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/apply",
+      "arm": "structured",
+      "rotation": 1,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/apply",
+      "arm": "none",
+      "rotation": 1,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/apply",
+      "arm": "summary",
+      "rotation": 1,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/apply",
+      "arm": "summary",
+      "rotation": 2,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/apply",
+      "arm": "structured",
+      "rotation": 2,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/apply",
+      "arm": "none",
+      "rotation": 2,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/current",
+      "arm": "summary",
+      "rotation": 2,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/current",
+      "arm": "none",
+      "rotation": 2,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/current",
+      "arm": "structured",
+      "rotation": 2,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/unknown",
+      "arm": "none",
+      "rotation": 3,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/unknown",
+      "arm": "summary",
+      "rotation": 3,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/unknown",
+      "arm": "structured",
+      "rotation": 3,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/update",
+      "arm": "none",
+      "rotation": 0,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/update",
+      "arm": "structured",
+      "rotation": 0,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/update",
+      "arm": "summary",
+      "rotation": 0,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/history",
+      "arm": "none",
+      "rotation": 1,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/history",
+      "arm": "structured",
+      "rotation": 1,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/history",
+      "arm": "summary",
+      "rotation": 1,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/current",
+      "arm": "structured",
+      "rotation": 1,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/current",
+      "arm": "none",
+      "rotation": 1,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/current",
+      "arm": "summary",
+      "rotation": 1,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/current",
+      "arm": "structured",
+      "rotation": 2,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/current",
+      "arm": "summary",
+      "rotation": 2,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/current",
+      "arm": "none",
+      "rotation": 2,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/history",
+      "arm": "structured",
+      "rotation": 0,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/history",
+      "arm": "summary",
+      "rotation": 0,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/history",
+      "arm": "none",
+      "rotation": 0,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/history",
+      "arm": "none",
+      "rotation": 1,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/history",
+      "arm": "structured",
+      "rotation": 1,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/history",
+      "arm": "summary",
+      "rotation": 1,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/apply",
+      "arm": "structured",
+      "rotation": 3,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/apply",
+      "arm": "summary",
+      "rotation": 3,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/apply",
+      "arm": "none",
+      "rotation": 3,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/history",
+      "arm": "summary",
+      "rotation": 0,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/history",
+      "arm": "none",
+      "rotation": 0,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/history",
+      "arm": "structured",
+      "rotation": 0,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/current",
+      "arm": "summary",
+      "rotation": 0,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/current",
+      "arm": "structured",
+      "rotation": 0,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/current",
+      "arm": "none",
+      "rotation": 0,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/unknown",
+      "arm": "summary",
+      "rotation": 1,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/unknown",
+      "arm": "structured",
+      "rotation": 1,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/unknown",
+      "arm": "none",
+      "rotation": 1,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/current",
+      "arm": "none",
+      "rotation": 0,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/current",
+      "arm": "summary",
+      "rotation": 0,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/current",
+      "arm": "structured",
+      "rotation": 0,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/current",
+      "arm": "summary",
+      "rotation": 3,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/current",
+      "arm": "none",
+      "rotation": 3,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/current",
+      "arm": "structured",
+      "rotation": 3,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/update",
+      "arm": "none",
+      "rotation": 0,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/update",
+      "arm": "structured",
+      "rotation": 0,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/update",
+      "arm": "summary",
+      "rotation": 0,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/current",
+      "arm": "structured",
+      "rotation": 1,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/current",
+      "arm": "summary",
+      "rotation": 1,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/current",
+      "arm": "none",
+      "rotation": 1,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/apply",
+      "arm": "none",
+      "rotation": 1,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/apply",
+      "arm": "summary",
+      "rotation": 1,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/apply",
+      "arm": "structured",
+      "rotation": 1,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/history",
+      "arm": "none",
+      "rotation": 0,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/history",
+      "arm": "summary",
+      "rotation": 0,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/history",
+      "arm": "structured",
+      "rotation": 0,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/current",
+      "arm": "none",
+      "rotation": 2,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/current",
+      "arm": "structured",
+      "rotation": 2,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/current",
+      "arm": "summary",
+      "rotation": 2,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/update",
+      "arm": "structured",
+      "rotation": 2,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/update",
+      "arm": "none",
+      "rotation": 2,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/update",
+      "arm": "summary",
+      "rotation": 2,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/unknown",
+      "arm": "structured",
+      "rotation": 2,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/unknown",
+      "arm": "summary",
+      "rotation": 2,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/unknown",
+      "arm": "none",
+      "rotation": 2,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/update",
+      "arm": "summary",
+      "rotation": 1,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/update",
+      "arm": "structured",
+      "rotation": 1,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/update",
+      "arm": "none",
+      "rotation": 1,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/current",
+      "arm": "summary",
+      "rotation": 1,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/current",
+      "arm": "structured",
+      "rotation": 1,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/current",
+      "arm": "none",
+      "rotation": 1,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/update",
+      "arm": "summary",
+      "rotation": 2,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/update",
+      "arm": "structured",
+      "rotation": 2,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/update",
+      "arm": "none",
+      "rotation": 2,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/unknown",
+      "arm": "none",
+      "rotation": 3,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/unknown",
+      "arm": "structured",
+      "rotation": 3,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/unknown",
+      "arm": "summary",
+      "rotation": 3,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/update",
+      "arm": "summary",
+      "rotation": 0,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/update",
+      "arm": "none",
+      "rotation": 0,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/update",
+      "arm": "structured",
+      "rotation": 0,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/unknown",
+      "arm": "structured",
+      "rotation": 1,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/unknown",
+      "arm": "summary",
+      "rotation": 1,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/unknown",
+      "arm": "none",
+      "rotation": 1,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/current",
+      "arm": "structured",
+      "rotation": 3,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/current",
+      "arm": "none",
+      "rotation": 3,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/current",
+      "arm": "summary",
+      "rotation": 3,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/apply",
+      "arm": "summary",
+      "rotation": 0,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/apply",
+      "arm": "none",
+      "rotation": 0,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/apply",
+      "arm": "structured",
+      "rotation": 0,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/update",
+      "arm": "summary",
+      "rotation": 2,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/update",
+      "arm": "structured",
+      "rotation": 2,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/update",
+      "arm": "none",
+      "rotation": 2,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/history",
+      "arm": "none",
+      "rotation": 1,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/history",
+      "arm": "summary",
+      "rotation": 1,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/history",
+      "arm": "structured",
+      "rotation": 1,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/history",
+      "arm": "structured",
+      "rotation": 3,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/history",
+      "arm": "none",
+      "rotation": 3,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/history",
+      "arm": "summary",
+      "rotation": 3,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/unknown",
+      "arm": "summary",
+      "rotation": 0,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/unknown",
+      "arm": "none",
+      "rotation": 0,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/unknown",
+      "arm": "structured",
+      "rotation": 0,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/unknown",
+      "arm": "summary",
+      "rotation": 1,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/unknown",
+      "arm": "structured",
+      "rotation": 1,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/unknown",
+      "arm": "none",
+      "rotation": 1,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/apply",
+      "arm": "structured",
+      "rotation": 2,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/apply",
+      "arm": "none",
+      "rotation": 2,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/apply",
+      "arm": "summary",
+      "rotation": 2,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/update",
+      "arm": "none",
+      "rotation": 3,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/update",
+      "arm": "summary",
+      "rotation": 3,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/update",
+      "arm": "structured",
+      "rotation": 3,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/apply",
+      "arm": "none",
+      "rotation": 0,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/apply",
+      "arm": "structured",
+      "rotation": 0,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/apply",
+      "arm": "summary",
+      "rotation": 0,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/unknown",
+      "arm": "structured",
+      "rotation": 1,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/unknown",
+      "arm": "summary",
+      "rotation": 1,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/unknown",
+      "arm": "none",
+      "rotation": 1,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/apply",
+      "arm": "structured",
+      "rotation": 3,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/apply",
+      "arm": "summary",
+      "rotation": 3,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/apply",
+      "arm": "none",
+      "rotation": 3,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/unknown",
+      "arm": "none",
+      "rotation": 0,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/unknown",
+      "arm": "structured",
+      "rotation": 0,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/unknown",
+      "arm": "summary",
+      "rotation": 0,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/history",
+      "arm": "none",
+      "rotation": 1,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/history",
+      "arm": "structured",
+      "rotation": 1,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/history",
+      "arm": "summary",
+      "rotation": 1,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/history",
+      "arm": "summary",
+      "rotation": 2,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/history",
+      "arm": "none",
+      "rotation": 2,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/history",
+      "arm": "structured",
+      "rotation": 2,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/history",
+      "arm": "summary",
+      "rotation": 0,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/history",
+      "arm": "none",
+      "rotation": 0,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/history",
+      "arm": "structured",
+      "rotation": 0,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/unknown",
+      "arm": "summary",
+      "rotation": 1,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/unknown",
+      "arm": "structured",
+      "rotation": 1,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/unknown",
+      "arm": "none",
+      "rotation": 1,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/unknown",
+      "arm": "structured",
+      "rotation": 2,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/unknown",
+      "arm": "none",
+      "rotation": 2,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/unknown",
+      "arm": "summary",
+      "rotation": 2,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/apply",
+      "arm": "structured",
+      "rotation": 0,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/apply",
+      "arm": "none",
+      "rotation": 0,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/apply",
+      "arm": "summary",
+      "rotation": 0,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/update",
+      "arm": "summary",
+      "rotation": 1,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/update",
+      "arm": "structured",
+      "rotation": 1,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/update",
+      "arm": "none",
+      "rotation": 1,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/update",
+      "arm": "structured",
+      "rotation": 2,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/update",
+      "arm": "none",
+      "rotation": 2,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/update",
+      "arm": "summary",
+      "rotation": 2,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/update",
+      "arm": "summary",
+      "rotation": 1,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/update",
+      "arm": "structured",
+      "rotation": 1,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/update",
+      "arm": "none",
+      "rotation": 1,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/current",
+      "arm": "none",
+      "rotation": 3,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/current",
+      "arm": "summary",
+      "rotation": 3,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/current",
+      "arm": "structured",
+      "rotation": 3,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/current",
+      "arm": "none",
+      "rotation": 3,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/current",
+      "arm": "structured",
+      "rotation": 3,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/current",
+      "arm": "summary",
+      "rotation": 3,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/unknown",
+      "arm": "summary",
+      "rotation": 1,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/unknown",
+      "arm": "structured",
+      "rotation": 1,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/unknown",
+      "arm": "none",
+      "rotation": 1,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/apply",
+      "arm": "summary",
+      "rotation": 0,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/apply",
+      "arm": "structured",
+      "rotation": 0,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/apply",
+      "arm": "none",
+      "rotation": 0,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/update",
+      "arm": "summary",
+      "rotation": 0,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/update",
+      "arm": "structured",
+      "rotation": 0,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/update",
+      "arm": "none",
+      "rotation": 0,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/unknown",
+      "arm": "structured",
+      "rotation": 2,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/unknown",
+      "arm": "summary",
+      "rotation": 2,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/unknown",
+      "arm": "none",
+      "rotation": 2,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/apply",
+      "arm": "structured",
+      "rotation": 1,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/apply",
+      "arm": "none",
+      "rotation": 1,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/apply",
+      "arm": "summary",
+      "rotation": 1,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/update",
+      "arm": "structured",
+      "rotation": 2,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/update",
+      "arm": "none",
+      "rotation": 2,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/update",
+      "arm": "summary",
+      "rotation": 2,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/update",
+      "arm": "summary",
+      "rotation": 0,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/update",
+      "arm": "none",
+      "rotation": 0,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/update",
+      "arm": "structured",
+      "rotation": 0,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/apply",
+      "arm": "none",
+      "rotation": 2,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/apply",
+      "arm": "structured",
+      "rotation": 2,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "archive/apply",
+      "arm": "summary",
+      "rotation": 2,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/current",
+      "arm": "none",
+      "rotation": 0,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/current",
+      "arm": "summary",
+      "rotation": 0,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/current",
+      "arm": "structured",
+      "rotation": 0,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/current",
+      "arm": "structured",
+      "rotation": 3,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/current",
+      "arm": "none",
+      "rotation": 3,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/current",
+      "arm": "summary",
+      "rotation": 3,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/unknown",
+      "arm": "summary",
+      "rotation": 3,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/unknown",
+      "arm": "structured",
+      "rotation": 3,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/unknown",
+      "arm": "none",
+      "rotation": 3,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/unknown",
+      "arm": "summary",
+      "rotation": 0,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/unknown",
+      "arm": "structured",
+      "rotation": 0,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/unknown",
+      "arm": "none",
+      "rotation": 0,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/unknown",
+      "arm": "summary",
+      "rotation": 2,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/unknown",
+      "arm": "structured",
+      "rotation": 2,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/unknown",
+      "arm": "none",
+      "rotation": 2,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/unknown",
+      "arm": "summary",
+      "rotation": 2,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/unknown",
+      "arm": "structured",
+      "rotation": 2,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/unknown",
+      "arm": "none",
+      "rotation": 2,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/current",
+      "arm": "structured",
+      "rotation": 0,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/current",
+      "arm": "none",
+      "rotation": 0,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/current",
+      "arm": "summary",
+      "rotation": 0,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/history",
+      "arm": "none",
+      "rotation": 1,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/history",
+      "arm": "summary",
+      "rotation": 1,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/history",
+      "arm": "structured",
+      "rotation": 1,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/history",
+      "arm": "structured",
+      "rotation": 2,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/history",
+      "arm": "none",
+      "rotation": 2,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/history",
+      "arm": "summary",
+      "rotation": 2,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/update",
+      "arm": "structured",
+      "rotation": 3,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/update",
+      "arm": "summary",
+      "rotation": 3,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/update",
+      "arm": "none",
+      "rotation": 3,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/unknown",
+      "arm": "summary",
+      "rotation": 1,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/unknown",
+      "arm": "structured",
+      "rotation": 1,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/unknown",
+      "arm": "none",
+      "rotation": 1,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/apply",
+      "arm": "summary",
+      "rotation": 3,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/apply",
+      "arm": "structured",
+      "rotation": 3,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "library/apply",
+      "arm": "none",
+      "rotation": 3,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/apply",
+      "arm": "none",
+      "rotation": 2,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/apply",
+      "arm": "structured",
+      "rotation": 2,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/apply",
+      "arm": "summary",
+      "rotation": 2,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/history",
+      "arm": "summary",
+      "rotation": 2,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/history",
+      "arm": "structured",
+      "rotation": 2,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/history",
+      "arm": "none",
+      "rotation": 2,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/update",
+      "arm": "summary",
+      "rotation": 0,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/update",
+      "arm": "none",
+      "rotation": 0,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/update",
+      "arm": "structured",
+      "rotation": 0,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/history",
+      "arm": "structured",
+      "rotation": 3,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/history",
+      "arm": "none",
+      "rotation": 3,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/history",
+      "arm": "summary",
+      "rotation": 3,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/unknown",
+      "arm": "structured",
+      "rotation": 3,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/unknown",
+      "arm": "none",
+      "rotation": 3,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/unknown",
+      "arm": "summary",
+      "rotation": 3,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/unknown",
+      "arm": "structured",
+      "rotation": 0,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/unknown",
+      "arm": "none",
+      "rotation": 0,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/unknown",
+      "arm": "summary",
+      "rotation": 0,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/history",
+      "arm": "none",
+      "rotation": 2,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/history",
+      "arm": "structured",
+      "rotation": 2,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/history",
+      "arm": "summary",
+      "rotation": 2,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/history",
+      "arm": "structured",
+      "rotation": 0,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/history",
+      "arm": "none",
+      "rotation": 0,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "reservoir/history",
+      "arm": "summary",
+      "rotation": 0,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/current",
+      "arm": "none",
+      "rotation": 2,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/current",
+      "arm": "summary",
+      "rotation": 2,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/current",
+      "arm": "structured",
+      "rotation": 2,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/unknown",
+      "arm": "structured",
+      "rotation": 0,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/unknown",
+      "arm": "summary",
+      "rotation": 0,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "gallery/unknown",
+      "arm": "none",
+      "rotation": 0,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/update",
+      "arm": "summary",
+      "rotation": 1,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/update",
+      "arm": "structured",
+      "rotation": 1,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/update",
+      "arm": "none",
+      "rotation": 1,
+      "reply": "B",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/apply",
+      "arm": "summary",
+      "rotation": 2,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/apply",
+      "arm": "structured",
+      "rotation": 2,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "clinic/apply",
+      "arm": "none",
+      "rotation": 2,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/history",
+      "arm": "none",
+      "rotation": 0,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/history",
+      "arm": "structured",
+      "rotation": 0,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "release/history",
+      "arm": "summary",
+      "rotation": 0,
+      "reply": "A",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/current",
+      "arm": "summary",
+      "rotation": 0,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/current",
+      "arm": "none",
+      "rotation": 0,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "billing/current",
+      "arm": "structured",
+      "rotation": 0,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/history",
+      "arm": "summary",
+      "rotation": 3,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/history",
+      "arm": "structured",
+      "rotation": 3,
+      "reply": "D",
+      "model": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "shipping/history",
+      "arm": "none",
+      "rotation": 3,
+      "reply": "C",
+      "model": "qwen3-4b-instruct-2507"
+    }
+  ]
+}
