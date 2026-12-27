@@ -11,6 +11,7 @@ All notable changes to this project will be documented here. Format loosely foll
 - Compare two project snapshots with `brain.py handoff --since`. Review missing and repeated ticket IDs with their line numbers in text, JSON or a standalone HTML report.
 - Install `workspace-brain@jaron-tools` from this branch or a local clone.
 - Replay a six-request direct invocation comparison and recheck the recorded answers against their grading patterns.
+- Compare matched no-plugin responses, tool calls and recorded passes alongside a separate retrospective review of handoff content and format.
 
 ### Fixed
 - Report an occupied or invalid viewer port and suggest `--port 0` instead of raising a traceback.

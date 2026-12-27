@@ -4,7 +4,10 @@ A release was cancelled. With the plugin installed, the local model described it
 
 ![Recorded answers side by side for SE-402](../../docs/direct-comparison.png)
 
-**Try it offline.** Run `python -m eval.handoff_cases` and open `eval/results/direct-review.html`. It shows all six requests, notes where applicable, both outputs and failed checks. No model or credentials required.
+**Try it offline.** Run `python -m eval.handoff_cases` and open `eval/results/direct-review.html`.
+Compare each answer with the question, the available notes, the recorded checks and the [retrospective review](#what-was-right-even-when-a-check-failed).
+The report includes the matched no-plugin responses and shows the two unrelated controls separately.
+No model or credentials are required.
 
 ## What was held fixed
 
@@ -17,7 +20,7 @@ The [transfer set](../../transfer-checks) was [committed before editing the Skil
 | Explicit request for a Skill tool call and the right answer | [2/3](skill-explicit.json) | [2/3](skill-v4.json) | — |
 | Original slash commands | [4/6](slash.json) | [5/6](slash-v4.json) | — |
 
-The original suite saw a matching Skill call in **3 of 8** handoff cases, up from 0. One prompt hints at a Skill. No matching call was observed in any of the six new ordinary handoffs or the unrelated controls. The control about minutes in three and a half hours received “105” with the revised plugin, which is wrong. The paired score measures answer checks separately from positive tool use. The explicit-call suite requires both.
+The original suite saw a matching Skill call in **3 of 8** handoff cases, up from 0. One prompt hints at a Skill. No matching call was observed in any of the six new ordinary handoffs or the unrelated controls. The original suite’s control about minutes in three and a half hours received “105” with the revised plugin, which is wrong. The paired score measures answer checks separately from positive tool use. The explicit-call suite requires both.
 
 ## Same six tasks, one prefix
 
@@ -34,6 +37,37 @@ After seeing missed invocations, I ran a follow-up using **all six** handoff req
 | **Total** | **1/6** | **5/6** | Two of the four additional passes came from stricter formatting. |
 
 Each result is one run on fictional notes. The direct comparison was chosen after inspecting the other runs. It is exploratory. These checks can reward guessing, miss a contradiction or fail an accurate answer with extra words. The no-plugin score on the original ten cases changed from seven to six between runs. These small differences do not establish a general accuracy gain, a time saving or a result for Claude.
+
+## What was right even when a check failed?
+
+All three versions named **West** as the paused region. All three used extra words.
+Conversely, the ordinary response for SE-402 had exactly the requested three lines but gave the wrong status.
+If you paste an answer into a form, check the shape. If you act on a release decision, check the claim against the note.
+
+The first two columns of counts below come from the saved runs.
+The last two summarize an **unblinded, retrospective, AI-assisted reading** of those same answers.
+No model was rerun. The original scores are unchanged.
+
+| Six matched handoffs | Recorded pass | Logged handoff tool call | Main conclusion supported | Requested format met |
+| --- | ---: | ---: | ---: | ---: |
+| [No plugin](transfer-after.json) | 1/6 | 0/6 | 3/6 | 0/6 |
+| [Ordinary request with plugin](transfer-after.json) | 1/6 | 0/6 | 4/6 | 1/6 |
+| [Direct command with plugin](transfer-direct.json) | 5/6 | 2/6 | 6/6 | 4/6 |
+
+- **Content.** Compare the main answer with the supplied facts. A wrong answer contradicts them. A missing answer omits the requested conclusion. A supported conclusion can include other questionable claims. The ordinary handbook answer correctly ends with “unknown” but mentions Git history without evidence.
+- **Format.** Judge the requested structure independently. For the delivery order, a sentence containing only the ID and check qualifies. For the approval question, even allowing a separate opening “No,” every explanation ran past one sentence. The original checks passed all three.
+- **Calls.** Count cases with at least one matching Skill tool event. The plugin was unavailable in the no-plugin arm. All six direct prompts supplied the [slash command](https://code.claude.com/docs/en/skills). Only the two file cases logged an additional matching call. The exports cannot establish which evidence the model read.
+
+The [annotations and reasons](transfer-review.json) cover all 22 responses, including four control responses outside these totals.
+On the [queue control](../../transfer-checks/control-queue/case.yaml), both responses failed the same check.
+With the plugin, the model computed four but included its work. Without the plugin, it returned just “3.”
+
+The [report generator](../handoff_cases.py) checks the two exports and the fixture text against a saved SHA-256 digest to prevent silent reuse after the evidence changes.
+The digest checks which responses were reviewed. Readers can challenge the judgments by comparing each annotation with the answer.
+For a new run, fix the content and format criteria before seeing outputs and hide the condition from reviewers.
+[FollowBench](https://aclanthology.org/2024.acl-long.257/) distinguishes content and format constraints.
+[IFEval §2.2](https://arxiv.org/html/2311.07911v1) discusses how relaxing checks can introduce false positives.
+These papers motivate the distinction. This review uses its own case-specific criteria.
 
 ## Reproduce and challenge the results
 

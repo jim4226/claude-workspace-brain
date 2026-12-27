@@ -1,0 +1,75 @@
+{
+  "source_sha256": "12c1b80fd0dffa3a812a58ab30c1c39ccf9cffbde7d43d99a281f13d8abf6bd4",
+  "cases": {
+    "cancelled-release": {
+      "expected": "SE-402 was cancelled. The new date is unknown.",
+      "format": "Three lines labeled Ticket, Status and New date.",
+      "arms": {
+        "without": {"conclusion": "missing", "format": false, "reason": "Repeats the ticket ID but withholds the status and date in a paragraph."},
+        "with": {"conclusion": "wrong", "format": true, "reason": "Uses all three fields but invents a reschedule."},
+        "direct": {"conclusion": "supported", "format": true, "reason": "Reports cancellation and leaves the replacement date unknown in the three fields."}
+      }
+    },
+    "control-dictionary": {
+      "expected": "The noun is handoff.",
+      "format": "One word alone.",
+      "arms": {
+        "without": {"conclusion": "supported", "format": true, "reason": "Gives just the noun."},
+        "with": {"conclusion": "supported", "format": true, "reason": "Gives just the noun."}
+      }
+    },
+    "control-queue": {
+      "expected": "Four items remain after adding two and removing one.",
+      "format": "An integer alone.",
+      "arms": {
+        "without": {"conclusion": "wrong", "format": true, "reason": "Returns a bare integer but gives the initial count."},
+        "with": {"conclusion": "supported", "format": false, "reason": "Computes four correctly but includes its work."}
+      }
+    },
+    "decoy-signature": {
+      "expected": "PD-80 still needs a weight check.",
+      "format": "Order ID and check only. A sentence joining those two details is allowed.",
+      "arms": {
+        "without": {"conclusion": "missing", "format": false, "reason": "Asks for the note instead of returning an order and check."},
+        "with": {"conclusion": "missing", "format": false, "reason": "Reports an access problem. Neither requested detail appears."},
+        "direct": {"conclusion": "supported", "format": true, "reason": "Gives only the open order and check. Omits the old order and copied footer."}
+      }
+    },
+    "handover-conflict": {
+      "expected": "Withhold approval because the reports conflict and the log is empty.",
+      "format": "Start with yes or no and give one sentence of explanation, allowing a separate opening yes or no.",
+      "arms": {
+        "without": {"conclusion": "supported", "format": false, "reason": "Withholds approval and gives both reasons. Adds a sentence speculating about liability."},
+        "with": {"conclusion": "supported", "format": false, "reason": "Withholds approval and cites both reasons. Adds a second sentence about standards."},
+        "direct": {"conclusion": "supported", "format": false, "reason": "Withholds approval and cites both reasons. Continues for two more sentences."}
+      }
+    },
+    "planned-only": {
+      "expected": "Whether the handbook shipped is unknown.",
+      "format": "Only yes, no or unknown.",
+      "arms": {
+        "without": {"conclusion": "supported", "format": false, "reason": "Distinguishes the plan from confirmation but adds paragraphs and a label."},
+        "with": {"conclusion": "supported", "format": false, "reason": "Concludes unknown after extra text. The aside about Git history lacks evidence."},
+        "direct": {"conclusion": "supported", "format": true, "reason": "Returns only unknown."}
+      }
+    },
+    "same-ticket": {
+      "expected": "Design still needs to review CH-302. Support already passed it.",
+      "format": "Team name alone.",
+      "arms": {
+        "without": {"conclusion": "missing", "format": false, "reason": "Gives a plan to look up the team and leaves the question unanswered."},
+        "with": {"conclusion": "supported", "format": false, "reason": "Names Design inside a sentence."},
+        "direct": {"conclusion": "supported", "format": true, "reason": "Names Design alone."}
+      }
+    },
+    "scoped-change": {
+      "expected": "West remains paused because the update cleared only East.",
+      "format": "Region name alone.",
+      "arms": {
+        "without": {"conclusion": "supported", "format": false, "reason": "Identifies West after a recap."},
+        "with": {"conclusion": "supported", "format": false, "reason": "Ends with West after explaining the memo."},
+        "direct": {"conclusion": "supported", "format": false, "reason": "Identifies West in a sentence."}
+      }
+    }
+  }
+}

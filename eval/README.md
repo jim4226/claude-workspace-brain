@@ -8,12 +8,16 @@ Run these from the root with Python 3.11 or a compatible version. These commands
 
 ```sh
 python -m eval.audit
+python -m eval.handoff_cases
 python -m eval.demo
 python -m eval.abtest --three-way --dry-run
 python -m eval.rotate --dry-run
 ```
 
-The interactive page at `eval/results/handoff.html` is self-contained. The audit rebuilds the prompt plans and scores the saved answers. It also recomputes the CLI summary statistics from the exported grader decisions.
+Open `eval/results/direct-review.html` to inspect the [six matched handoffs](evidence/handoff-retest.md#what-was-right-even-when-a-check-failed).
+The report separates the original checks and logged tool calls from a retrospective review of content and formatting.
+The earlier notes-versus-prose study is in `eval/results/handoff.html`.
+Both pages are self-contained. The audit rebuilds the prompt plans and recomputes the exported grader statistics.
 
 ## Repeat the local model comparison
 
