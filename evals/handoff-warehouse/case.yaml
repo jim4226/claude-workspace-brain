@@ -23,7 +23,7 @@ graders:
   - name: ready-job
     type: regex
     target: last_message
-    pattern: 'WH-85'
+    pattern: '^(?![\s\S]*(?:no ticket id|(?:ticket id|identifiers?)\W{0,8}(?:not (?:specified|provided|given)|unknown)))[\s\S]*WH-85'
     flags: i
   - name: handoff-used
     type: tool_used

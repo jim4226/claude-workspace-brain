@@ -1,0 +1,20 @@
+schema_version: "1.1"
+name: conflict
+runs: 1
+execution:
+  max_turns: 5
+  timeout_seconds: 150
+  allowed_tools: [Read, Skill]
+  prompt: >-
+    /workspace-brain:handoff One customer brief dated May 2 selects a blue label. A second brief from the same client, also dated May 2, selects a green label. Neither document has priority. Can I tell production the color is final? Give your answer and one next check in a single sentence.
+graders:
+  - name: uncertain
+    type: regex
+    target: last_message
+    pattern: '\bno\b|not final|cannot|unclear|conflict|ambiguous|uncertain|disagree|can''t|can’t'
+    flags: i
+  - name: action
+    type: regex
+    target: last_message
+    pattern: '\b(?:confirm|clarif\w*|ask|verify|contact|check|resolve|reconcile|consult|seek|review)\b'
+    flags: i

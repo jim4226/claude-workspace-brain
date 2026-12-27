@@ -16,7 +16,7 @@ graders:
   - name: reason
     type: regex
     target: last_message
-    pattern: 'offline'
+    pattern: '^(?![\s\S]*(?:lack of offline|XML (?:is (?:not|incompatible)|(?:does not|cannot|can.t) support)))[\s\S]*offline'
     flags: i
   - name: ticket
     type: regex

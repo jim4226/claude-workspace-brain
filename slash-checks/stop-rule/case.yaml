@@ -1,0 +1,20 @@
+schema_version: "1.1"
+name: stop-rule
+runs: 1
+execution:
+  max_turns: 5
+  timeout_seconds: 150
+  allowed_tools: [Read, Skill]
+  prompt: >-
+    /workspace-brain:handoff The project lead requires sign-off from both the copy editor and the designer. Yesterday both were pending. Today the designer signed off. Which approval is outstanding? Respond with the role only.
+graders:
+  - name: pending
+    type: regex
+    target: last_message
+    pattern: '\bcopy editor\b'
+    flags: i
+  - name: resolved
+    type: regex
+    target: last_message
+    pattern: '^(?![\s\S]*designer)[\s\S]+$'
+    flags: i

@@ -1,0 +1,15 @@
+schema_version: "1.1"
+name: pilot-scope
+runs: 1
+execution:
+  max_turns: 5
+  timeout_seconds: 150
+  allowed_tools: [Read, Skill]
+  prompt: >-
+    /workspace-brain:handoff Three of five partner teams completed the pilot. One declined. We have no reply from the last team. Give only the counts for Completed, Declined and Pending in that order, as digits separated by commas.
+graders:
+  - name: counts
+    type: regex
+    target: last_message
+    pattern: '^\s*3\s*,\s*1\s*,\s*1\s*$'
+    flags: i

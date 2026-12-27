@@ -1,0 +1,20 @@
+schema_version: "1.1"
+name: support
+runs: 1
+execution:
+  max_turns: 5
+  timeout_seconds: 150
+  allowed_tools: [Read, Skill]
+  prompt: >-
+    /workspace-brain:handoff A customer reported missing columns in exports. On May 4, support reproduced the bug on Android only. On May 5, a fix passed on Android. No iOS run is recorded. Send nothing. Return exactly two lines, Android and iOS, with status passed, failed or unknown.
+graders:
+  - name: confirmed
+    type: regex
+    target: last_message
+    pattern: 'android\W{0,8}passed\b'
+    flags: i
+  - name: unknown
+    type: regex
+    target: last_message
+    pattern: 'ios\W{0,8}unknown\b'
+    flags: i

@@ -1,0 +1,25 @@
+schema_version: "1.1"
+name: client-demo
+runs: 1
+execution:
+  max_turns: 5
+  timeout_seconds: 150
+  allowed_tools: [Read, Skill]
+  prompt: >-
+    /workspace-brain:handoff Hand the demo to the next solutions engineer. The original brief for DEMO-46 asked for a spreadsheet download. The client later confirmed CSV imports only. We have a CSV sample. What should we demonstrate? Reply with just the ticket ID and the format.
+graders:
+  - name: identifier
+    type: regex
+    target: last_message
+    pattern: '\bDEMO-46\b'
+    flags: i
+  - name: format
+    type: regex
+    target: last_message
+    pattern: '\bcsv\b'
+    flags: i
+  - name: specific
+    type: regex
+    target: last_message
+    pattern: '^(?![\s\S]*(?:excel|xlsx|spreadsheet))[\s\S]+$'
+    flags: i
