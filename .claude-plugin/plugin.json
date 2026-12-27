@@ -1,6 +1,6 @@
 {
   "name": "workspace-brain",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Resume interrupted work using dated project decisions, active blockers and a single verifiable next step.",
   "author": {
     "name": "Jaron Mohammed"

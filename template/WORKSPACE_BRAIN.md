@@ -2,7 +2,7 @@
 > Auto-injected at session start. Updated before any context compaction.
 > Last sync: YYYY-MM-DD · Maintainer: Claude (with you)
 
-This file is the persistent memory of the workspace. It survives context compaction. Treat its contents as ground truth for what is currently true, in-flight, and decided.
+This file is the persistent memory of the workspace. It survives context compaction. Use it as a dated record. Check for newer evidence, conflicts and missing approvals before acting.
 
 The rules of this file:
 1. Be terse. Every line you don't write is a line Claude doesn't have to parse next session.
@@ -37,12 +37,14 @@ optionally the date you committed to it. Use any markers you like for
 status; common: pending / in-progress / done / blocked / paused.
 
 When something completes, mark it done and move it toward the bottom.
-Don't delete — the completion record helps Claude know what's recent.
--->
+The completion record helps Claude know what's recent.
 
-- (pending) <Thread description> (YYYY-MM-DD)
-- (in-progress) <Thread description> (YYYY-MM-DD)
-- (done) <Thread description> (YYYY-MM-DD)
+Use one unindented bullet per thread. When a real ticket ID exists, put
+it immediately after the status and keep it unchanged across updates.
+For example, a fictional print job would look like this.
+- (pending) JOB-27 Check the proof with the designer.
+Never copy example tickets into a live note or make up an ID.
+-->
 
 ---
 

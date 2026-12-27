@@ -27,7 +27,7 @@ Open `shift.html`. **WH-85** appears twice with contradictory statuses. **WH-91*
 
 ### Use it on your own project
 
-Keep one top-level bullet per task under `## ACTIVE THREADS`. Start with a status and a stable ID such as `#418` or `WH-72`.
+Keep one unindented bullet per task directly under `## ACTIVE THREADS`. Start with a status and a stable ID such as `#418` or `WH-72`.
 
 ```md
 ## ACTIVE THREADS
@@ -35,7 +35,7 @@ Keep one top-level bullet per task under `## ACTIVE THREADS`. Start with a statu
 - (blocked) #418 Waiting for a release signature.
 ```
 
-`brain.py handoff` reads `WORKSPACE_BRAIN.md` in the current directory. `--since old.md` supplies an earlier snapshot of the same project. The comparison matches leading IDs only. Duplicate IDs, missing rows, unparseable bullets and unmatched descriptions need a person to check them. A single-file snapshot can show a task without an ID. The parser uses a narrow Markdown convention. It cannot infer approvals or reconcile free-form prose. Use one line per task, skip nested lists, and store notes as UTF-8 up to 512 KiB each.
+`brain.py handoff` reads `WORKSPACE_BRAIN.md` in the current directory. `--since old.md` supplies an earlier snapshot of the same project. The comparison matches leading IDs only. Duplicate IDs, missing rows, unparseable bullets and unmatched descriptions need a person to check them. A single-file snapshot can show a task without an ID. The parser uses a narrow Markdown convention. It cannot infer approvals or reconcile free-form prose. Use one line per task. Indented bullets and examples in HTML comments or fenced code are excluded. The next heading of any level ends the list. Store each note as UTF-8 up to 512 KiB.
 
 Use `--format json` to process the results. `--check` exits 1 for items needing review or an empty report. Input and output errors exit 2. `--out` only creates new files. The outputs include verbatim entry text, which may be sensitive. Inspect them before sharing.
 
@@ -55,7 +55,7 @@ For persistent installation from this branch, add its marketplace and install th
 /reload-plugins
 ```
 
-**Call the Skill directly for important handoffs.** In one local Qwen3-4B run, the same six synthetic handoffs passed in 5/6 cases with the direct command and 1/6 as ordinary requests. Two additional passes were format corrections. The [side-by-side report](eval/evidence/handoff-retest.md) shows the mistakes. This was a small exploratory test using Claude Code with a local model. Normal model usage may incur charges.
+**Call the Skill directly for important handoffs.** In one local Qwen3-4B run on plugin 0.4.0, the same six synthetic handoffs passed in 5/6 cases with the direct command and 1/6 as ordinary requests. Two additional passes were format corrections. The [side-by-side report](eval/evidence/handoff-retest.md) shows the mistakes. This was a small exploratory test using Claude Code with a local model. Normal model usage may incur charges.
 
 Try a self-contained example in the session.
 

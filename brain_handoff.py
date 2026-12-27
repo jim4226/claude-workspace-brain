@@ -9,9 +9,11 @@ from html import escape
 from pathlib import Path
 
 LIMIT = 512 * 1024
-HEADING = re.compile(r"^ {0,3}(#{1,2})\s+(.+)$")
+HEADING = re.compile(r"^ {0,3}(#{1,6})(?:\s+(.+))?$")
 FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
-BULLET = re.compile(r"^ {0,3}[-+*]\s+(.*)$")
+BULLET = re.compile(r"^[-+*]\s+(.*)$")
+# Older installer templates shipped these three examples as real bullets.
+PLACEHOLDER = re.compile(r"\((?:pending|in-progress|done)\) <Thread description> \(YYYY-MM-DD\)")
 THREAD = re.compile(r"^\(([^()]{1,48})\)\s+(.+)$")
 TICKET = re.compile(r"^(#[0-9]+|[A-Z][A-Z0-9]*-[0-9]+)(?=$|[\s:—–])")
 REVIEW = {"duplicate", "missing", "unmatched", "unparsed"}
@@ -48,12 +50,12 @@ def _thread_lines(text):
             comment = "-->" not in rest
         match = HEADING.match(line)
         if match:
-            active = match[1] == "##" and match[2].strip().casefold() == "active threads"
+            active = match[1] == "##" and (match[2] or "").strip().casefold() == "active threads"
             found |= active
             continue
         if active:
             match = BULLET.match(line)
-            if match:
+            if match and not PLACEHOLDER.fullmatch(match[1].strip()):
                 yield number, match[1].strip()
     if not found:
         raise ValueError("expected a '## ACTIVE THREADS' section")

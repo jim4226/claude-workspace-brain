@@ -37,7 +37,7 @@ line. Wait for the user's answer before asking the next.
 Use the **Edit** tool to populate the brain:
 
 - `ACTIVE FOCUS` → answer 2 + answer 3
-- `ACTIVE THREADS` → one entry from answer 4
+- `ACTIVE THREADS` → one unindented `- (status) ID description` from answer 4. Keep an existing ticket ID after the status. Leave it out if none was supplied.
 - `DECISIONS LOG` → one entry from answer 5, formatted
   `- **YYYY-MM-DD**: <decision>. Reason: <why>.` (use today's date)
 - `OPEN QUESTIONS` → one entry from answer 6

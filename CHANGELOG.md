@@ -12,6 +12,7 @@ All notable changes to this project will be documented here. Format loosely foll
 - Replay a six-request direct invocation comparison and recheck the recorded answers against their grading patterns.
 
 ### Fixed
+- Exclude template placeholders, indented examples and subsections from handoff reports. Initialization and updates now preserve real ticket IDs for comparison.
 - Limit the loopback viewer to the selected note and viewer page.
 - **Installer writes a working interpreter into the hooks.** Hook commands now
   use `python` only when it is on PATH, else `python3` (macOS and many Linux

@@ -68,6 +68,36 @@ class Handoff(unittest.TestCase):
                  "## DECISIONS LOG\n- (done) X-6 earlier")
         self.assertEqual([i["ticket"] for i in snapshot(self.note)], ["X-5"])
 
+    def test_just_installed_template_has_no_real_tasks(self):
+        source = ROOT / "template" / "WORKSPACE_BRAIN.md"
+        self.assertEqual(snapshot(source), [])
+        self.assertEqual(self.cli("--brain", str(source), "--check").returncode, 1)
+
+    def test_legacy_placeholders_cannot_pass_as_live_work(self):
+        self.put("- (pending) <Thread description> (YYYY-MM-DD)\n"
+                 "- (in-progress) <Thread description> (YYYY-MM-DD)\n"
+                 "- (done) <Thread description> (YYYY-MM-DD)\n")
+        self.assertEqual(snapshot(self.note), [])
+        self.assertEqual(self.cli("--check").returncode, 1)
+
+    def test_nested_notes_do_not_overrule_a_ticket_or_approve_another(self):
+        self.put("- (blocked) UI-9 Needs review\n  - (done) UI-9 Previous attempt\n"
+                 "   - (approved) UI-2 Example\n\t- (approved) UI-3 Example\n"
+                 "- (ready) UI-5 Print\n")
+        rows = compare(self.note)["rows"]
+        self.assertEqual([(r["ticket"], r["current"][0]["status"]) for r in rows],
+                         [("UI-9", "blocked"), ("UI-5", "ready")])
+        self.assertEqual(rows[1]["current"][0]["line"], 6)
+
+    def test_subheading_ends_the_flat_list(self):
+        self.put("- (pending) UI-4 Awaiting artwork\n### Examples\n- (done) UI-9 Example\n")
+        self.assertEqual([r["ticket"] for r in snapshot(self.note)], ["UI-4"])
+
+    def test_current_task_with_similar_wording_survives(self):
+        self.put("- (pending) UI-10 Replace <Thread description> (YYYY-MM-DD)\n"
+                 "- (done) Finish revising the template\n")
+        self.assertEqual(len(snapshot(self.note)), 2)
+
     def test_utf8_bom_crlf_and_line_numbers(self):
         self.note.write_bytes("# Morning\r\n## Active Threads\r\n- (ready) D-24 café".encode("utf-8-sig"))
         data = compare(self.note)
