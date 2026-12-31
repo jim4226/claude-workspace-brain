@@ -19,7 +19,7 @@ BULLET = re.compile(r"^[-+*]\s+(.*)$")
 PLACEHOLDER = re.compile(r"\((?:pending|in-progress|done)\) <Thread description> \(YYYY-MM-DD\)")
 THREAD = re.compile(r"^\(([^()]{1,48})\)\s+(.+)$")
 TICKET = re.compile(r"^(#[0-9]+|[A-Z][A-Z0-9]*-[0-9]+)(?=$|[\s:—–])")
-REVIEW = {"duplicate", "missing", "unmatched", "unparsed"}
+REVIEW = {"duplicate", "missing", "unmatched", "unparsed", "conflict", "dropped"}
 LABELS = {
     "duplicate": "Conflicting or repeated ID",
     "missing": "Missing from current note",
@@ -29,6 +29,11 @@ LABELS = {
     "added": "Added",
     "changed": "Changed",
     "unchanged": "Unchanged",
+    "current_only": "Only the current note changed",
+    "parallel_only": "Only the parallel note changed",
+    "agreed": "Both made the same change",
+    "conflict": "Two different changes",
+    "dropped": "An earlier ticket is missing",
 }
 
 
@@ -190,10 +195,38 @@ def _classify(old, new, comparing):
     return "unchanged" if same else "changed"
 
 
-def compare(current: Path, previous: Path | None = None, *, since_git: str | None = None) -> dict:
+def _parallel_change(base, current, parallel):
+    """Compare two independent edits. A line move alone is not a change."""
+    if any(len(group) > 1 for group in (base, current, parallel)):
+        return "duplicate"
+    entries = base + current + parallel
+    if any(not item["status"] for item in entries):
+        return "unparsed"
+    if any(not item["ticket"] for item in entries):
+        return "unmatched"
+    if base and (not current or not parallel):
+        return "dropped"
+
+    def value(group):
+        return (group[0]["status"], group[0]["text"]) if group else None
+
+    old, left, right = map(value, (base, current, parallel))
+    if left == right:
+        return "unchanged" if left == old else "agreed"
+    if right == old:
+        return "current_only"
+    if left == old:
+        return "parallel_only"
+    return "conflict"
+
+
+def compare(current: Path, previous: Path | None = None, *, since_git: str | None = None,
+            parallel: Path | None = None) -> dict:
     """A missing row cannot establish completion. Never guess identity from text."""
     if previous is not None and since_git is not None:
         raise ValueError("choose either --since or --since-git")
+    if parallel is not None and previous is None and since_git is None:
+        raise ValueError("--parallel needs a shared baseline from --since or --since-git")
     now = snapshot(current)
     commit = None
     if since_git is not None:
@@ -202,39 +235,67 @@ def compare(current: Path, previous: Path | None = None, *, since_git: str | Non
     else:
         then = snapshot(previous) if previous is not None else []
         prior = previous.name if previous is not None else None
-    new, old = _index(now), _index(then)
+    other = []
+    if parallel is not None:
+        if current.samefile(parallel):
+            raise ValueError("--parallel and --brain must be separate files")
+        other = snapshot(parallel)
+    new, old, peer = _index(now), _index(then), _index(other)
     rows = []
 
-    def add(key, before, after):
-        kind = _classify(before, after, prior is not None)
-        rows.append({"ticket": key, "change": kind, "review": kind in REVIEW,
-                     "previous": before, "current": after})
+    def add(key, before, after, concurrent):
+        if parallel is None:
+            kind = _classify(before, after, prior is not None)
+        else:
+            kind = _parallel_change(before, after, concurrent)
+        row = {"ticket": key, "change": kind, "review": kind in REVIEW,
+               "previous": before, "current": after}
+        if parallel is not None:
+            row["parallel"] = concurrent
+        rows.append(row)
 
-    for key in dict.fromkeys([*new, *old]):
-        add(key, old.get(key, []), new.get(key, []))
+    for key in dict.fromkeys([*new, *peer, *old]):
+        add(key, old.get(key, []), new.get(key, []), peer.get(key, []))
+    # Keep unidentified bullets as separate rows even if the wording matches.
     for item in now:
         if not item["ticket"]:
-            add(None, [], [item])
+            add(None, [], [item], [])
     for item in then:
         if not item["ticket"]:
-            add(None, [item], [])
+            add(None, [item], [], [])
+    for item in other:
+        if not item["ticket"]:
+            add(None, [], [], [item])
     rows.sort(key=lambda row: (not row["review"], row["change"] == "unchanged"))
     result = {"version": 1, "current": current.name, "previous": prior,
               "review_count": sum(r["review"] for r in rows), "rows": rows}
     if commit:
         result["previous_commit"] = commit
+    if parallel is not None:
+        result.update(version=2, parallel=parallel.name)
     return result
+
+
+def _sides(data):
+    if "parallel" in data:
+        return ("previous", "current", "parallel")
+    return ("previous", "current") if data["previous"] else ("current",)
 
 
 def text_report(data):
     result = [f"Current: {data['current']}"]
     if data["previous"]:
         result.append(f"Previous: {data['previous']}")
-    result.append(f"{len(data['rows'])} entries | {data['review_count']} need review")
+    if "parallel" in data:
+        result.append(f"Parallel: {data['parallel']}")
+    verb = "needs" if data["review_count"] == 1 else "need"
+    result.append(f"{len(data['rows'])} entries | {data['review_count']} {verb} review")
     for row in data["rows"]:
         result.append("")
         result.append(("VERIFY: " if row["review"] else "") + LABELS[row["change"]])
-        for side in ("previous", "current"):
+        for side in _sides(data):
+            if "parallel" in data and not row[side]:
+                result.append(f"  {side} (no entry)")
             for source in row[side]:
                 state = source["status"] or "no status"
                 result.append(f"  {side} L{source['line']} ({state}) {source['text']}")
@@ -243,9 +304,12 @@ def text_report(data):
 
 def html_report(data):
     """Render inert text only. Reports stay usable offline or with JS disabled."""
+    three_way = "parallel" in data
+
     def source(side, items):
         if not items:
-            return '<div class="empty">No entry</div>'
+            label = side + ' · ' if three_way else ''
+            return '<div class="empty">' + label + 'No entry</div>'
         return "".join(
             '<div class="fact"><b>' + escape(i["status"] or "no status") +
             '</b> <small>' + side + ' · L' + str(i["line"]) + '</small><p>' +
@@ -255,21 +319,29 @@ def html_report(data):
     for row in data["rows"]:
         label = LABELS[row["change"]]
         cls = "review" if row["review"] else row["change"]
-        content = (source("Previous", row["previous"]) if data["previous"] else "")
-        content += source("Current", row["current"])
+        # Keep all copies of a repeated ID together in that note's column.
+        content = "".join("<div>" + source(side.title(), row[side]) + "</div>" for side in _sides(data))
+        layout = "sources triple" if three_way else "sources"
         rows.append(f'<article class="{cls}"><h2><span>{escape(row["ticket"] or "No ID")}</span>'
-                    f'{label}</h2><div class="sources">{content}</div></article>')
+                    f'{label}</h2><div class="{layout}">{content}</div></article>')
     previous = escape(data["previous"]) + " &rarr; " if data["previous"] else ""
     files = previous + escape(data["current"])
     count = data["review_count"]
     changed = sum(row["change"] == "changed" for row in data["rows"])
     subtitle = (f"{changed} changed · " if previous else "") + f"{len(rows)} entries"
+    guidance = "Check repeated and missing tickets with the last owner."
+    if three_way:
+        files += " + " + escape(data["parallel"])
+        conflicts = sum(row["change"] == "conflict" for row in data["rows"])
+        noun = "conflict" if conflicts == 1 else "conflicts"
+        subtitle = f"{conflicts} {noun} · {len(rows)} entries"
+        guidance = "Check conflicting edits with both owners. Neither note takes priority."
     template = Path(__file__).resolve().parent / "template" / "handoff.html"
     return template.read_text(encoding="utf-8").replace("<!-- BODY -->", (
         f'<header><span>Workspace Brain</span><span>Local report</span></header>'
         f'<p class="eyebrow">{files}</p><h1>Project handoff</h1>'
         f'<p class="summary"><strong>{count} to verify</strong> · {subtitle}</p>'
-        '<p>Check repeated and missing tickets with the last owner. A missing ticket '
+        f'<p>{guidance} A missing ticket '
         'doesn’t mean the work is done. Line numbers refer to each original note.</p>'
         + ("".join(rows) or '<p>No thread bullets found.</p>')
         + '<footer>Only the Active Threads section is compared. Entries are quoted from '
@@ -278,7 +350,8 @@ def html_report(data):
 
 def command(args):
     try:
-        data = compare(args.brain or Path("WORKSPACE_BRAIN.md"), args.since, since_git=args.since_git)
+        data = compare(args.brain or Path("WORKSPACE_BRAIN.md"), args.since,
+                       since_git=args.since_git, parallel=args.parallel)
         if args.format == "json":
             output = json.dumps(data, ensure_ascii=False, indent=2)
         elif args.format == "html":

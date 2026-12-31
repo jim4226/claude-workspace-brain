@@ -84,6 +84,19 @@ class History(unittest.TestCase):
         self.assertEqual(self.git("write-tree"), index)
         self.assertEqual(self.git("rev-parse", "HEAD"), self.base)
 
+    def test_parallel_copy_shares_the_committed_baseline(self):
+        peer = self.repo / "team.md"
+        peer.write_bytes(b"## ACTIVE THREADS\n- (hold) JOB-2 Wait\n- (held) JOB-3 Pause\n")
+        before = self.git("status", "--porcelain")
+        result = self.compare("HEAD", "--parallel", peer, "--check", "--format", "json")
+        self.assertEqual(result.returncode, 1, result.stderr)
+        data = json.loads(result.stdout)
+        self.assertEqual(data["previous_commit"], self.base)
+        self.assertEqual(data["parallel"], "team.md")
+        self.assertEqual({r["ticket"]: r["change"] for r in data["rows"]},
+                         {"JOB-2": "conflict", "JOB-3": "dropped"})
+        self.assertEqual(self.git("status", "--porcelain"), before)
+
     def test_ancestor_and_tag_identify_the_same_report(self):
         self.git("tag", "handoffs/start")
         self.commit()

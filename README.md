@@ -8,14 +8,14 @@
 
 Workspace Brain gives you two ways to catch that before you brief a teammate. Compare the two Markdown files locally for a line-by-line record. Ask the Claude Code Skill to reconcile newer information with the record.
 
-[Compare files](#quickstart) · [Install the plugin](#try-the-plugin-in-claude-code) · [Check the model's answers](eval/evidence/handoff-retest.md) · [Original study](eval/evidence/README.md)
+[Try the interactive shift handoff](https://jim4226.github.io/jim4226/workspace-brain/) · [Compare files](#quickstart) · [Install the plugin](#try-the-plugin-in-claude-code) · [Check the model's answers](eval/evidence/handoff-retest.md) · [Original study](eval/evidence/README.md)
 
 ## Quickstart
 
 Run a handoff on the two fictional shifts. You need only Git and Python 3.8+. On Windows, substitute `python` for `python3`.
 
 ```bash
-git clone --branch feat/plugin-handoff-evaluation https://github.com/jim4226/claude-workspace-brain.git
+git clone --branch feat/parallel-handoff-review https://github.com/jim4226/claude-workspace-brain.git
 cd claude-workspace-brain
 python3 brain.py handoff --since examples/shift-start.md --brain examples/shift-end.md
 python3 brain.py handoff --since examples/shift-start.md --brain examples/shift-end.md --format html --out shift.html
@@ -51,6 +51,30 @@ That example still flags the duplicate WH-85 even when both snapshots are identi
 
 The file must exist at the same path in the selected commit. For a renamed or untracked note, use `--since` with the earlier file. Neither mode changes the index or checks out files. Keep private notes local.
 
+### Did two people change the same ticket?
+
+Two agents can each pass a handoff check and still disagree. In this synthetic shift, both started from [the same note](examples/shift-start.md). The warehouse reports a successful scanner calibration. The office says it failed.
+
+```bash
+python3 brain.py handoff --since examples/shift-start.md --brain examples/shift-warehouse.md --parallel examples/shift-office.md --check
+```
+
+The command exits **1**. Only WH-85 needs review. Both agents made the same change to WH-72, only the office changed WH-91 and added WH-98, and neither changed #418. Add `--format html --out review.html` to see the three originals side by side. The report never merges or updates a note.
+
+For your own notes, supply the **common starting point** with `--since` or `--since-git` and two separate files with `--brain` and `--parallel`. The Git baseline uses the tracked path of `--brain`. You decide which revision both copies started from. This check has no way to infer ancestry or which report is true.
+
+With `--parallel`, `--format json` returns version 2. Each row includes `previous`, `current` and `parallel` source arrays. The original one- and two-file reports remain version 1.
+
+| Change | Meaning | Needs review |
+| --- | --- | --- |
+| `conflict` | Both changed the same ID differently, including different new entries. | Yes |
+| `dropped` | An earlier ID disappeared from either or both copies. | Yes |
+| `duplicate`, `unparsed`, `unmatched` | Repeated ID within a note, missing status or no exact ID. | Yes |
+| `current_only`, `parallel_only` | One side changed or added the ticket. | No |
+| `agreed`, `unchanged` | Both made the same edit or neither changed it. | No |
+
+An edit means the visible status or description changed. Moving a line has no effect. `--check` also stops on an empty report. A clean result means the recorded edits are consistent. Verify actual completion separately.
+
 ### Try the plugin in Claude Code
 
 Review [the hooks](hooks/hooks.json) and [the Python handler](hooks/workspace.py) first. In a trusted project, load the checkout for a single session.
@@ -62,7 +86,7 @@ claude --plugin-dir /absolute/path/to/claude-workspace-brain
 For persistent installation from this branch, add its marketplace and install the plugin. Use an absolute path to the clone in place of the repository reference to install locally.
 
 ```text
-/plugin marketplace add jim4226/claude-workspace-brain#feat/plugin-handoff-evaluation
+/plugin marketplace add jim4226/claude-workspace-brain#feat/parallel-handoff-review
 /plugin install workspace-brain@jaron-tools
 /reload-plugins
 ```

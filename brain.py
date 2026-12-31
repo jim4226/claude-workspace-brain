@@ -234,6 +234,9 @@ def main() -> int:
     baseline.add_argument("--since", type=Path, help="Earlier snapshot of the same project")
     baseline.add_argument("--since-git", metavar="REV",
                           help="Compare the working file to the same path in a local Git commit")
+    p_hand.add_argument("--parallel", type=Path, metavar="NOTE",
+                        help="Check a second edit of the same baseline for conflicting tickets "
+                             "(requires --since or --since-git)")
     p_hand.add_argument("--format", choices=["text", "json", "html"], default="text")
     p_hand.add_argument("--out", type=Path, help="Save to a new UTF-8 file (default: stdout)")
     p_hand.add_argument("--check", action="store_true",

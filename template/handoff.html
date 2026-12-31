@@ -22,6 +22,9 @@ h2{font:600 15px/1.4 system-ui;margin:0;padding:11px 18px;background:#ebf3ee;col
 .review h2{background:#faeddf;color:#873c16}
 h2 span{font-family:ui-monospace,monospace;padding-right:14px}
 .sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.triple{grid-template-columns:repeat(3,minmax(0,1fr))}
+.triple>div+div{border-left:1px solid #d9ded9}
+@media(max-width:760px){.triple{grid-template-columns:1fr}.triple>div+div{border-left:0;border-top:1px solid #d9ded9}}
 .fact,.empty{padding:15px 18px}
 .fact p{margin:5px 0 0}
 small{font-size:13px;padding-left:5px}
